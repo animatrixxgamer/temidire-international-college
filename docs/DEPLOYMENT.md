@@ -123,6 +123,7 @@ If a parent says money left their account but the portal still shows the balance
 
 ## Troubleshooting
 
+- **Anything looks broken after a deploy** → sign in as the owner or an administrator and open **Admin → System health**. It tests the database connection, the sign-in table and its new columns, the owner account, the fee and payment tables, `AUTH_SECRET` and `DATABASE_URL`, and shows the database's own error when something is missing. Do this first: it usually names the exact fix.
 - **"Error 500" on pages that read the DB** → the seed hasn't run on the production DB (repeat step 4's seed commands).
 - **Login says "Wrong email or password"** → run the seed, or reset the password in Admin → Users. Resetting a password there also signs that account out everywhere.
 - **Login shows "Failed to execute 'json' on 'Response'" or "Sign-in is temporarily unavailable"** → the login API could not reach the database, so it answered with an error instead of JSON. Open the deployment's Function logs, check `DATABASE_URL`, and run `npx prisma db push` against the production database — a missing `sessionVersion` column on `User` fails every sign-in.

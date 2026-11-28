@@ -25,5 +25,12 @@ export async function getSession(): Promise<SessionUser | null> {
   // older token — including the one on a device someone else is holding.
   if ((session.sv ?? 0) !== user.sessionVersion) return null;
 
-  return { id: session.id, name: user.name, email: user.email, role: user.role, sv: user.sessionVersion };
+  return {
+    id: session.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    sv: user.sessionVersion,
+    ma: session.ma,
+  };
 }

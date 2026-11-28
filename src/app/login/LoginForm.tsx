@@ -43,7 +43,7 @@ export default function LoginForm() {
         const message = typeof data.error === "string" ? data.error : "Login failed";
         throw new Error(
           res.status >= 500
-            ? "Sign-in is having a problem right now. Please try again in a minute."
+            ? "Sign-in is having a problem right now. Please try again in a minute — the office can check Admin → System health."
             : message
         );
       }

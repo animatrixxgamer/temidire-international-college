@@ -13,6 +13,8 @@ export type SessionUser = {
   role: string;
   /** Session version from the user row; changing a password bumps it and revokes old tokens. */
   sv?: number;
+  /** Cookie lifetime this token was issued with, so a password change can keep it. */
+  ma?: number;
 };
 
 function secret() {
@@ -21,7 +23,7 @@ function secret() {
 }
 
 export async function createSessionToken(u: SessionUser, maxAge = SESSION_MAX_AGE) {
-  return new SignJWT({ name: u.name, email: u.email, role: u.role, sv: u.sv ?? 0 })
+  return new SignJWT({ name: u.name, email: u.email, role: u.role, sv: u.sv ?? 0, ma: maxAge })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(u.id)
     .setExpirationTime(`${maxAge}s`)
@@ -39,6 +41,7 @@ export async function verifySessionToken(token: string): Promise<SessionUser | n
       email: (payload.email as string) ?? "",
       role: (payload.role as string) ?? "",
       sv: typeof payload.sv === "number" ? payload.sv : undefined,
+      ma: typeof payload.ma === "number" ? payload.ma : undefined,
     };
   } catch {
     return null;

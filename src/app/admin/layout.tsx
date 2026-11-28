@@ -25,9 +25,12 @@ const NAV = [
   ["/admin/settings", "Settings"],
   ["/admin/audit", "Audit log"],
   ["/admin/backup", "Backups"],
+  ["/admin/health", "System health"],
 ];
 
 const STAFF_ONLY = ["/admin/users", "/admin/settings", "/admin/backup"];
+/** Diagnosis is for the two admin roles, not every member of staff. */
+const ADMIN_ONLY = ["/admin/health"];
 /** Preview tools — hidden from roles that never touch registers or marks. */
 const TEACHING_ONLY = ["/admin/attendance", "/admin/scores", "/admin/reports", "/admin/timetable"];
 
@@ -66,6 +69,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const nav = NAV.filter(([href]) => {
     if (STAFF_ONLY.includes(href) && !isSuper) return false;
+    if (ADMIN_ONLY.includes(href) && !isSuper && session.role !== "ADMINISTRATOR") return false;
     if (TEACHING_ONLY.includes(href) && !canTeach) return false;
     return true;
   });

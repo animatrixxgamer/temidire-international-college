@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth-server";
-import { createSessionToken, sessionCookie } from "@/lib/auth";
+import { createSessionToken, sessionCookie, SESSION_MAX_AGE } from "@/lib/auth";
 import { rateLimit, clientKey, tooManyRequests } from "@/lib/rateLimit";
 import { audit } from "@/lib/audit";
 
@@ -53,16 +53,22 @@ export async function POST(req: Request) {
       session,
     });
 
-    // This device gets a token carrying the new version, so it stays signed in.
-    const token = await createSessionToken({
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role,
-      sv: updated.sessionVersion,
-    });
-    const res = Response.json({ ok: true, otherSessionsSignedOut: true });
-    res.headers.set("Set-Cookie", sessionCookie(token));
+    // This device gets a token carrying the new version, so it stays signed in,
+    // for the same length it asked for at sign-in ("keep me signed in" is not
+    // silently shortened to a week by changing a password).
+    const maxAge = session.ma ?? SESSION_MAX_AGE;
+    const token = await createSessionToken(
+      {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+        sv: updated.sessionVersion,
+      },
+      maxAge
+    );
+    const res = Response.json({ ok: true, otherSessionsSignedOut: true, maxAge });
+    res.headers.set("Set-Cookie", sessionCookie(token, maxAge));
     return res;
   } catch (err) {
     console.error("password change failed", err);
