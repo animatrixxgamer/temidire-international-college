@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import LogoutButton from "@/components/admin/LogoutButton";
 import { TodayTimetable } from "@/components/portal/TodayTimetable";
@@ -90,8 +91,13 @@ export default async function PortalPage({
               <p className="font-semibold">{session.name}</p>
               <p className="text-xs text-ivory-100/50">{session.email}</p>
             </div>
-            <div className="w-40">
-              <LogoutButton />
+            <div className="flex items-center gap-4">
+              <Link href="/account/password" className="text-xs text-ivory-100/60 hover:text-gold-500">
+                Change password
+              </Link>
+              <div className="w-40">
+                <LogoutButton />
+              </div>
             </div>
           </div>
         </section>
@@ -390,8 +396,13 @@ export default async function PortalPage({
             <p className="font-semibold">{session.name}</p>
             <p className="text-xs text-ivory-100/50">{session.email}</p>
           </div>
-          <div className="w-40">
-            <LogoutButton />
+          <div className="flex items-center gap-4">
+            <Link href="/account/password" className="text-xs text-ivory-100/60 hover:text-gold-500">
+              Change password
+            </Link>
+            <div className="w-40">
+              <LogoutButton />
+            </div>
           </div>
         </div>
       </section>

@@ -20,6 +20,7 @@ model User {
   name          String
   role          String   // SUPER_ADMIN | ADMINISTRATOR | PRINCIPAL | VICE_PRINCIPAL | BURSAR | CLASS_TEACHER | TEACHER | STUDENT | PARENT
   active        Boolean  @default(true)
+  sessionVersion Int     @default(0) // bumped on password change; old session tokens stop matching
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 

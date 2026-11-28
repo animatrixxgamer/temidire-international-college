@@ -61,13 +61,24 @@ export type BackupFile = {
 
 /** Read every table into one JSON-safe object. */
 export async function exportDatabase(): Promise<BackupFile> {
-  const data: BackupFile["data"] = {};
-  const counts: BackupFile["counts"] = {};
-  for (const name of TABLES) {
-    const rows = await delegate(name).findMany();
-    data[name] = rows;
-    counts[name] = rows.length;
-  }
+  // Every table is read inside one transaction so the file is a single moment in
+  // time. Read one table at a time and a payment settling mid-export can be
+  // captured as "payment recorded but invoice not yet credited" (or the
+  // reverse), and restoring that file would silently lose the money.
+  const { data, counts } = await prisma.$transaction(
+    async (tx) => {
+      const data: BackupFile["data"] = {};
+      const counts: BackupFile["counts"] = {};
+      for (const name of TABLES) {
+        const rows = await delegate(name, tx).findMany();
+        data[name] = rows;
+        counts[name] = rows.length;
+      }
+      return { data, counts };
+    },
+    { timeout: 60_000, maxWait: 10_000 },
+  );
+
   return {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
@@ -90,11 +101,13 @@ function validate(input: unknown): BackupFile {
   }
   if (!file.data || typeof file.data !== "object") throw new BackupError("The backup has no data.");
 
+  // Every section must be present, even if empty. A file that is missing one
+  // (truncated, hand-edited, from another system) would otherwise replace the
+  // live table with nothing and quietly wipe those records.
   for (const name of TABLES) {
     const rows = file.data[name];
-    if (rows === undefined) continue;
     if (!Array.isArray(rows) || rows.some((r) => !r || typeof r !== "object")) {
-      throw new BackupError(`The "${name}" section of the backup is damaged.`);
+      throw new BackupError(`The "${name}" section of the backup is missing or damaged.`);
     }
   }
   if (!Array.isArray(file.data.user) || file.data.user.length === 0) {

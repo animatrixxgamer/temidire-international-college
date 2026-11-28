@@ -1,13 +1,18 @@
 import { SignJWT, jwtVerify } from "jose";
 
 export const SESSION_COOKIE = "temidire_session";
-const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
+/** Default session length — a week on a shared school computer. */
+export const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
+/** "Remember me" session length on a trusted personal device. */
+export const REMEMBER_MAX_AGE = 60 * 60 * 24 * 30;
 
 export type SessionUser = {
   id: string;
   email: string;
   name: string;
   role: string;
+  /** Session version from the user row; changing a password bumps it and revokes old tokens. */
+  sv?: number;
 };
 
 function secret() {
@@ -15,11 +20,11 @@ function secret() {
   return new TextEncoder().encode(s);
 }
 
-export async function createSessionToken(u: SessionUser) {
-  return new SignJWT({ name: u.name, email: u.email, role: u.role })
+export async function createSessionToken(u: SessionUser, maxAge = SESSION_MAX_AGE) {
+  return new SignJWT({ name: u.name, email: u.email, role: u.role, sv: u.sv ?? 0 })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(u.id)
-    .setExpirationTime(`${MAX_AGE}s`)
+    .setExpirationTime(`${maxAge}s`)
     .sign(secret());
 }
 
@@ -33,19 +38,25 @@ export async function verifySessionToken(token: string): Promise<SessionUser | n
       name: (payload.name as string) ?? "",
       email: (payload.email as string) ?? "",
       role: (payload.role as string) ?? "",
+      sv: typeof payload.sv === "number" ? payload.sv : undefined,
     };
   } catch {
     return null;
   }
 }
 
-export const sessionCookieOptions = () => ({
-  httpOnly: true as const,
-  sameSite: "lax" as const,
-  path: "/",
-  maxAge: MAX_AGE,
-  secure: process.env.NODE_ENV === "production",
-});
+/** The one place the session cookie is written, so login, password change and logout agree. */
+export function sessionCookie(token: string, maxAge = SESSION_MAX_AGE) {
+  const parts = [
+    `${SESSION_COOKIE}=${token}`,
+    "Path=/",
+    `Max-Age=${maxAge}`,
+    "SameSite=Lax",
+    "HttpOnly",
+  ];
+  if (process.env.NODE_ENV === "production") parts.push("Secure");
+  return parts.join("; ");
+}
 
 /** Roles allowed to reach the admin area (SUPER_ADMIN is checked separately). */
 export const STAFF_ROLES = [

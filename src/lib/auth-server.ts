@@ -18,9 +18,12 @@ export async function getSession(): Promise<SessionUser | null> {
 
   const user = await prisma.user.findUnique({
     where: { id: session.id },
-    select: { name: true, email: true, role: true, active: true },
+    select: { name: true, email: true, role: true, active: true, sessionVersion: true },
   });
   if (!user?.active) return null;
+  // A password change (or an admin reset) bumps the version, signing out every
+  // older token — including the one on a device someone else is holding.
+  if ((session.sv ?? 0) !== user.sessionVersion) return null;
 
-  return { id: session.id, name: user.name, email: user.email, role: user.role };
+  return { id: session.id, name: user.name, email: user.email, role: user.role, sv: user.sessionVersion };
 }

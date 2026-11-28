@@ -1,14 +1,23 @@
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
-import { createSessionToken, sessionCookieOptions, SESSION_COOKIE, isStaff } from "@/lib/auth";
+import {
+  createSessionToken,
+  sessionCookie,
+  SESSION_MAX_AGE,
+  REMEMBER_MAX_AGE,
+  isStaff,
+} from "@/lib/auth";
 import { rateLimit, clientKey, tooManyRequests } from "@/lib/rateLimit";
 import { audit } from "@/lib/audit";
 
-const schema = z.object({ email: z.string().email(), password: z.string().min(1).max(200) });
+const schema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1).max(200),
+  remember: z.boolean().optional().default(false),
+});
 
 export async function POST(req: Request) {
-  if (!rateLimit(clientKey(req, "login"), 8, 60_000)) return tooManyRequests();
   let body: unknown;
   try {
     body = await req.json();
@@ -17,40 +26,54 @@ export async function POST(req: Request) {
   }
   const parsed = schema.safeParse(body);
   if (!parsed.success) return Response.json({ error: "Enter your email and password" }, { status: 400 });
-  const { email, password } = parsed.data;
+  const email = parsed.data.email.trim().toLowerCase();
+  const { password, remember } = parsed.data;
 
-  const user = await prisma.user.findUnique({ where: { email: email.toLowerCase() } });
-  // Constant-ish response: don't reveal which part failed
-  if (!user || !user.active) {
-    return Response.json({ error: "Wrong email or password" }, { status: 401 });
+  // Two buckets: one account cannot be guessed at quickly, and a whole school
+  // behind one connection cannot lock everybody out by mistyping.
+  if (
+    !rateLimit(`${clientKey(req, "login-account")}:${email}`, 8, 60_000) ||
+    !rateLimit(clientKey(req, "login-ip"), 40, 60_000)
+  ) {
+    return tooManyRequests();
   }
-  const ok = await bcrypt.compare(password, user.passwordHash);
-  if (!ok) {
-    await audit("login.failed", { detail: email });
-    return Response.json({ error: "Wrong email or password" }, { status: 401 });
+
+  try {
+    const user = await prisma.user.findUnique({ where: { email } });
+    // Constant-ish response: don't reveal which part failed
+    if (!user || !user.active) {
+      return Response.json({ error: "Wrong email or password" }, { status: 401 });
+    }
+    const ok = await bcrypt.compare(password, user.passwordHash);
+    if (!ok) {
+      await audit("login.failed", { detail: email });
+      return Response.json({ error: "Wrong email or password" }, { status: 401 });
+    }
+
+    const maxAge = remember ? REMEMBER_MAX_AGE : SESSION_MAX_AGE;
+    const token = await createSessionToken(
+      { id: user.id, email: user.email, name: user.name, role: user.role, sv: user.sessionVersion },
+      maxAge
+    );
+    const res = Response.json({
+      ok: true,
+      role: user.role,
+      name: user.name,
+      redirect: isStaff(user.role) ? "/admin" : "/portal",
+    });
+    res.headers.set("Set-Cookie", sessionCookie(token, maxAge));
+    await audit("login.success", {
+      detail: `${user.email} (${user.role})`,
+      session: { id: user.id, email: user.email, name: user.name, role: user.role },
+    });
+    return res;
+  } catch (err) {
+    // Never let the host answer this route with an HTML error page: the form
+    // reads JSON, and a parse error hides the real cause from staff.
+    console.error("login failed", err);
+    return Response.json(
+      { error: "Sign-in is temporarily unavailable. Please try again in a minute." },
+      { status: 503 }
+    );
   }
-
-  const token = await createSessionToken({ id: user.id, email: user.email, name: user.name, role: user.role });
-  const res = Response.json({
-    ok: true,
-    role: user.role,
-    redirect: isStaff(user.role) ? "/admin" : "/portal",
-  });
-  res.headers.set(
-    "Set-Cookie",
-    serializeCookie(SESSION_COOKIE, token, sessionCookieOptions())
-  );
-  await audit("login.success", { detail: `${user.email} (${user.role})`, session: { id: user.id, email: user.email, name: user.name, role: user.role } });
-  return res;
-}
-
-function serializeCookie(
-  name: string,
-  value: string,
-  opts: { httpOnly: boolean; sameSite: string; path: string; maxAge: number; secure: boolean }
-) {
-  const parts = [`${name}=${value}`, `Path=${opts.path}`, `Max-Age=${opts.maxAge}`, `SameSite=Lax`];
-  if (opts.httpOnly) parts.push("HttpOnly");
-  if (opts.secure) parts.push("Secure");
-  return parts.join("; ");
 }

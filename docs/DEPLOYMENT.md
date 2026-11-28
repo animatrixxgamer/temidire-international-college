@@ -35,6 +35,8 @@ git push -u origin main
 | `AUTH_SECRET` | output of `openssl rand -base64 32` |
 | `SUPER_ADMIN_EMAIL` | your admin email |
 | `SUPER_ADMIN_PASSWORD` | a strong launch password |
+| `PAYSTACK_SECRET_KEY` | optional — your Paystack secret key (see step 6) |
+| `NEXT_PUBLIC_APP_URL` | optional — `https://your-domain`, no trailing slash |
 
 4. **Deploy.** You get a live URL like `temidire.vercel.app`.
 
@@ -61,7 +63,54 @@ npm run db:seed
 - In Vercel: **Project → Settings → Domains → Add**, then point the domain's A/CNAME records as instructed.
 - SSL is automatic.
 
-## 6. After go-live checklist
+## 6. Online fee payments (Paystack)
+
+Parents can pay school fees from the portal with a card, bank transfer or USSD. Everything still works without this: if no key is set, the Pay button shows "Online payment is not switched on yet" and the bursary records payments by hand as before.
+
+1. **Get a key.** Sign up at **paystack.com**, finish the business verification, then open **Settings → API Keys & Webhooks**.
+2. **Start in test mode.** Copy the test secret key (`sk_test_…`) and use it first. Test money is not real money.
+3. **Add the variables** in Vercel (**Project → Settings → Environment Variables**), then redeploy:
+
+   | Name | Value |
+   |---|---|
+   | `PAYSTACK_SECRET_KEY` | `sk_test_…` (later `sk_live_…`) |
+   | `NEXT_PUBLIC_APP_URL` | `https://your-domain` — the address Paystack sends parents back to |
+
+   Keep the key on the server only. Never name it `NEXT_PUBLIC_…` — anything with that prefix is baked into the browser bundle and anyone could read it.
+4. **Set the webhook.** In **Settings → API Keys & Webhooks → Webhook URL**, enter:
+
+   ```
+   https://your-domain/api/paystack/webhook
+   ```
+
+   No `localhost` here — Paystack must be able to reach the live site, so add it after the first deploy. The webhook is what marks a payment received when a parent closes the tab before returning to the portal.
+5. **Update the database.** From your machine, with `DATABASE_URL` pointing at the production database:
+
+   ```bash
+   npx prisma db push
+   ```
+
+   This adds the `checkoutUrl` column on `Payment`, which stores an open checkout so a second click reuses it instead of starting another one, and the `sessionVersion` column on `User`, which lets a password change sign out other devices.
+6. **Test with a test key.** Log in as a parent, open **Portal → Pay online** and pay with Paystack's test card:
+
+   - Card `4084 0840 8408 4081`, any future expiry date, CVV `408`
+   - PIN `0000`, OTP `123456`
+
+   The balance should drop on the portal and the payment should appear on the invoice in **Admin → Fees** with its reference and channel.
+7. **Go live** when the run above is right: swap in the live secret key (`sk_live_…`), redeploy, and keep the same webhook URL.
+
+### What protects the school and the parent
+
+- **Only the bank's word counts.** A payment is credited only from a webhook whose signature matches `PAYSTACK_SECRET_KEY`, or from Paystack's own verify call when the parent returns to the portal. A forged request cannot mark a fee as paid.
+- **No double credit.** The webhook and the return trip can both report the same payment; the invoice is only credited once.
+- **A slow or missed webhook loses nothing.** If the parent returns first, the portal asks Paystack directly, and a payment that arrives late is still credited.
+- **One open checkout per invoice.** Clicking Pay again returns the same checkout link instead of opening a second one, so a double click cannot take the fee twice.
+- **Overpayments are never swallowed.** If a parent pays more than the balance (two tabs, a late old checkout), the full amount is credited and the difference is written to the audit log for the bursary to refund or carry forward.
+- **A failed start charges nobody.** If Paystack cannot be reached, the attempt is marked failed, the parent is told to try again or pay at the bursary, and nothing is owed.
+
+If a parent says money left their account but the portal still shows the balance, check **Admin → Fees** for the invoice, then search the reference in the Paystack dashboard. Do not record it by hand as well until you have confirmed it is not there.
+
+## 7. After go-live checklist
 
 - [ ] Log in at `/login` with your super admin account
 - [ ] Create the Administrator / Principal / VP / Bursar accounts in **Admin → Users**
@@ -69,9 +118,13 @@ npm run db:seed
 - [ ] Post the first real news item (delete the 4 demo posts)
 - [ ] Replace placeholder fees in `src/content/siteContent.ts` (they also appear in the Admissions table)
 - [ ] Test the application form on a phone — the reference number should appear in **Admin → Applications**
+- [ ] If using Paystack, set the webhook URL and make one test payment
+- [ ] Download a backup from **Admin → Backups** and keep the file somewhere safe
 
 ## Troubleshooting
 
 - **"Error 500" on pages that read the DB** → the seed hasn't run on the production DB (repeat step 4's seed commands).
-- **Login says "Wrong email or password"** → run the seed, or reset the password in Admin → Users.
+- **Login says "Wrong email or password"** → run the seed, or reset the password in Admin → Users. Resetting a password there also signs that account out everywhere.
+- **Login shows "Failed to execute 'json' on 'Response'" or "Sign-in is temporarily unavailable"** → the login API could not reach the database, so it answered with an error instead of JSON. Open the deployment's Function logs, check `DATABASE_URL`, and run `npx prisma db push` against the production database — a missing `sessionVersion` column on `User` fails every sign-in.
+- **A user was signed out after a password change** → expected: changing a password (or an admin resetting it) invalidates every other session. The device that made the change stays signed in.
 - **Images broken** → files go in `public/images/` using the filenames the pages reference; the list in `docs/REAL-CONTENT-CHECKLIST.md` covers the photos still to be supplied.

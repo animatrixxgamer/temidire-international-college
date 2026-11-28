@@ -1,10 +1,7 @@
-import { SESSION_COOKIE } from "@/lib/auth";
+import { sessionCookie } from "@/lib/auth";
 
 export async function POST() {
   const res = Response.json({ ok: true });
-  res.headers.set(
-    "Set-Cookie",
-    `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`
-  );
+  res.headers.set("Set-Cookie", sessionCookie("", 0));
   return res;
 }

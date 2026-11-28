@@ -358,8 +358,18 @@ export async function resetUserPassword(formData: FormData) {
   const user = await prisma.user.findUnique({ where: { id } });
   if (!user) return;
   const passwordHash = await bcrypt.hash(password, 12);
-  await prisma.user.update({ where: { id }, data: { passwordHash } });
-  await audit("user.resetPassword", { entity: "User", entityId: id, detail: user.email, session });
+  // Bumping the version signs the account out everywhere, so a reset also
+  // removes access from any device the old password was used on.
+  await prisma.user.update({
+    where: { id },
+    data: { passwordHash, sessionVersion: { increment: 1 } },
+  });
+  await audit("user.resetPassword", {
+    entity: "User",
+    entityId: id,
+    detail: `${user.email} — signed out all devices`,
+    session,
+  });
   revalidatePath("/admin/users");
 }
 
@@ -839,15 +849,36 @@ export async function recordPayment(formData: FormData) {
   });
   if (!parsed.success) return;
   const { invoiceId, amount, method, reference } = parsed.data;
-  const invoice = await prisma.feeInvoice.findUnique({ where: { id: invoiceId } });
+  const invoice = await prisma.feeInvoice.findUnique({
+    where: { id: invoiceId },
+    select: { amount: true },
+  });
   if (!invoice) return;
-  const remaining = Math.max(0, invoice.amount - invoice.paidAmount);
-  // The form caps this client-side; reject overpayments here too.
-  if (remaining === 0 || amount > remaining) return;
-  const paid = invoice.paidAmount + amount;
-  const status = paid >= invoice.amount ? "PAID" : paid > 0 ? "PART" : "PENDING";
-  await prisma.$transaction([
-    prisma.payment.create({
+
+  const status = await prisma.$transaction(async (tx) => {
+    // The balance check lives in the WHERE clause of the increment, so two
+    // bursars (or a double-submitted form) can never record the same money
+    // twice, push the invoice past its total, or overwrite each other's credit.
+    const applied = await tx.feeInvoice.updateMany({
+      where: { id: invoiceId, paidAmount: { lte: invoice.amount - amount + 0.005 } },
+      data: { paidAmount: { increment: amount } },
+    });
+    if (applied.count === 0) return null;
+
+    const updated = await tx.feeInvoice.findUniqueOrThrow({
+      where: { id: invoiceId },
+      select: { amount: true, paidAmount: true },
+    });
+    const paidUp = updated.paidAmount >= updated.amount;
+    await tx.feeInvoice.updateMany({
+      where: {
+        id: invoiceId,
+        paidAmount: paidUp ? { gte: updated.amount } : { lt: updated.amount },
+      },
+      data: { status: paidUp ? "PAID" : "PART" },
+    });
+
+    await tx.payment.create({
       data: {
         invoiceId,
         amount,
@@ -856,9 +887,11 @@ export async function recordPayment(formData: FormData) {
         status: "SUCCESS",
         recordedBy: session.id,
       },
-    }),
-    prisma.feeInvoice.update({ where: { id: invoiceId }, data: { paidAmount: paid, status } }),
-  ]);
+    });
+    return paidUp ? "PAID" : "PART";
+  });
+  if (!status) return;
+
   await audit("payment.record", {
     entity: "FeeInvoice",
     entityId: invoiceId,

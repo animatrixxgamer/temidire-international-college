@@ -52,18 +52,32 @@ export async function settleSuccessfulPayment(
     });
     if (marked.count === 0) return null;
 
-    const invoice = await tx.feeInvoice.findUnique({ where: { id: payment.invoiceId } });
-    if (!invoice) return null;
-
-    const paid = invoice.paidAmount + payment.amount;
-    await tx.feeInvoice.update({
-      where: { id: invoice.id },
-      data: { paidAmount: paid, status: paid >= invoice.amount ? "PAID" : "PART" },
+    // Credit with an atomic increment rather than read-then-write: two different
+    // payments for the same invoice can settle at the same moment (two children,
+    // or a webhook racing the return trip), and a read-modify-write would let the
+    // second one overwrite the first and lose that credit.
+    const invoice = await tx.feeInvoice.update({
+      where: { id: payment.invoiceId },
+      data: { paidAmount: { increment: payment.amount } },
+      select: { id: true, amount: true, paidAmount: true },
     });
+
+    // The status write re-checks the balance in its own WHERE clause, so the
+    // label always matches what was actually credited even if another payment
+    // lands in between.
+    const paidUp = invoice.paidAmount >= invoice.amount;
+    await tx.feeInvoice.updateMany({
+      where: {
+        id: invoice.id,
+        paidAmount: paidUp ? { gte: invoice.amount } : { lt: invoice.amount },
+      },
+      data: { status: paidUp ? "PAID" : "PART" },
+    });
+
     return {
       invoiceId: invoice.id,
       credited: payment.amount,
-      excess: Math.max(0, paid - invoice.amount),
+      excess: Math.max(0, invoice.paidAmount - invoice.amount),
     };
   });
 

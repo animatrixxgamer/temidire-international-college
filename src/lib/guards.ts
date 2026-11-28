@@ -7,9 +7,10 @@ import type { SessionUser } from "@/lib/auth";
 /** Require any signed-in staff user (or super admin) for an admin page. */
 export async function requireStaff(): Promise<SessionUser> {
   const session = await getSession();
-  if (!session || !isStaff(session.role) || session.role === "STUDENT" || session.role === "PARENT") {
-    redirect("/login?next=/admin");
-  }
+  // Not signed in (or the session was revoked): send them to sign in.
+  if (!session) redirect("/login?next=/admin");
+  // Signed in but not staff: their own portal is the only place for them.
+  if (!isStaff(session.role)) redirect("/portal");
   return session;
 }
 

@@ -95,6 +95,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               ))}
             </nav>
             <div className="mt-5 border-t border-ivory-100/10 pt-4">
+              <Link href="/account/password" className="block rounded-lg px-3 py-2 text-sm text-ivory-100/60 hover:text-gold-500">
+                My account &amp; password
+              </Link>
               <Link href="/" className="block rounded-lg px-3 py-2 text-sm text-ivory-100/60 hover:text-ivory-100">
                 ← View website
               </Link>
