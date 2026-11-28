@@ -58,8 +58,8 @@ export function classifyDbError(err: unknown): Verdict {
       ok: false,
       code: "database-wrong-provider",
       message:
-        "The database driver and DATABASE_URL disagree: the Prisma schema is set to SQLite, but DATABASE_URL is not a SQLite file (or the other way round).",
-      fix: "In prisma/schema.prisma set datasource db { provider = \"postgresql\" } to match your Postgres URL (docs/DEPLOYMENT.md, step 4), run `npx prisma generate`, then redeploy.",
+        "The generated Prisma client and DATABASE_URL disagree: the client is the SQLite one and DATABASE_URL is not a SQLite file (or the other way round).",
+      fix: "Run `npm run db:local` to regenerate the SQLite client for local development, or `npx prisma generate` (Postgres, what the build uses) before pointing DATABASE_URL at a hosted database. Then redeploy.",
     };
   }
 

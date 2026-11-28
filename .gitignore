@@ -20,3 +20,4 @@ next-env.d.ts
 *.db
 *.db-journal
 backups/
+prisma/schema.sqlite.prisma

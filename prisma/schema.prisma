@@ -1,13 +1,17 @@
 // Temidire International College — full multi-phase schema.
-// SQLite now (zero-config local dev); for Neon/Vercel switch provider to "postgresql".
-// Roles/statuses are strings (SQLite-portable); validated with zod at the edges.
+//
+// This file is the Postgres one, because a hosted deployment is what must never
+// be wrong. Local development uses SQLite: `npm run dev` (and `npm run db:local`)
+// derives prisma/schema.sqlite.prisma from this file and generates the client
+// from that, so both stay in step without a second copy of the models.
+// Roles/statuses are strings (portable to both); validated with zod at the edges.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 

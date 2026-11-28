@@ -134,13 +134,16 @@ A few safeguards sit around that flow, because a fee payment must never be recor
 
 ## Deploying to Vercel
 
-Vercel cannot keep a SQLite file, so switch the datasource first.
+Vercel cannot keep a SQLite file, so hosting uses Postgres while local development keeps
+SQLite. `prisma/schema.prisma` is the Postgres schema — nothing to edit. `npm run dev` writes
+`prisma/schema.sqlite.prisma` from it (only the provider changes, the file is gitignored) and
+generates the client from that, so the two can never drift apart.
 
-1. Create a free Neon Postgres project and copy the connection string.
-2. In `prisma/schema.prisma`, change `provider = "sqlite"` to `provider = "postgresql"`.
-3. Push the repo and import it at vercel.com. Vercel detects Next.js; `npm run build` runs
-   `prisma generate` before `next build`.
-4. Add these environment variables in the Vercel project:
+1. Create a free Neon Postgres project and copy the **pooled** connection string (the host
+   contains `-pooler`).
+2. Push the repo and import it at vercel.com. Vercel detects Next.js; `npm run build` runs
+   `prisma generate` (Postgres) before `next build`.
+3. Add these environment variables in the Vercel project:
 
    ```
    DATABASE_URL          postgresql://...?sslmode=require
@@ -149,14 +152,19 @@ Vercel cannot keep a SQLite file, so switch the datasource first.
    SUPER_ADMIN_PASSWORD  a strong launch password
    ```
 
-5. Create the tables and the first admin against the production database:
+4. Create the tables and the first admin against the production database:
 
    ```bash
-   DATABASE_URL="<neon-url>" npx prisma db push
-   DATABASE_URL="<neon-url>" npm run db:seed
+   DATABASE_URL="<neon-url>" npm run db:setup:prod
    ```
 
-6. Sign in and change the demo passwords.
+   That generates the Postgres client, pushes the schema and runs the seed. Run
+   `npm run db:local` (or just `npm run dev`) afterwards to put the SQLite client back for local
+   work. The two clients share one install slot, so it is one command either way.
+
+5. Sign in and change the demo passwords. If sign-in still refuses, open `/api/status` on the
+   deployed site: it names the cause (missing `DATABASE_URL`, no tables yet, wrong client) in
+   plain words.
 
 `docs/DEPLOYMENT.md` has the longer version, including custom domains.
 

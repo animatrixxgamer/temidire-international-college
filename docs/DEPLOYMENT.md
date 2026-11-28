@@ -40,24 +40,24 @@ git push -u origin main
 
 4. **Deploy.** You get a live URL like `temidire.vercel.app`.
 
-## 4. Switch the database to Postgres
+## 4. Create the tables and the first login
 
-The repository ships with **SQLite** so local development needs no setup. A hosted deployment must not skip this step: on Vercel the SQLite file cannot be written, and a Postgres `DATABASE_URL` against the SQLite driver makes every sign-in fail. If you did skip it, sign-in now says so in words — see Troubleshooting.
+`prisma/schema.prisma` is the **Postgres** schema, so the deploy on Vercel already builds the right database client — there is nothing to edit. Local development uses SQLite without touching that file: `npm run dev` writes `prisma/schema.sqlite.prisma` from it (changing only the provider) and generates the client from that. The generated file is gitignored, so the models can never drift apart.
 
-One line in `prisma/schema.prisma`:
-```prisma
-datasource db {
-  provider = "postgresql"   // was "sqlite"
-  url      = env("DATABASE_URL")
-}
-```
-Commit + push → Vercel redeploys automatically. Then seed the production database from your machine:
+Now create the tables and the owner login on the hosted database, from your machine in the project folder:
+
 ```bash
-# temporarily point .env at Neon, then:
-npm run db:push
-npm run db:seed
+DATABASE_URL="postgresql://user:pass@ep-xxx-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require" npm run db:setup:prod
 ```
-(The seed creates your SUPER_ADMIN login and the demo content.)
+
+That one command generates the Postgres client, pushes the schema to Neon (creating every table and column, including `User.sessionVersion` and `Payment.checkoutUrl`) and runs the seed, which creates your `SUPER_ADMIN_EMAIL` account and the demo content. Re-running it is safe: the seed upserts.
+
+Two details that save an hour:
+
+- Use the **pooled** Neon host — it has `-pooler` in it. Serverless functions open a connection per instance, and the pooled endpoint keeps Neon from refusing them. Keep `?sslmode=require`.
+- Passing `DATABASE_URL` in front of the command wins over `.env`, so your local SQLite file is untouched. Afterwards run `npm run db:local` to put the SQLite client back for local work (or just `npm run dev`, which does it for you).
+
+If you would rather keep the URL in `.env` while you run this, that works too — but put it back to `file:./dev.db` before local development.
 
 ## 5. Custom domain (optional, later)
 
@@ -126,8 +126,9 @@ If a parent says money left their account but the portal still shows the balance
 ## Troubleshooting
 
 - **Anything looks broken after a deploy** → sign in as the owner or an administrator and open **Admin → System health**. It tests the database connection, the sign-in table and its new columns, the owner account, the fee and payment tables, `AUTH_SECRET` and `DATABASE_URL`, and shows the database's own error when something is missing. Do this first: it usually names the exact fix.
-- **"Error 500" on pages that read the DB** → the seed hasn't run on the production DB (repeat step 4's seed commands).
+- **"Error 500" on pages that read the DB** → the seed hasn't run on the production DB (repeat step 4's `db:setup:prod`).
 - **Login says "Wrong email or password"** → run the seed, or reset the password in Admin → Users. Resetting a password there also signs that account out everywhere.
-- **Sign-in says "Sign-in is having a problem right now"** → the login API could not read the database. The message under it names the cause and the fix, because Admin → System health needs a session that the same fault is preventing. You can also open `https://your-domain/api/status` in a browser — it answers `{"ok":false,"code":…}` with the same sentence and never prints the connection string. The usual causes: `DATABASE_URL` is missing (add it in Vercel and redeploy), the schema is still `provider = "sqlite"` while `DATABASE_URL` is a Postgres URL (step 4), the database is missing a table or column (run `npx prisma db push` against the production `DATABASE_URL` — a missing `sessionVersion` on `User` fails every sign-in), or the connection string is stale (copy it from Neon again). If none of that fits, the deployment's Function logs have the full error.
+- **Sign-in says "Sign-in is having a problem right now"** → the login API could not read the database. The message under it names the cause and the fix, because Admin → System health needs a session that the same fault is preventing. You can also open `https://your-domain/api/status` in a browser — it answers `{"ok":false,"code":…}` with the same sentence and never prints the connection string. The usual causes: `DATABASE_URL` is missing (add it in Vercel and redeploy), the hosted database has no tables yet (run step 4's `db:setup:prod` — a missing `sessionVersion` on `User` fails every sign-in), the connection string is stale (copy it from Neon again, pooled host), or nobody has been seeded so there is no account to sign in with. If none of that fits, the deployment's Function logs have the full error.
+- **Local dev suddenly says the client and `DATABASE_URL` disagree** → the last thing you generated was the Postgres client. Run `npm run db:local` (or `npm run dev`, which does it first). The two clients cannot be installed at the same time, and the swap is one command.
 - **A user was signed out after a password change** → expected: changing a password (or an admin resetting it) invalidates every other session. The device that made the change stays signed in.
 - **Images broken** → files go in `public/images/` using the filenames the pages reference; the list in `docs/REAL-CONTENT-CHECKLIST.md` covers the photos still to be supplied.

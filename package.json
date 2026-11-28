@@ -4,11 +4,14 @@
   "private": true,
   "description": "Temidire International College, Ondo — public website + school management platform",
   "scripts": {
+    "predev": "node scripts/dev-schema.mjs && prisma generate --schema prisma/schema.sqlite.prisma",
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "db:local": "node scripts/dev-schema.mjs && prisma generate --schema prisma/schema.sqlite.prisma && prisma db push --schema prisma/schema.sqlite.prisma",
     "db:push": "prisma db push",
+    "db:setup:prod": "prisma generate && prisma db push && tsx prisma/seed.ts",
     "db:seed": "tsx prisma/seed.ts",
     "db:backup": "node scripts/backup-db.mjs",
     "db:studio": "prisma studio"
