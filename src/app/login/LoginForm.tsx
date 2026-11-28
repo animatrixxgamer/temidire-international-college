@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -27,11 +27,30 @@ export default function LoginForm() {
   const [show, setShow] = useState(false);
   const [state, setState] = useState<"idle" | "sending">("idle");
   const [error, setError] = useState("");
+  const [fix, setFix] = useState("");
+  // A database fault blocks the very session that Admin → System health needs,
+  // so the page says what is wrong before anyone types a password.
+  const [serverIssue, setServerIssue] = useState<{ message: string; fix?: string } | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/status", { cache: "no-store" })
+      .then(async (res) => ({ ok: res.ok, data: await readJson(res) }))
+      .then(({ ok, data }) => {
+        if (!live || ok || typeof data.message !== "string") return;
+        setServerIssue({ message: data.message, fix: typeof data.fix === "string" ? data.fix : undefined });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setState("sending");
     setError("");
+    setFix("");
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
@@ -40,12 +59,16 @@ export default function LoginForm() {
       });
       const data = await readJson(res);
       if (!res.ok) {
-        const message = typeof data.error === "string" ? data.error : "Login failed";
-        throw new Error(
-          res.status >= 500
-            ? "Sign-in is having a problem right now. Please try again in a minute — the office can check Admin → System health."
-            : message
+        const fromServer = typeof data.error === "string" && data.error ? data.error : "";
+        setError(
+          fromServer ||
+            (res.status >= 500
+              ? "Sign-in is having a problem right now. Please try again in a minute."
+              : "Login failed")
         );
+        setFix(typeof data.fix === "string" ? data.fix : "");
+        setState("idle");
+        return;
       }
       const role = typeof data.role === "string" ? data.role : "";
       const home = typeof data.redirect === "string" ? data.redirect : "/admin";
@@ -70,6 +93,14 @@ export default function LoginForm() {
         <Crest className="mx-auto h-20 w-16" motto="" />
         <h1 className="mt-4 text-center font-serif text-2xl">Portal login</h1>
         <p className="mt-1 text-center text-sm text-ivory-100/60">Staff, students and parents</p>
+
+        {serverIssue && (
+          <div className="mt-5 rounded-md border border-ember-500/40 bg-ember-500/10 px-3 py-2 text-xs text-ember-500">
+            <p className="font-semibold">Sign-in is not working right now.</p>
+            <p className="mt-1">{serverIssue.message}</p>
+            {serverIssue.fix && <p className="mt-1 opacity-80">{serverIssue.fix}</p>}
+          </div>
+        )}
 
         {expired && !error && (
           <p className="mt-5 rounded-md border border-gold-500/30 bg-gold-500/10 px-3 py-2 text-center text-xs text-gold-300">
@@ -113,9 +144,10 @@ export default function LoginForm() {
             Keep me signed in on this device
           </label>
           {error && (
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-ember-500">
-              {error}
-            </motion.p>
+            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+              <p className="text-sm text-ember-500">{error}</p>
+              {fix && <p className="mt-1 text-xs text-ember-500/70">{fix}</p>}
+            </motion.div>
           )}
           <button
             type="submit"

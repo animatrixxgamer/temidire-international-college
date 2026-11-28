@@ -42,6 +42,8 @@ git push -u origin main
 
 ## 4. Switch the database to Postgres
 
+The repository ships with **SQLite** so local development needs no setup. A hosted deployment must not skip this step: on Vercel the SQLite file cannot be written, and a Postgres `DATABASE_URL` against the SQLite driver makes every sign-in fail. If you did skip it, sign-in now says so in words — see Troubleshooting.
+
 One line in `prisma/schema.prisma`:
 ```prisma
 datasource db {
@@ -126,6 +128,6 @@ If a parent says money left their account but the portal still shows the balance
 - **Anything looks broken after a deploy** → sign in as the owner or an administrator and open **Admin → System health**. It tests the database connection, the sign-in table and its new columns, the owner account, the fee and payment tables, `AUTH_SECRET` and `DATABASE_URL`, and shows the database's own error when something is missing. Do this first: it usually names the exact fix.
 - **"Error 500" on pages that read the DB** → the seed hasn't run on the production DB (repeat step 4's seed commands).
 - **Login says "Wrong email or password"** → run the seed, or reset the password in Admin → Users. Resetting a password there also signs that account out everywhere.
-- **Login shows "Failed to execute 'json' on 'Response'" or "Sign-in is temporarily unavailable"** → the login API could not reach the database, so it answered with an error instead of JSON. Open the deployment's Function logs, check `DATABASE_URL`, and run `npx prisma db push` against the production database — a missing `sessionVersion` column on `User` fails every sign-in.
+- **Sign-in says "Sign-in is having a problem right now"** → the login API could not read the database. The message under it names the cause and the fix, because Admin → System health needs a session that the same fault is preventing. You can also open `https://your-domain/api/status` in a browser — it answers `{"ok":false,"code":…}` with the same sentence and never prints the connection string. The usual causes: `DATABASE_URL` is missing (add it in Vercel and redeploy), the schema is still `provider = "sqlite"` while `DATABASE_URL` is a Postgres URL (step 4), the database is missing a table or column (run `npx prisma db push` against the production `DATABASE_URL` — a missing `sessionVersion` on `User` fails every sign-in), or the connection string is stale (copy it from Neon again). If none of that fits, the deployment's Function logs have the full error.
 - **A user was signed out after a password change** → expected: changing a password (or an admin resetting it) invalidates every other session. The device that made the change stays signed in.
 - **Images broken** → files go in `public/images/` using the filenames the pages reference; the list in `docs/REAL-CONTENT-CHECKLIST.md` covers the photos still to be supplied.

@@ -129,7 +129,7 @@ export default async function HealthPage() {
           ? {
               status: "fail",
               detail: "DATABASE_URL is a SQLite file, which a hosted deployment cannot keep.",
-              fix: "Point DATABASE_URL at a Postgres database (see docs/DEPLOYMENT.md).",
+              fix: "Point DATABASE_URL at a Postgres database and set provider = \"postgresql\" in prisma/schema.prisma (docs/DEPLOYMENT.md, step 4), then redeploy.",
             }
           : { status: "ok", detail: "SQLite file — fine for local development." };
       }

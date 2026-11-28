@@ -10,6 +10,7 @@ import {
 } from "@/lib/auth";
 import { rateLimit, clientKey, tooManyRequests } from "@/lib/rateLimit";
 import { audit } from "@/lib/audit";
+import { classifyDbError } from "@/lib/health";
 
 const schema = z.object({
   email: z.string().email(),
@@ -69,10 +70,13 @@ export async function POST(req: Request) {
     return res;
   } catch (err) {
     // Never let the host answer this route with an HTML error page: the form
-    // reads JSON, and a parse error hides the real cause from staff.
+    // reads JSON, and a parse error hides the real cause from staff. The cause
+    // itself goes back in fixed words — sign-in is the one page nobody can get
+    // past in order to read Admin → System health.
     console.error("login failed", err);
+    const verdict = classifyDbError(err);
     return Response.json(
-      { error: "Sign-in is temporarily unavailable. Please try again in a minute." },
+      { error: verdict.message, fix: verdict.fix, code: verdict.code },
       { status: 503 }
     );
   }
