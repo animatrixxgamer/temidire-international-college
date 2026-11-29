@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EASE_OUT } from "@/components/motion/tokens";
+import { ContactFallback } from "@/components/ContactFallback";
 import { PLACEHOLDER } from "@/content/siteContent";
 
 type Form = {
@@ -72,7 +73,7 @@ export default function ApplyPage() {
   const [touched, setTouched] = useState<Partial<Record<keyof Form, boolean>>>({});
   const [resume, setResume] = useState(false);
   const [sending, setSending] = useState(false);
-  const [netError, setNetError] = useState<string | null>(null);
+  const [sendFailed, setSendFailed] = useState(false);
   const [ref, setRef] = useState<string | null>(null);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
@@ -116,7 +117,7 @@ export default function ApplyPage() {
     setTouched((t) => ({ ...t, consent: true }));
     if (Object.keys(e3).length) return setErrors(e3);
     setSending(true);
-    setNetError(null);
+    setSendFailed(false);
     try {
       const res = await fetch("/api/apply", {
         method: "POST",
@@ -128,7 +129,7 @@ export default function ApplyPage() {
       setRef(data.reference);
       localStorage.removeItem("tmd-apply");
     } catch {
-      setNetError("We couldn't send your application — check your connection and try again. Your answers are safe on this device.");
+      setSendFailed(true);
     } finally {
       setSending(false);
     }
@@ -401,10 +402,30 @@ export default function ApplyPage() {
         </motion.div>
       </AnimatePresence>
 
-      {netError && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-6 rounded-xl border border-ember-500 bg-ember-500/10 p-4 text-sm">
-          {netError}
-        </motion.div>
+      {sendFailed && (
+        <div className="mt-6 space-y-3">
+          <p className="text-sm text-ivory-100/80">
+            We couldn&apos;t save your application on the website. Your answers are still on this device — send them
+            to the school office instead.
+          </p>
+          <ContactFallback
+            draft={{
+              name: f.guardianName,
+              phone: f.phone,
+              email: f.email,
+              subject: `Application for ${f.childName || "my child"}`,
+              message: [
+                `Child: ${f.childName || "—"} (${f.gender || "—"}), born ${f.dateOfBirth || "—"}`,
+                `Class applying for: ${f.level || "—"}`,
+                `Previous school: ${f.previousSchool || "—"}`,
+                `Guardian: ${f.guardianName || "—"} (${f.relationship})`,
+                `Address: ${f.address || "—"}`,
+                `Notes: ${f.notes || "—"}`,
+                `Heard about us via: ${f.heardVia || "—"}`,
+              ].join("\n"),
+            }}
+          />
+        </div>
       )}
 
       {/* Sticky bottom action bar (mobile-anchored) */}

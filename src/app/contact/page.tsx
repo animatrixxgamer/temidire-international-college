@@ -2,18 +2,17 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal, SplitHeading } from "@/components/motion/primitives";
+import { ContactFallback } from "@/components/ContactFallback";
 import { school } from "@/content/siteContent";
 
 export default function ContactPage() {
   const reduce = useReducedMotion();
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "Admissions enquiry", message: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [error, setError] = useState("");
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setState("sending");
-    setError("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -22,9 +21,8 @@ export default function ContactPage() {
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to send");
       setState("done");
-    } catch (err) {
+    } catch {
       setState("error");
-      setError(err instanceof Error ? err.message : "Something went wrong");
     }
   };
 
@@ -144,7 +142,11 @@ export default function ContactPage() {
                   className="mt-1.5 w-full rounded-md border border-ivory-100/20 bg-navy-950 px-3 py-2.5 focus:border-gold-500 focus:outline-none"
                 />
               </div>
-              {state === "error" && <p className="text-sm text-ember-500">{error}</p>}
+              {state === "error" && (
+                <ContactFallback
+                  draft={{ name: form.name, email: form.email, phone: form.phone, subject: form.subject, message: form.message }}
+                />
+              )}
               <button
                 type="submit"
                 disabled={state === "sending"}
