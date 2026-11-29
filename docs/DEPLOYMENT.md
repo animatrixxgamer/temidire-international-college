@@ -40,7 +40,20 @@ git push -u origin main
 
 4. **Deploy.** You get a live URL like `temidire.vercel.app`.
 
-## 4. Create the tables and the first login
+## 4. Verify the deployment, then create the tables and the first login
+
+**The checklist starts here.** The app reports its own state, so look at that before hunting through build logs or guessing at the cause:
+
+```bash
+curl -s https://your-domain/api/status
+```
+
+- [ ] `"databaseUrl": { "scheme": "postgresql" }` — Vercel is genuinely pointed at Postgres, not a leftover `file:./dev.db` from a local `.env`.
+- [ ] `"build": { "prismaClient": "postgresql" }` — the build shipped the Postgres client, not a cached SQLite one.
+- [ ] `"build": { "commitShort": "…" }` — the commit you just pushed. An older value means the deploy did not go out.
+- [ ] `"ok": true` — once the tables exist (the command below).
+
+`"ok": false` with `"code": "database-schema-missing"` is the normal answer from a brand-new database: it is reachable but has none of the app's tables. Any other code — `database-wrong-provider`, `database-url-missing`, `database-unreachable` — arrives with a `message` that names the fault and a `fix` that names the exact change. Make that change in Vercel's environment variables, redeploy, and run the check again. The connection string itself is never printed, so the page is safe to open.
 
 `prisma/schema.prisma` is the **Postgres** schema, so the deploy on Vercel already builds the right database client — there is nothing to edit. Local development uses SQLite without touching that file: `npm run dev` writes `prisma/schema.sqlite.prisma` from it (changing only the provider) and generates the client from that. The generated file is gitignored, so the models can never drift apart.
 
@@ -52,12 +65,14 @@ DATABASE_URL="postgresql://user:pass@ep-xxx-pooler.eu-central-1.aws.neon.tech/ne
 
 That one command generates the Postgres client, pushes the schema to Neon (creating every table and column, including `User.sessionVersion` and `Payment.checkoutUrl`) and runs the seed, which creates your `SUPER_ADMIN_EMAIL` account and the demo content. Re-running it is safe: the seed upserts.
 
+Now reload `/api/status`: it answers `"ok": true`. Sign in at `/login` and open **Admin → System health** — its first check, **Deployed build**, shows the commit, the Prisma client and the `DATABASE_URL` scheme, and the banner reads "Everything checked here works".
+
 Two details that save an hour:
 
 - Use the **pooled** Neon host — it has `-pooler` in it. Serverless functions open a connection per instance, and the pooled endpoint keeps Neon from refusing them. Keep `?sslmode=require`.
 - Passing `DATABASE_URL` in front of the command wins over `.env`, so your local SQLite file is untouched. Afterwards run `npm run db:local` to put the SQLite client back for local work (or just `npm run dev`, which does it for you).
 
-If you would rather keep the URL in `.env` while you run this, that works too — but put it back to `file:./dev.db` before local development.
+If you put the URL in `.env` for this, set it back to `file:./dev.db` before local development.
 
 ## 5. Custom domain (optional, later)
 
@@ -86,20 +101,15 @@ Parents can pay school fees from the portal with a card, bank transfer or USSD. 
    ```
 
    No `localhost` here — Paystack must be able to reach the live site, so add it after the first deploy. The webhook is what marks a payment received when a parent closes the tab before returning to the portal.
-5. **Update the database.** From your machine, with `DATABASE_URL` pointing at the production database:
 
-   ```bash
-   npx prisma db push
-   ```
-
-   This adds the `checkoutUrl` column on `Payment`, which stores an open checkout so a second click reuses it instead of starting another one, and the `sessionVersion` column on `User`, which lets a password change sign out other devices.
-6. **Test with a test key.** Log in as a parent, open **Portal → Pay online** and pay with Paystack's test card:
+   No extra database step: `Payment.checkoutUrl` and `User.sessionVersion` are already in `prisma/schema.prisma`, so step 4's `db:setup:prod` pushed them, and `/api/status` reports `database-schema-missing` if any column is absent.
+5. **Test with a test key.** Log in as a parent, open **Portal → Pay online** and pay with Paystack's test card:
 
    - Card `4084 0840 8408 4081`, any future expiry date, CVV `408`
    - PIN `0000`, OTP `123456`
 
    The balance should drop on the portal and the payment should appear on the invoice in **Admin → Fees** with its reference and channel.
-7. **Go live** when the run above is right: swap in the live secret key (`sk_live_…`), redeploy, and keep the same webhook URL.
+6. **Go live** when the run above is right: swap in the live secret key (`sk_live_…`), redeploy, and keep the same webhook URL.
 
 ### What protects the school and the parent
 
@@ -125,10 +135,9 @@ If a parent says money left their account but the portal still shows the balance
 
 ## Troubleshooting
 
-- **Anything looks broken after a deploy** → sign in as the owner or an administrator and open **Admin → System health**. It tests the database connection, the sign-in table and its new columns, the owner account, the fee and payment tables, `AUTH_SECRET` and `DATABASE_URL`, and shows the database's own error when something is missing. Do this first: it usually names the exact fix.
-- **"Error 500" on pages that read the DB** → the seed hasn't run on the production DB (repeat step 4's `db:setup:prod`).
-- **Login says "Wrong email or password"** → run the seed, or reset the password in Admin → Users. Resetting a password there also signs that account out everywhere.
-- **Sign-in says "Sign-in is having a problem right now"** → the login API could not read the database. The message under it names the cause and the fix, because Admin → System health needs a session that the same fault is preventing. You can also open `https://your-domain/api/status` in a browser — it answers `{"ok":false,"code":…}` with the same sentence and never prints the connection string. The usual causes: `DATABASE_URL` is missing (add it in Vercel and redeploy), the hosted database has no tables yet (run step 4's `db:setup:prod` — a missing `sessionVersion` on `User` fails every sign-in), the connection string is stale (copy it from Neon again, pooled host), or nobody has been seeded so there is no account to sign in with. If none of that fits, the deployment's Function logs have the full error.
+- **Anything looks wrong after a deploy** → open `https://your-domain/api/status`. Its `code`, `message` and `fix` name the fault and the change that repairs it, and it cannot be fooled by a stale deploy because it reports the running commit and Prisma client too. Correct the environment variable, redeploy, and reload it. Then sign in as the owner or an administrator and open **Admin → System health**, which additionally tests the sign-in table and its columns, the owner account, the fee and payment tables and `AUTH_SECRET`.
+- **"Error 500" on pages that read the DB** → `/api/status` says `database-schema-missing` or `database-unreachable`: the seed or the schema push has not run on the production database (repeat step 4's `db:setup:prod`).
+- **Login says "Wrong email or password"** → the database is fine (step 4's check said `"ok": true`), so there is no account, or the password differs from `.env`. Re-run `db:setup:prod`, or reset the password in Admin → Users. Resetting a password there also signs that account out everywhere.
 - **Local dev suddenly says the client and `DATABASE_URL` disagree** → the last thing you generated was the Postgres client. Run `npm run db:local` (or `npm run dev`, which does it first). The two clients cannot be installed at the same time, and the swap is one command.
 - **A user was signed out after a password change** → expected: changing a password (or an admin resetting it) invalidates every other session. The device that made the change stays signed in.
 - **Images broken** → files go in `public/images/` using the filenames the pages reference; the list in `docs/REAL-CONTENT-CHECKLIST.md` covers the photos still to be supplied.
