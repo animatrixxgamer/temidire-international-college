@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireStaff } from "@/lib/guards";
 import { SESSION_MAX_AGE, REMEMBER_MAX_AGE } from "@/lib/auth";
+import { BUILD } from "@/lib/build";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,12 @@ const FIX_SCHEMA = "Run `npx prisma db push` with this database's DATABASE_URL, 
 function brief(err: unknown) {
   const raw = err instanceof Error ? err.message : String(err);
   return raw.split("\n").filter(Boolean).join(" ").slice(0, 320);
+}
+
+/** The scheme of DATABASE_URL, or null when it is not set. */
+function urlScheme() {
+  const url = process.env.DATABASE_URL;
+  return url ? url.split(":")[0] : null;
 }
 
 async function check(name: string, run: () => Promise<Omit<Check, "name">>): Promise<Check> {
@@ -41,7 +48,56 @@ export default async function HealthPage() {
     return { status: "ok", detail: `Reachable — answered in ${Date.now() - started} ms.` };
   });
 
+  // Listed first and answered without touching the database: a stale deployment
+  // or a mistyped connection string is visible even when nothing connects.
+  const build: Check = (() => {
+    const scheme = urlScheme();
+    const commit = BUILD.commitShort || "unknown";
+    const when = BUILD.builtAt ? new Date(BUILD.builtAt).toUTCString() : "unknown time";
+    const provider = BUILD.prismaClient || "unknown";
+    const detail = `Commit ${commit}, built ${when}. Prisma client generated for ${provider}${scheme ? `; DATABASE_URL is ${scheme}` : "; DATABASE_URL is not set"}.`;
+
+    if (!BUILD.commit && !BUILD.builtAt) {
+      return {
+        name: "Deployed build",
+        status: "warn",
+        detail: "This build did not record its commit, so it predates build stamping.",
+        fix: "Redeploy from the latest commit (with the build cache cleared once) so the commit and client provider appear here.",
+      };
+    }
+    if (provider === "unknown") {
+      return {
+        name: "Deployed build",
+        status: "warn",
+        detail,
+        fix: "The generated Prisma client's schema could not be read at build time; check the build log for `prisma generate`.",
+      };
+    }
+    if (scheme && provider === "sqlite" && scheme !== "file") {
+      return {
+        name: "Deployed build",
+        status: "fail",
+        detail,
+        fix: "This build shipped the SQLite Prisma client but DATABASE_URL is not a SQLite file, so every query fails. Redeploy from the latest commit with “Use existing build cache” unchecked; the build regenerates the Postgres client.",
+      };
+    }
+    if (scheme === "file" && provider !== "sqlite") {
+      return {
+        name: "Deployed build",
+        status: "warn",
+        detail,
+        fix: "The client is the Postgres one but DATABASE_URL points at a SQLite file. Run `npm run db:local` for local development.",
+      };
+    }
+    return {
+      name: "Deployed build",
+      status: "ok",
+      detail,
+    };
+  })();
+
   const checks: Check[] = [
+    build,
     connection,
     await check("Sign-in table and columns", async () => {
       const row = await prisma.user.findFirst({
@@ -123,7 +179,7 @@ export default async function HealthPage() {
           fix: "Add DATABASE_URL in the host's environment variables, then redeploy.",
         };
       }
-      const scheme = url.split(":")[0];
+      const scheme = urlScheme() as string;
       if (scheme === "file") {
         return process.env.NODE_ENV === "production"
           ? {
