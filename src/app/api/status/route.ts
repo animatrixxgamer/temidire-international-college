@@ -1,4 +1,4 @@
-import { probeDatabase } from "@/lib/health";
+import { databaseUrlSummary, probeDatabase } from "@/lib/health";
 import { BUILD } from "@/lib/build";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,8 @@ export async function GET() {
         builtAt: BUILD.builtAt,
         prismaClient: BUILD.prismaClient,
       },
+      // The scheme and any obvious malformation, never the address itself.
+      databaseUrl: databaseUrlSummary(),
     },
     {
       status: verdict.ok ? 200 : 503,

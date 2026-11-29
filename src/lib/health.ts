@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { BUILD } from "@/lib/build";
 
 /**
  * Turn a database error into something a person can act on.
@@ -27,6 +28,31 @@ export type Verdict = {
   fix?: string;
 };
 
+/**
+ * The shape of DATABASE_URL, never its contents: enough to tell a file path
+ * from a server URL and a quoted paste from a real one, so both the public
+ * status endpoint and the login page can name the fault without leaking a
+ * password into a page anyone can open.
+ */
+export type UrlSummary = {
+  scheme: string | null;
+  problem?: "unset" | "empty" | "quoted" | "whitespace";
+};
+
+export function databaseUrlSummary(): UrlSummary {
+  const raw = process.env.DATABASE_URL;
+  if (raw === undefined) return { scheme: null, problem: "unset" };
+  const value = raw.trim();
+  if (!value) return { scheme: null, problem: "empty" };
+  const match = value.match(/^([a-z][a-z0-9+.-]{0,20}):/i);
+  const scheme = match ? match[1].toLowerCase() : null;
+  // A trailing newline or space survives every copy-paste and Prisma rejects
+  // the whole URL for it, so it outranks the quote check.
+  if (raw !== value) return { scheme, problem: "whitespace" };
+  if (/^["'`]/.test(value) || /["'`]$/.test(value)) return { scheme, problem: "quoted" };
+  return { scheme };
+}
+
 const UNKNOWN: Verdict = {
   ok: false,
   code: "unknown",
@@ -54,12 +80,63 @@ export function classifyDbError(err: unknown): Verdict {
     text.includes("scheme is not supported") ||
     (text.includes("sqlite") && text.includes("postgres"))
   ) {
+    const url = databaseUrlSummary();
+    const client = BUILD.prismaClient || "unknown";
+
+    if (url.problem === "unset") {
+      return {
+        ok: false,
+        code: "database-wrong-provider",
+        message: `DATABASE_URL is not set on this deployment, so there is no address for its ${client} client to open.`,
+        fix: "Set DATABASE_URL in the host's environment variables to the hosted Postgres connection string, then redeploy.",
+      };
+    }
+    if (url.problem === "empty") {
+      return {
+        ok: false,
+        code: "database-wrong-provider",
+        message: `DATABASE_URL is set but empty, so there is no address for this build's ${client} client to open.`,
+        fix: "Set DATABASE_URL to the hosted database's connection string (Neon: the pooled URL ending in ?sslmode=require), then redeploy.",
+      };
+    }
+    if (url.problem === "quoted") {
+      return {
+        ok: false,
+        code: "database-wrong-provider",
+        message: `DATABASE_URL is wrapped in quotes, so Prisma reads the quotes as part of the address and rejects it. This build's client is ${client}.`,
+        fix: "Edit DATABASE_URL on the host and remove the surrounding quote marks, then redeploy.",
+      };
+    }
+    if (url.problem === "whitespace") {
+      return {
+        ok: false,
+        code: "database-wrong-provider",
+        message: `DATABASE_URL has a leading or trailing space or line break, which Prisma treats as part of the address. This build's client is ${client}.`,
+        fix: "Edit DATABASE_URL on the host and delete the whitespace around the connection string, then redeploy.",
+      };
+    }
+    if (url.scheme === "file" && client === "postgresql") {
+      return {
+        ok: false,
+        code: "database-wrong-provider",
+        message:
+          "DATABASE_URL is still a SQLite file path, but this deployment's Prisma client is the Postgres one, so it cannot open it.",
+        fix: "Replace DATABASE_URL on the host with the hosted Postgres connection string — Neon's pooled URL ending in ?sslmode=require (docs/DEPLOYMENT.md, step 4) — then redeploy. Nothing else needs changing: this build's client is already Postgres.",
+      };
+    }
+    if (url.scheme && url.scheme !== client) {
+      return {
+        ok: false,
+        code: "database-wrong-provider",
+        message: `DATABASE_URL starts with "${url.scheme}:" but this build's Prisma client is ${client}, so the two cannot work together.`,
+        fix: `Point DATABASE_URL at a ${client} database, or rebuild the client for ${url.scheme}. Locally, \`npm run db:local\` writes the SQLite client; the build writes the Postgres one.`,
+      };
+    }
     return {
       ok: false,
       code: "database-wrong-provider",
-      message:
-        "The generated Prisma client and DATABASE_URL disagree: the client is the SQLite one and DATABASE_URL is not a SQLite file (or the other way round).",
-      fix: "Run `npm run db:local` to regenerate the SQLite client for local development, or `npx prisma generate` (Postgres, what the build uses) before pointing DATABASE_URL at a hosted database. Then redeploy.",
+      message: `Prisma rejected the format of DATABASE_URL even though it starts with "${url.scheme}:"; this build's client is ${client}.`,
+      fix: "Copy the connection string from the database dashboard again (Neon: the pooled URL ending in ?sslmode=require) and replace DATABASE_URL with it in one paste, then redeploy.",
     };
   }
 
