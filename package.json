@@ -7,6 +7,7 @@
     "predev": "node scripts/dev-schema.mjs && prisma generate --schema prisma/schema.sqlite.prisma",
     "dev": "next dev",
     "build": "node scripts/prisma-generate.mjs && next build",
+    "vercel-build": "node scripts/prisma-generate.mjs && prisma db push && tsx prisma/seed.ts && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:local": "node scripts/dev-schema.mjs && prisma generate --schema prisma/schema.sqlite.prisma && prisma db push --schema prisma/schema.sqlite.prisma",
