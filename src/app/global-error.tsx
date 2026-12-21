@@ -32,11 +32,11 @@ export default function GlobalError({
           }}
         >
           <div style={{ maxWidth: 420 }}>
-            <p style={{ color: "#C9A24B", fontSize: 14 }}>Temidire International College</p>
+            <p style={{ color: "#C9A24B", fontSize: 14 }}>Temidire Group of Schools</p>
             <h1 style={{ fontSize: 32, margin: "12px 0" }}>The site could not start.</h1>
             <p style={{ color: "#F5EFE0B3", lineHeight: 1.6 }}>
               Please try again in a moment. If it persists, contact the school office
-              on +234 803 555 0142.
+              on 0806 497 3564 or 0803 369 4235.
             </p>
             <button
               onClick={reset}

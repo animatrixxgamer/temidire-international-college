@@ -21,7 +21,7 @@ export default async function AdminUsersPage() {
 
       <form action={createStaffUser} className="grid gap-3 rounded-2xl border border-gold-500/25 bg-navy-800/60 p-6 md:grid-cols-5">
         <input name="name" required placeholder="Full name" className="rounded-md border border-ivory-100/20 bg-navy-950 px-3 py-2.5" />
-        <input name="email" type="email" required placeholder="email@temidirecollege.ng" className="rounded-md border border-ivory-100/20 bg-navy-950 px-3 py-2.5 md:col-span-1" />
+        <input name="email" type="email" required placeholder="name@temidiregroupofschool.com.ng" className="rounded-md border border-ivory-100/20 bg-navy-950 px-3 py-2.5 md:col-span-1" />
         <select name="role" className="rounded-md border border-ivory-100/20 bg-navy-950 px-3 py-2.5">
           {ROLES.map((r) => <option key={r}>{r}</option>)}
         </select>

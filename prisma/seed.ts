@@ -45,11 +45,8 @@ async function main() {
   });
 
   // ——— Demo management team ———
-  const demoStaff: Array<{ name: string; email: string; role: string; roleTitle: string }> = [
-    { name: "Mrs. Olufunmilayo Akinwale", email: "principal@temidirecollege.ng", role: "PRINCIPAL", roleTitle: "Principal" },
-    { name: "Mrs. Bukola Oyelade", email: "schooladmin@temidirecollege.ng", role: "ADMINISTRATOR", roleTitle: "School Administrator" },
-    { name: "Mr. Adebayo Fasanya", email: "vp@temidirecollege.ng", role: "VICE_PRINCIPAL", roleTitle: "Vice Principal (Academics)" },
-    { name: "Mr. Segun Adewale", email: "bursar@temidirecollege.ng", role: "BURSAR", roleTitle: "Bursar" },
+  const demoStaff: Array<{ name: string; email: string; role: string; roleTitle: string; title?: string }> = [
+    { name: "Yetunde Dada", email: "schooladmin@temidiregroupofschool.com.ng", role: "ADMINISTRATOR", roleTitle: "School Administrator", title: "Dr. (Mrs.)" },
   ];
 
   let staffNo = 1;
@@ -70,6 +67,7 @@ async function main() {
         data: {
           userId: u.id,
           staffNo: "TMD/STF/" + String(staffNo).padStart(3, "0"),
+          title: s.title ?? null,
           roleTitle: s.roleTitle,
         },
       });
@@ -118,12 +116,7 @@ async function main() {
   }
 
   // ——— Bus routes ———
-  const routes: Array<[string, string[], string, number]> = [
-    ["Yaba – Odojomu", ["Yaba Junction", "Odojomu Market", "Ondo Poly Gate", "School"], "6:45am", 32000],
-    ["Fagun – Sabo", ["Fagun Roundabout", "Sabo Park", "Lagos Garage", "School"], "6:50am", 30000],
-    ["Akure Road", ["Akure Road Junction", "Bolorunduro", "Town Hall", "School"], "6:40am", 34000],
-    ["Ife Road", ["Ife Road Filling Station", "Oke-Odo", "Market Square", "School"], "6:55am", 30000],
-  ];
+  const routes: Array<[string, string[], string, number]> = []; // route details not confirmed by the school yet
   for (const [name, stops, pickup, termFee] of routes) {
     const existing = await prisma.busRoute.findFirst({ where: { name } });
     if (!existing) {
@@ -132,16 +125,7 @@ async function main() {
   }
 
   // ——— Fee structures (2026/2027) ———
-  const feeRows: Array<[string, string, number]> = [
-    ["CRECHE", "TUITION", 75000],
-    ["CRECHE", "LEVIES", 12000],
-    ["NURSERY", "TUITION", 85000],
-    ["NURSERY", "LEVIES", 14000],
-    ["PRIMARY", "TUITION", 105000],
-    ["PRIMARY", "LEVIES", 18000],
-    ["SECONDARY", "TUITION", 145000],
-    ["SECONDARY", "LEVIES", 25000],
-  ];
+  const feeRows: Array<[string, string, number]> = []; // fee amounts not confirmed by the school yet
   for (const [arm, kind, amount] of feeRows) {
     const existing = await prisma.feeStructure.findFirst({
       where: { session: "2026/2027", arm, kind },
@@ -153,10 +137,7 @@ async function main() {
 
   // ——— CMS content ———
   const news = [
-    { title: "Admissions open for the 2026/2027 session", excerpt: "Places are available from Creche to SSS 1. Book a visit this month." },
-    { title: "Our JSS 3 team wins the zonal quiz", excerpt: "Five pupils beat 14 schools in Ondo to take the trophy home." },
-    { title: "New science laboratory opens", excerpt: "Every SSS class now has weekly practical sessions in the new lab." },
-    { title: "Inter-house sports day: results and photos", excerpt: "Gold House takes the cup after a close finish in the relay." },
+    { title: "Admissions open for the 2026/2027 session", excerpt: "Admission is in progress for Nursery, Primary and College. Contact the school office to apply." },
   ];
   for (const n of news) {
     const slug = n.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -168,11 +149,7 @@ async function main() {
     }
   }
 
-  const events: Array<[string, string, string | null]> = [
-    ["2026-10-17", "Open day", "Main campus"],
-    ["2026-10-31", "Mid-term break begins", null],
-    ["2026-11-14", "Entrance assessment", "Main hall"],
-  ];
+  const events: Array<[string, string, string | null]> = []; // term dates not confirmed by the school yet
   for (const [date, title, where] of events) {
     const existing = await prisma.event.findFirst({ where: { title, date: new Date(date) } });
     if (!existing) {

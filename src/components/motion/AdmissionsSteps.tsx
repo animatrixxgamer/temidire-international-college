@@ -6,11 +6,11 @@ import { EASE_OUT } from "./tokens";
 type Step = { title: string; when: string; text: string };
 
 const DEFAULT: Step[] = [
-  { title: "Apply online", when: "Any time", text: "Send us a short form. We reply within two working days with dates and fees." },
-  { title: "Visit", when: "Weekdays 9:00–14:00", text: "Tour the campus, sit in a lesson and meet the head of year." },
-  { title: "Assessment", when: "First Saturday of the month", text: "A friendly written test and a conversation. No preparation needed." },
-  { title: "Offer", when: "Within one week", text: "We send a place offer with a fee schedule and a start date." },
-  { title: "Enrol", when: "Before term starts", text: "Upload documents, pay the acceptance fee and receive your portal login." },
+  { title: "Enquire or apply", when: "Any time", text: "Fill the online application form or contact the school office." },
+  { title: "Visit", when: "By appointment", text: "Tour the campus and meet the school administrator. Call the office to book a time." },
+  { title: "Assessment", when: "Date from the school office", text: "Your child may be invited for an entrance assessment. The office will give you the date." },
+  { title: "Offer", when: "After assessment", text: "The school will contact you about the outcome and the next steps." },
+  { title: "Enrol", when: "Before term starts", text: "Complete your registration and documents at the school office." },
 ];
 
 // A real sequence, so numbering is meaningful here. The gold line fills step by step.

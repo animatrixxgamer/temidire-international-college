@@ -2,39 +2,46 @@ import type { Metadata } from "next";
 import "./globals.css";
 import RootClient from "@/components/RootClient";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://temidirecollege.ng").replace(/\/$/, "");
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://temidiregroupofschool.com.ng").replace(/\/$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Temidire International College — Ondo",
-    template: "%s · Temidire International College",
+    default: "Temidire Group of Schools — Ondo City",
+    template: "%s · Temidire Group of Schools",
   },
   description:
-    "Temidire International College, Ondo Town: Creche, Nursery, Primary and Secondary education with small classes, committed teachers and results you can see each term.",
-  keywords: ["Temidire", "school", "Ondo", "Nigeria", "college", "primary", "secondary"],
+    "Temidire Group of Schools, Oka, Ondo City: Nursery, Primary and College education. Discipline, Hardwork, Excellence — Let Your Light Shine.",
+  keywords: ["Temidire", "Temidire Group of Schools", "Temidire International College", "school", "Ondo City", "Ondo State", "Nigeria", "nursery", "primary", "college"],
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
+  applicationName: "Temidire Group of Schools",
+  appleWebApp: {
+    capable: true,
+    title: "Temidire",
+    statusBarStyle: "black-translucent",
+  },
   openGraph: {
-    title: "Temidire International College — Ondo",
-    description: "Where curiosity becomes character. Admissions open for the 2026/2027 session.",
-    siteName: "Temidire International College",
+    title: "Temidire Group of Schools — Ondo City",
+    description: "Nursery, Primary and College education in Oka, Ondo City. Let Your Light Shine.",
+    siteName: "Temidire Group of Schools",
     url: SITE_URL,
     locale: "en_NG",
     type: "website",
     images: [
       {
-        url: "/images/assembly.webp",
-        width: 1200,
-        height: 630,
-        alt: "Morning assembly at Temidire International College",
+        url: "/images/school-emblem.png",
+        width: 1024,
+        height: 1024,
+        alt: "Temidire Group of Schools emblem — Let Your Light Shine",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Temidire International College — Ondo",
-    description: "Where curiosity becomes character. Admissions open for the 2026/2027 session.",
-    images: ["/images/assembly.webp"],
+    title: "Temidire Group of Schools — Ondo City",
+    description: "Nursery, Primary and College education in Oka, Ondo City. Let Your Light Shine.",
+    images: ["/images/school-emblem.png"],
   },
 };
 

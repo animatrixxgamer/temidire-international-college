@@ -2,11 +2,10 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { TransitionLink } from "@/components/motion/PageTransition";
-import { onImgError } from "@/lib/img";
 import { EASE_OUT } from "@/components/motion/tokens";
 import { schools } from "@/content/siteContent";
 
-/** Four tall panels that behave like book spines; hover/focus expands one. Mobile: accordion. */
+/** School panels that behave like book spines; hover/focus expands one. Mobile: accordion. */
 export default function SchoolSpines() {
   const reduce = useReducedMotion();
   const [activeMobile, setActiveMobile] = useState<number | null>(0);
@@ -23,11 +22,7 @@ export default function SchoolSpines() {
             onMouseEnter={() => setActiveMobile(i)}
             aria-label={`${s.name}: ${s.ages}`}
           >
-            <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.image} alt="" className="h-full w-full object-cover" loading="lazy" onError={onImgError} />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
             <div className="relative mt-auto w-full p-5">
               <p className="font-serif text-2xl [writing-mode:vertical-rl] group-hover:[writing-mode:horizontal-tb] group-focus-visible:[writing-mode:horizontal-tb] md:rotate-180">
                 {s.name}

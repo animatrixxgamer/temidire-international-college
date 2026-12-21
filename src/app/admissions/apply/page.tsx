@@ -30,7 +30,7 @@ const EMPTY: Form = {
   email: "", address: "", notes: "", heardVia: "", consent: false,
 };
 
-const LEVELS = ["CRECHE", "NURSERY", "PRIMARY", "SECONDARY"];
+const LEVELS = ["NURSERY", "PRIMARY", "SECONDARY"];
 const RELATIONSHIPS = ["Mother", "Father", "Guardian", "Other"];
 const HEARD = ["Friend or family", "Church/Mosque", "Online", "Passed by the school", "Radio", "Other"];
 
@@ -389,7 +389,7 @@ export default function ApplyPage() {
                   className="mt-0.5 h-4 w-4 accent-[#C9A24B]"
                 />
                 <span>
-                  I confirm these details are correct and consent to Temidire International College contacting me
+                  I confirm these details are correct and consent to Temidire Group of Schools contacting me
                   about this application.
                 </span>
               </label>

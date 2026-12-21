@@ -14,6 +14,11 @@ export type EnquiryDraft = {
   message?: string;
 };
 
+/** Administration enquiries go to the admin mailbox; everything else to general enquiries. */
+export function enquiryEmail(subject?: string) {
+  return subject && /administrat/i.test(subject) ? school.emails.admin : school.emails.info;
+}
+
 function mailtoHref(draft?: EnquiryDraft) {
   const subject = draft?.subject ? `Website enquiry: ${draft.subject}` : "Enquiry from the website";
   const lines: string[] = [];
@@ -22,7 +27,7 @@ function mailtoHref(draft?: EnquiryDraft) {
   if (draft?.email) lines.push(`Email: ${draft.email}`);
   if (draft?.message) lines.push("", draft.message);
   const body = lines.length ? `&body=${encodeURIComponent(lines.join("\n"))}` : "";
-  return `mailto:${school.email}?subject=${encodeURIComponent(subject)}${body}`;
+  return `mailto:${enquiryEmail(draft?.subject)}?subject=${encodeURIComponent(subject)}${body}`;
 }
 
 export function ContactFallback({ draft }: { draft?: EnquiryDraft }) {
@@ -43,11 +48,12 @@ export function ContactFallback({ draft }: { draft?: EnquiryDraft }) {
       <dl className="mt-4 space-y-3 text-sm">
         <div>
           <dt className="text-xs uppercase tracking-wider text-ivory-100/50">Phone / WhatsApp</dt>
-          <dd className="mt-0.5">
-            <a href={`tel:${school.phone.replace(/[^+\d]/g, "")}`} className="font-semibold text-ivory-100 hover:text-gold-500">
-              {school.phone}
-            </a>
-            <span className="text-ivory-100/50"> · </span>
+          <dd className="mt-0.5 flex flex-wrap gap-x-2">
+            {school.phones.map((p) => (
+              <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`} className="font-semibold text-ivory-100 hover:text-gold-500">
+                {p}
+              </a>
+            ))}
             <a
               href={`https://wa.me/${school.whatsapp}`}
               target="_blank"
@@ -60,9 +66,12 @@ export function ContactFallback({ draft }: { draft?: EnquiryDraft }) {
         </div>
         <div>
           <dt className="text-xs uppercase tracking-wider text-ivory-100/50">Email</dt>
-          <dd className="mt-0.5">
-            <a href={`mailto:${school.email}`} className="font-semibold text-ivory-100 hover:text-gold-500">
-              {school.email}
+          <dd className="mt-0.5 space-y-0.5">
+            <a href={`mailto:${school.emails.info}`} className="block break-all font-semibold text-ivory-100 hover:text-gold-500">
+              {school.emails.info}
+            </a>
+            <a href={`mailto:${school.emails.admin}`} className="block break-all font-semibold text-ivory-100 hover:text-gold-500">
+              {school.emails.admin}
             </a>
           </dd>
         </div>
