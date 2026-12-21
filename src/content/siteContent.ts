@@ -36,7 +36,21 @@ export const school = {
   session: "2026/2027",
   // Not supplied yet — leave empty instead of publishing an invented value.
   hours: "",
-  socials: {} as Record<string, string>,
+  socials: {
+    // Supplied by the school. Opens the School Administrator's public profile.
+    facebook: "https://www.facebook.com/dada.yetunde.9406",
+  } as Record<string, string>,
+  // Google Maps links supplied by the school. Checked before use: the first
+  // supplied link is Independence Grammar School, not the school itself. The
+  // unnamed pin is the only supplied point that is neither the grammar school
+  // nor the junction, so it is used for directions until the school confirms
+  // a named pin for Temidire.
+  maps: {
+    schoolPin: "https://maps.app.goo.gl/61A9sxd9u2r91oRH9",
+    schoolCoords: { lat: 7.0603914, lng: 4.8408803 },
+    independenceGrammarSchool: "https://maps.app.goo.gl/CPwqAihvy9khB5NV9",
+    junctionSignboard: "https://maps.app.goo.gl/VeYCZR7XckHp4Wat8",
+  },
 };
 
 /** Statistics are NOT supplied by the school yet, so none are published. */

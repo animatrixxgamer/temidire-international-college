@@ -74,24 +74,45 @@ export default function ContactPage() {
             >
               Chat on WhatsApp
             </a>
-            {/* Map centred on Ondo City; no exact pin until the school supplies a verified map link */}
-            <div className="relative overflow-hidden rounded-2xl border border-ivory-100/12">
+            {/* Google Map on the school pin supplied for the location check */}
+            <div className="overflow-hidden rounded-2xl border border-ivory-100/12">
               <iframe
-                title="Map of Ondo City"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=4.79%2C7.05%2C4.89%2C7.14&layer=mapnik&marker=7.0955%2C4.8436"
-                className="h-64 w-full grayscale-[30%]"
+                title="Google Map showing the school location on Ola Oluwa Street, Oka, Ondo City"
+                src={`https://www.google.com/maps?q=${school.maps.schoolCoords.lat},${school.maps.schoolCoords.lng}&z=17&output=embed`}
+                className="h-64 w-full"
                 loading="lazy"
-              />
-              <motion.span
-                aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-gold-500"
-                initial={reduce ? false : { y: -30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.4 }}
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
             </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${school.maps.schoolCoords.lat},${school.maps.schoolCoords.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 transition hover:brightness-110"
+              >
+                Get Directions
+              </a>
+              <a
+                href={school.maps.independenceGrammarSchool}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-ivory-100/20 px-5 py-2.5 text-sm text-ivory-100/80 transition hover:border-gold-500 hover:text-gold-500"
+              >
+                Landmark: Independence Grammar School
+              </a>
+              <a
+                href={school.maps.junctionSignboard}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-ivory-100/20 px-5 py-2.5 text-sm text-ivory-100/80 transition hover:border-gold-500 hover:text-gold-500"
+              >
+                Landmark: junction with Temidire signboard
+              </a>
+            </div>
             <p className="text-xs text-ivory-100/40">
-              Map is centred on Ondo City. The school is on Ola Oluwa Street, opposite Independence Grammar School, Oka.
+              The school is on Ola Oluwa Street, opposite Independence Grammar School, Oka. Use the junction with the Temidire signboard as a landmark.
             </p>
           </div>
         </Reveal>
