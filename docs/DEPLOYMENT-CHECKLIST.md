@@ -38,10 +38,11 @@ Not deployment blockers, but still open content items:
 - [x] Vercel branch previews for `d073218`, `28df2e6` and `d85898b` are READY.
 - [x] Administrator photo added (`public/images/administrator-yetunde-dada.jpg`) and set in `src/content/siteContent.ts`; checked on desktop and mobile.
 - [x] `npx tsc --noEmit` exits 0.
-- [x] `npm run build` exits 0.
-- [ ] Back up production database and store the backup outside the repo.
-- [ ] Review old demo records and remove only confirmed demo rows in Admin (never reset).
-- [ ] Owner confirms sign-in on the live site with the existing admin account.
+- [x] `npm run build` and `npm run vercel-build` (with no `DATABASE_URL`) exit 0.
+- [x] Public pages, forms, login, all 20 admin pages, backup endpoint, auth redirects and mobile layouts tested locally.
+- [x] Page titles added for `/contact`, `/admissions/apply` and `/login`; newsletter copy no longer promises email.
+- [ ] Owner signs in on the live site and confirms the existing admin account works.
+- [ ] Owner downloads a backup from Admin → Backups on the live site (or Neon backup) and stores it outside the repo.
 - [ ] Deploy approval from the owner. Do not merge into `main` without approval.
 
 ## C. After deploy — smoke test on the live site
