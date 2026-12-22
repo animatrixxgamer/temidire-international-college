@@ -83,8 +83,8 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-ivory-100/50">Term news by email</h3>
-          <p className="mt-4 text-sm text-ivory-100/60">One short email at the start of each term. No spam.</p>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-ivory-100/50">School updates</h3>
+          <p className="mt-4 text-sm text-ivory-100/60">Join the school&apos;s contact list for future updates. No spam.</p>
           <form onSubmit={subscribe} className="mt-4">
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
@@ -107,7 +107,7 @@ export default function Footer() {
                 {state === "sending" ? "…" : "Join"}
               </button>
             </div>
-            {state === "done" && <p className="mt-2 text-sm text-emerald-600">You're on the list. Thank you.</p>}
+            {state === "done" && <p className="mt-2 text-sm text-emerald-600">You&apos;re on the list. Thank you.</p>}
             {state === "error" && <p className="mt-2 text-sm text-ember-500">Something went wrong. Try again.</p>}
           </form>
           <div className="mt-6 flex flex-wrap gap-2 text-xs text-ivory-100/50">

@@ -5,7 +5,37 @@ Branch: `freebuff/0ae54df81b146de4e1f00243`
 Branch head: see PR #1 (this report is updated in the latest commit)
 Repository: `animatrixxgamer/temidire-international-college`
 
-Status: **Prepared for owner approval. Not merged and not deployed to production.**
+Status: **PR #1 is ready for owner review. Not merged and not deployed to production.**
+
+## Final review pass — 22 December 2026
+
+### Fixes made in this pass
+- Added page metadata layouts for `/contact`, `/admissions/apply` and `/login`. These pages now have their own browser titles and descriptions instead of the site default.
+- Changed the footer newsletter text from "One short email at the start of each term" to "Join the school's contact list for future updates." No newsletter email is sent, so the site no longer promises one.
+- Confirmed `vercel-build` is `node scripts/prisma-generate.mjs && next build`. It has no database command.
+
+### Passed in local testing (temporary SQLite test database)
+- `npx tsc --noEmit`: exit 0.
+- `npm run vercel-build` with `DATABASE_URL` removed: exit 0. This proves the deploy build needs no database and runs no schema command.
+- Public pages `/`, `/schools`, `/admissions`, `/admissions/apply`, `/academics`, `/news`, `/gallery`, `/about`, `/about/leadership`, `/student-life`, `/transport`, `/alumni`, `/contact`, `/login`: all return 200 on desktop 1366×900 and mobile 390×843 with no broken images and no horizontal overflow.
+- Contact form in the browser: saved and showed "Message sent".
+- Contact API: valid 200, invalid 400.
+- Application API: valid 200 with reference, `CRECHE` 400.
+- Newsletter API: valid 200, invalid email 400.
+- Local admin login: session created; wrong password returns 401 with a generic message.
+- All 20 admin pages return 200 after login: overview, applications, students, attendance, scores, reports, timetable, assignments, fees, news, events, gallery, announcements, inbox, staff, users, settings, audit log, backups and system health.
+- Contact message appeared in Admin → Inbox.
+- Backup API returned 200 with backup format `temidire-backup`, version 1, 29 tables, 1 user and 1 contact message.
+- Logged-out `/admin` returns 307 to `/login?next=/admin`; logged-out `/api/admin/backup` returns 403.
+- Admin overview fits a 390px mobile screen with no horizontal overflow.
+- No server errors in the dev log during the tests.
+
+### Preview access
+- The latest working tree is running as the chat's preview server on port 3001. Open it in the Freebuff Browser panel (cloud preview controls). It uses a local test database, not production.
+- Vercel branch previews stay protected by Vercel Authentication. They were not made public, so production security is unchanged. The owner can open them from the Vercel dashboard while signed in.
+
+### Test data note
+- All local test rows and the test database are deleted after testing. Production was never contacted.
 
 ## 1. Branch and commits
 
@@ -19,7 +49,7 @@ Status: **Prepared for owner approval. Not merged and not deployed to production
   - `28df2e6` Keep existing admin account untouched on seed and add deploy checklist
   - `d073218` Add the administrator official photograph
   - `3c9e9d5` Add deployment readiness report and finalize checklist
-  - Latest commit: remove `prisma db push` from `vercel-build`
+  - Latest commits: remove `prisma db push` from `vercel-build`; add metadata layouts and newsletter wording fix
 - Working tree is clean.
 
 ## 2. Vercel configuration
@@ -42,7 +72,7 @@ Status: **Prepared for owner approval. Not merged and not deployed to production
 - `PAYSTACK_SECRET_KEY` was not seen. Online fee payments stay off until it is added.
 - Values are secret/encrypted in Vercel and were not decrypted or printed.
 
-### Production schema safety
+### Production schema safety (confirmed by owner)
 
 - The project has **no Prisma migration history**: there is no `prisma/migrations` folder. It has used `prisma db push` instead.
 - `prisma db push` makes the live database match `schema.prisma`. It can add or remove tables, columns, indexes and constraints. If a destructive change is needed it warns and needs `--accept-data-loss`, but non-interactive builds are still the wrong place for schema changes.
@@ -94,8 +124,10 @@ Not deployment blockers, but still open content items:
 
 ## 7. Deployment steps after approval
 
-1. Back up production database and review old demo records (recommended before deploy; the deploy build no longer writes the schema).
-2. Confirm the owner can sign in on the current live site.
-3. Owner approves the draft PR and merges it into `main`.
+1. Owner signs in on the current live site and confirms the existing admin account works.
+2. Owner opens Admin → Backups and downloads the JSON backup. Keep it private. Review old demo rows and remove only confirmed demo rows later. Do not reset the database.
+3. Owner approves and merges PR #1 into `main`.
 4. Deploy to production.
 5. Run the post-deploy checks in `docs/DEPLOYMENT-CHECKLIST.md`: `/api/status` shows the new commit, all pages load 200, photo displays, WhatsApp number opens `2348025697501`, no demo content, admin login works, one test contact message and one test application appear in Admin (delete test rows after checking).
+
+Nothing else is required from code before merge. The backup and login check need the owner's production access.
