@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "School administration and staff directory of Temidire Group of Schools, Ondo City.",
 };
 
-/** "Dr. (Mrs.) Yetunde Dada" → "YD"; honorifics are skipped. */
+/** "Dr. Dada Yetunde Olusola" → "DY"; honorifics are skipped. */
 function initials(name: string) {
   const parts = name.split(" ").filter((w) => w && !/^(mr|mrs|miss|ms|dr|prof)\.?$/i.test(w) && !/^\(.*\)$/.test(w));
   return (parts.length ? parts : name.split(" ")).map((w) => w[0]).slice(0, 2).join("");

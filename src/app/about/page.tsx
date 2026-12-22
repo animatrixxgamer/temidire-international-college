@@ -106,7 +106,7 @@ export default function AboutPage() {
                 />
               ) : (
                 <div className="grid h-28 w-28 shrink-0 place-items-center rounded-full border-2 border-gold-500 bg-navy-950 font-serif text-3xl text-gold-500" aria-hidden>
-                  YD
+                  DY
                 </div>
               )}
               <div className="text-center sm:text-left">

@@ -114,13 +114,13 @@ export const leadership: Array<{
   },
   {
     // confirmed by management: school administrator, not proprietor or principal
-    name: "Dr. (Mrs.) Yetunde Dada",
+    name: "Dr. Dada Yetunde Olusola",
     role: "School Administrator",
     institution: "Temidire Group of Schools",
     // Official photograph supplied by the website owner (file in public/images/).
     photo: "/images/administrator-yetunde-dada.jpg",
     // Management-provided biography, used with the administrator's approval.
-    bio: "Dada Yetunde Olusola is an accomplished educationist, school administrator, and PhD holder in Curriculum Studies (Science Education) from Obafemi Awolowo University, Ile-Ife.\n\nShe is the School Administrator of Temidire Group of Schools, where she provides strategic leadership, promotes academic excellence, and supports effective teaching and learning.\n\nWith extensive experience in educational administration, curriculum development, and science education, she is passionate about improving educational standards, empowering teachers, and creating learning environments where students can thrive.\n\nShe holds a B.Ed. in Biology Education and an M.Sc. in Education (Zoology), alongside professional teaching qualifications, including TRCN and Qualified Teacher Status (QTS) in England.\n\nShe is committed to lifelong learning, educational innovation, and the development of future generations.",
+    bio: "Dada Yetunde Olusola is an accomplished educationist, school administrator, and PhD holder in Curriculum Studies (Science Education) from Obafemi Awolowo University, Ile-Ife.\n\nShe holds:\n\n- PhD in Curriculum Studies (Science Education), Obafemi Awolowo University.\n- B.Ed. in Biology Education.\n- M.Sc. in Education (Zoology).\n- Teachers Registration Council of Nigeria (TRCN) qualification.\n- Qualified Teacher Status (QTS) in England.\n\nShe has experience in educational administration, curriculum development, and science education. She is passionate about improving educational standards, empowering teachers, promoting academic excellence, and creating learning environments where students can thrive.\n\nShe is committed to lifelong learning, educational innovation, and developing future generations.",
   },
 ];
 
