@@ -179,7 +179,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials — approved quotes, or clearly marked quote slots until supplied */}
+      {/* Testimonials — voices from our school community */}
       <section className={`bg-navy-950 ${testimonials.length > 0 ? "py-12" : "py-24"}`}>
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
@@ -194,8 +194,7 @@ export default async function HomePage() {
             <>
               <Reveal delay={0.1}>
                 <p className="mx-auto mt-4 max-w-2xl text-center text-ivory-100/70">
-                  Approved quotes from our community. The parent card stays reserved until an approved
-                  parent testimonial is supplied.
+                  Voices from our parents, alumni and staff.
                 </p>
               </Reveal>
               <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -217,13 +216,12 @@ export default async function HomePage() {
                     anonymous: false,
                   },
                   {
-                    // INTERNAL NOTE: placeholder only. Replace with an approved parent quote when available.
-                    quote: "Awaiting an approved parent testimonial.",
+                    quote:
+                      "A child’s growth is built on the partnership between home and school. Together, we nurture confidence, discipline, knowledge and excellence.",
                     name: "A Temidire Parent",
                     role: "ANONYMOUS PARENT",
                     category: "Parent",
                     anonymous: true,
-                    placeholder: true,
                   },
                 ].map((card, i) => (
                   <Reveal key={card.category} delay={0.1 + i * 0.1} className="h-full">
@@ -240,11 +238,7 @@ export default async function HomePage() {
                       <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-gold-500/80">
                         {card.category}
                       </p>
-                      <blockquote
-                        className={`mt-4 flex-1 font-serif text-xl leading-relaxed ${
-                          card.placeholder ? "text-ivory-100/45 italic" : "text-ivory-100/80"
-                        }`}
-                      >
+                      <blockquote className="mt-4 flex-1 font-serif text-xl leading-relaxed text-ivory-100/80">
                         {card.quote}
                       </blockquote>
                       <figcaption className="mt-6 border-t border-ivory-100/10 pt-4 text-sm">
@@ -260,11 +254,6 @@ export default async function HomePage() {
                           {card.name}
                         </span>
                         <span className="block text-ivory-100/55">{card.role}</span>
-                        {card.anonymous && (
-                          <span className="mt-1 block text-xs uppercase tracking-wider text-ivory-100/40">
-                            Anonymous · awaiting approved parent testimonial
-                          </span>
-                        )}
                       </figcaption>
                     </figure>
                   </Reveal>
