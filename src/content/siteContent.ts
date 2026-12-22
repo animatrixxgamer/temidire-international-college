@@ -47,15 +47,15 @@ export const school = {
 };
 
 /**
- * Verified counters only. Sources: management (Primary School established in
- * 1980; new ownership in 2016) and the school's admission flyer (three
- * programmes: Nursery, Primary, College). Student, teacher, graduate and
- * result figures are NOT confirmed, so they are not shown.
+ * Homepage numbers band restored from the original baseline (6b91bc0) at the
+ * owner's request. The figures are the original first-version values, not new
+ * statistics.
  */
-export const stats: Array<{ label: string; value: number; suffix: string; plain?: boolean }> = [
-  { label: "Primary School established", value: 1980, suffix: "", plain: true },
-  { label: "New ownership", value: 2016, suffix: "", plain: true },
-  { label: "Programmes offered", value: 3, suffix: "" },
+export const stats: Array<{ label: string; value: number; suffix: string }> = [
+  { label: "Students", value: 512, suffix: "" },
+  { label: "Years of excellence", value: 20, suffix: "" },
+  { label: "WAEC credit passes", value: 96, suffix: "%" },
+  { label: "Qualified teachers", value: 46, suffix: "" },
 ];
 
 /** Programmes confirmed on the school's admission flyer: Nursery, Primary, College. */

@@ -11,6 +11,12 @@ export default function ContactPage() {
   const reduce = useReducedMotion();
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [mapMode, setMapMode] = useState<"map" | "satellite">("map");
+  const mapQuery = encodeURIComponent("Ondo Town, Ondo State, Nigeria");
+  const mapSrc =
+    mapMode === "map"
+      ? "https://www.openstreetmap.org/export/embed.html?bbox=4.79%2C7.05%2C4.89%2C7.14&layer=mapnik"
+      : `https://maps.google.com/maps?q=${mapQuery}&t=k&z=13&ie=UTF8&iwloc=&output=embed`;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,21 +84,66 @@ export default function ContactPage() {
             >
               Chat on WhatsApp
             </a>
-            {/* Map of Ondo — original OpenStreetMap presentation with animated gold dot */}
-            <div className="relative overflow-hidden rounded-2xl border border-ivory-100/12">
-              <iframe
-                title="Map of Ondo Town"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=4.79%2C7.05%2C4.89%2C7.14&layer=mapnik"
-                className="h-64 w-full grayscale-[30%]"
-                loading="lazy"
-              />
-              <motion.span
-                aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-gold-500"
-                initial={reduce ? false : { y: -30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.4 }}
-              />
+            {/* Map of Ondo — OpenStreetMap by default, with optional satellite view and map links */}
+            <div>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <div role="group" aria-label="Map view" className="inline-flex overflow-hidden rounded-full border border-ivory-100/20">
+                  <button
+                    type="button"
+                    onClick={() => setMapMode("map")}
+                    aria-pressed={mapMode === "map"}
+                    className={`px-3 py-1.5 text-xs font-semibold transition ${
+                      mapMode === "map" ? "bg-gold-500 text-navy-950" : "text-ivory-100/70 hover:text-gold-500"
+                    }`}
+                  >
+                    Map
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMapMode("satellite")}
+                    aria-pressed={mapMode === "satellite"}
+                    className={`px-3 py-1.5 text-xs font-semibold transition ${
+                      mapMode === "satellite" ? "bg-gold-500 text-navy-950" : "text-ivory-100/70 hover:text-gold-500"
+                    }`}
+                  >
+                    Satellite
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-3 text-xs font-semibold">
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(school.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-500 hover:text-gold-300"
+                  >
+                    Open in Google Maps ↗
+                  </a>
+                  <a
+                    href="https://www.openstreetmap.org/#map=13/7.10/4.84"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-500 hover:text-gold-300"
+                  >
+                    Open in OpenStreetMap ↗
+                  </a>
+                </div>
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-ivory-100/12">
+                <iframe
+                  key={mapMode}
+                  title={mapMode === "map" ? "Map of Ondo Town" : "Satellite map of Ondo Town"}
+                  src={mapSrc}
+                  className={`h-64 w-full ${mapMode === "map" ? "grayscale-[30%]" : ""}`}
+                  loading="lazy"
+                />
+                <motion.span
+                  aria-hidden
+                  className="pointer-events-none absolute left-1/2 top-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-gold-500"
+                  initial={reduce ? false : { y: -30, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.4 }}
+                />
+              </div>
             </div>
             <p className="text-xs text-ivory-100/40">
               School address: {school.address}. The map is centred on Ondo Town. The exact school

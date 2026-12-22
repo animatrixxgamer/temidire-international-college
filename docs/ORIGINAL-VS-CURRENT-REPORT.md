@@ -70,7 +70,7 @@ Files: `src/content/siteContent.ts`, `src/components/motion/Testimonials.tsx`, `
 Files: `src/content/siteContent.ts`, `src/components/motion/Extras.tsx`, `src/app/page.tsx`.
 - Original: `stats[]` had four invented values: 512 students, 20 years, 96% WAEC credit passes, 46 qualified teachers. The homepage `CountUp` band animated them. The alumni page also had three invented counters (18 sets, 1,200+ alumni, 92% in university or beyond).
 - Correction branch: `stats[]` became empty and the homepage band was hidden; alumni counters were removed.
-- Current branch: `stats[]` has three confirmed facts only: **1980** Primary School established, **2016** new ownership, **3** programmes (Nursery, Primary, College). The homepage band animates them with `CountUp`. `plain` was added to `CountUp` so years show without a thousands comma. No student, teacher, graduate or exam-result figure is published.
+- Current branch (owner follow-up, 22 Dec 2026): the homepage numbers band and `stats[]` were restored from baseline `6b91bc0` on the owner's request: four-column `CountUp` band with **512 Students**, **20 Years of excellence**, **96% WAEC credit passes**, **46 Qualified teachers**. The temporary “Confirmed facts about our school” section with 1980 / 2016 / 3 was removed from the homepage. The history timeline on `/about` and the homepage still shows only the confirmed 1980 and 2016 milestones.
 
 ### History and timeline
 Files: `src/content/siteContent.ts`, `src/components/motion/Timeline.tsx`, `src/app/about/page.tsx`, `src/app/page.tsx`.
@@ -114,8 +114,8 @@ Files: `src/components/motion/Preloader.tsx`, `src/components/motion/Crest.tsx`,
 
 ### About and leadership pages
 Files: `src/app/about/page.tsx`, `src/app/about/leadership/page.tsx`, `src/app/schools/page.tsx`, `src/app/academics/page.tsx`, `src/content/siteContent.ts`.
-- About: invented founding story, vision, mission, value list, principal welcome (Mrs. Akinwale) and stock principal photo removed. Current page shows confirmed group identity, address, motto, values, tagline, confirmed history and timeline, administrator card for Dr. (Mrs.) Yetunde Dada (management-provided biography, official photo), proprietor and principal names, and six genuine facility photographs. Mission/vision are marked as awaiting management approval.
-- Leadership: original displayed four invented leaders with stock portraits and six invented staff. Current shows confirmed leadership: Pastor Dayo Babatunde (Proprietor), Mr Femi Oluyemi (Principal), Dr. (Mrs.) Yetunde Dada (School Administrator, official photo with 4:5 crop or initials fallback). Staff directory comes only from `/admin/staff`; no invented fallback staff.
+- About: invented founding story, vision, mission, value list, principal welcome (Mrs. Akinwale) and stock principal photo removed. Current page shows confirmed group identity, address, motto, values, tagline, confirmed history and timeline, administrator card for Dr. (Mrs.) Yetunde Dada (management-provided biography, official photo), proprietor and principal names, and six genuine facility photographs. The shared `ImageReveal` wipe was fixed so the facility photos are no longer clipped. Mission/vision are marked as awaiting management approval.
+- Leadership: original displayed four invented leaders with stock portraits and six invented staff. Current shows confirmed leadership: Pastor Dayo Babatunde (Proprietor), Mr Femi Oluyemi (Principal), Dr. (Mrs.) Yetunde Dada (School Administrator, official photo with 4:5 crop or initials fallback). The public staff directory is temporarily hidden until the school confirms names and roles; no invented fallback staff and no database records changed.
 - Schools: four programmes including Creche changed to three confirmed programmes Nursery, Primary, College; note that Primary School was established in 1980; no stock illustrations used.
 - Academics: programmes/subjects copy softened to confirmed/general guide wording; term calendar now pulls events from the database and shows an empty note when none are published instead of invented dates.
 
@@ -164,7 +164,7 @@ Files: `prisma/schema.prisma`, `prisma/seed.ts`, `src/app/api/apply/route.ts`, `
 ### Mobile responsiveness and performance
 - No layout framework or breakpoint change in the global shell. Mobile behaviours were preserved: hamburger menu with emblem, accordion school panels, responsive grids, mobile preloader and motion-reduction rules.
 - Images: larger genuine school photographs and emblem replace small stock images; physics lab and admin photo added; icon/manifest added for installable web app. Gallery thumbnails and lazy loading unchanged.
-- Current local checks: desktop 1366×900 and mobile 390×844 showed no broken images, no horizontal page overflow, all headings revealed, counters showing 1980 / 2016 / 3; local pages return 200 (portal redirects to login).
+- Current local checks: desktop 1366×900 and mobile 390×844 showed no broken images, no horizontal page overflow, all headings revealed, and the restored baseline counters showing 512 / 20 / 96% / 46; local pages return 200 (portal redirects to login).
 - `npx tsc --noEmit` and `npm run vercel-build` exited 0 earlier in this branch. No production performance measurement was done; no speedup is claimed.
 
 ### Other visual or functional changes / docs and assets

@@ -77,36 +77,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Numbers band — verified counters only */}
-      {stats.length > 0 && (
-        <Section className="bg-navy-800 py-24" parallax={0}>
-          <div className="mx-auto max-w-6xl px-6">
-            <Reveal>
-              <div className="text-center">
-                <p className="text-sm tracking-wide text-gold-500">Temidire at a glance</p>
-                <h2 className="mt-2 font-serif text-3xl md:text-5xl">Confirmed facts about our school</h2>
-              </div>
-            </Reveal>
-            <div
-              className={`mt-12 grid gap-6 ${
-                stats.length >= 4 ? "grid-cols-2 md:grid-cols-4" : "grid-cols-1 sm:grid-cols-3"
-              }`}
-            >
-              {stats.map((s) => (
-                <Item
-                  key={s.label}
-                  className="rounded-2xl border border-gold-500/20 bg-navy-950/40 p-8 text-center"
-                >
-                  <p className="font-serif text-5xl text-gold-500 md:text-6xl">
-                    <CountUp to={s.value} suffix={s.suffix} plain={s.plain} />
-                  </p>
-                  <p className="mt-3 text-sm text-ivory-100/70">{s.label}</p>
-                </Item>
-              ))}
-            </div>
-          </div>
-        </Section>
-      )}
+      {/* Numbers band — original first-version section from 6b91bc0 */}
+      <Section className="bg-navy-800 py-24" parallax={0}>
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 md:grid-cols-4">
+          {stats.map((s) => (
+            <Item key={s.label} className="text-center">
+              <p className="font-serif text-5xl text-gold-500 md:text-6xl">
+                <CountUp to={s.value} suffix={s.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-ivory-100/70">{s.label}</p>
+            </Item>
+          ))}
+        </div>
+      </Section>
 
       {/* History — verified milestones only */}
       <section className="bg-navy-900 py-24">
