@@ -10,7 +10,7 @@ Status: **PR #1 is ready for owner review. Not merged and not deployed to produc
 ## Homepage restoration — 22 December 2026
 
 - The homepage design was compared with `main`. The numbers band and the testimonial section had been hidden, the history timeline was only on `/about`, the school panels had lost their hover image layer, and the preloader was simplified.
-- Restored on the homepage: counters with three confirmed facts (1980 Primary School established, 2016 new ownership, 3 programmes); a testimonial section with three clearly marked quote slots (no invented quote or name); the confirmed 1980/2016 history timeline; layered hover visuals on the school panels; and a richer intro animation around the official emblem.
+- Restored on the homepage: counters with three confirmed facts (1980 Primary School established, 2016 new ownership, 3 programmes); a testimonial section with three clearly marked quote slots (no invented quote or name); the confirmed 1980/2016 history timeline; layered hover visuals on the school panels; and a gold line-sketch preloader intro with rings, glow, gold dust, wordmark and motto.
 - Fixed two existing display bugs: split headings stayed hidden on desktop, and the second timeline dot overlapped its year.
 - Full details and screenshots are in `docs/HOMEPAGE-RESTORATION-REPORT.md` and `docs/screenshots/`.
 - `npx tsc --noEmit` and `npm run vercel-build` exited 0. Local desktop 1366×900 and mobile 390×844 checks passed: no broken images, no horizontal page overflow, all headings visible, counters show 1980 / 2016 / 3.

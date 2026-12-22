@@ -4,7 +4,7 @@ Date: 22 December 2026
 Repository: `animatrixxgamer/temidire-international-college`
 Branch: `freebuff/0ae54df81b146de4e1f00243`
 PR: [#2](https://github.com/animatrixxgamer/temidire-international-college/pull/2)
-Compared originals: `main` before PR #1 (`6b91bc0`), PR #1 final `de0e38a`, PR #2 branch `0d9ebc9` plus the mobile Timeline fix from this QA.
+Compared originals: `main` before PR #1 (`6b91bc0`), PR #1 final `de0e38a`, PR #2 branch commits `9bfebc0` → `0d9ebc9` → `0ad7acb` → `6c8f481`.
 
 Recommendation: **GO** for PR #2. See the end of this report for scope and remaining owner-side production checks.
 
@@ -13,13 +13,13 @@ Recommendation: **GO** for PR #2. See the end of this report for scope and remai
 | Feature | Original `main` | Current PR #2 | Result |
 |---|---|---|---|
 | **Homepage** | Hero, marquee, four book-spine school panels with stock hover photos, Why Temidire ribbon, four invented counters, news/events with demo fallbacks, three invented testimonials, stock gallery, gold CTA. | Hero kept. Three confirmed programme panels with emblem-watermark hover and gold accent. Confirmed values ribbon. Three confirmed counters. Homepage history timeline. News/events from database with clear empty notes. Three styled testimonial quote slots (no invented quotes). Six real school photos. Gold CTA kept. All 10 sections present in order on desktop and mobile. | **PASS** |
-| **Preloader** | 201-line inline SVG crest drawn stroke by stroke, invented Latin motto `SCIENTIA · ET · VIRTUS`, curtain wipe; plays once per session; skip, hidden-tab skip, ceiling timer. | Official school emblem, drawing gold rings, drifting dashed ring, warm glow, wordmark `TEMIDIRE`, motto `LET YOUR LIGHT SHINE`, curtain wipe into homepage; plays once per session and did not repeat on reload; click skip and ceiling timer retained; test-only once. | **PASS** (uses official emblem and motto; original source files remain in `docs/original-main-files.zip` for Claude's logo integration) |
+| **Preloader** | 201-line inline SVG crest drawn stroke by stroke, invented Latin motto `SCIENTIA · ET · VIRTUS`, curtain wipe; plays once per session; skip, hidden-tab skip, ceiling timer. | Gold line-sketch crest (`CrestSketch.tsx`) drawn with 11 paths, four drawing gold rings, drifting dashed ring, soft glow, six gold dust particles, wordmark `TEMIDIRE GROUP OF SCHOOLS`, motto `LET YOUR LIGHT SHINE`, curtain wipe into homepage. Plays once per session; click skip, reduced-motion static view and ceiling timer retained. | **PASS** (uses the supplied gold-sketch preloader patch; original source files remain in `docs/original-main-files.zip`) |
 | **Location section** | Contact page only: OpenStreetMap embed, rounded card, grey filter, spring-animated gold dot, note that campus pin was not confirmed. No Google Maps, no directions button, no landmark buttons. | Same Contact page OpenStreetMap embed, same bbox/layer, rounded card, grey filter, spring-animated gold dot and note. Confirmed address shown. OSM marker removed so no pin is shown as the entrance. Unverified Google coordinates, Get Directions and extra landmark buttons removed. | **PASS** |
 | **Statistics** | Four invented values on homepage (`512 students`, `20 years`, `96% WAEC`, `46 teachers`) and three invented alumni counters. | Only three confirmed counters: **1980** Primary School established, **2016** New ownership, **3** Programmes offered. Animated `CountUp`, shown without thousands separators for years. No student, teacher, graduate or result figures. | **PASS** |
 | **Testimonials** | Three invented quotes with invented names; default fallback quotes in the carousel component. | No invented quotes or names. Three designed quotation cards for Parent, Alumnus or alumna, Staff member. Each is clearly marked “Quote slot” and “Name and role to be confirmed”. Carousel appears automatically when real approved quotes are added. | **PASS** |
 | **Timeline** | Five invented milestones 2006–2025, default fallback in component. | Only confirmed milestones: 1980 Primary School established, 2016 new ownership. Shown on `/about` and the homepage. Gold scroll-drawn spine and spring dots. Second dot fixed on desktop. | **PASS** |
-| **Animations** | Reveal, SplitHeading, Lenis smooth scroll, page transitions, custom cursor, marquee, counters, timeline spine, gallery lightbox, preloader, crest SVG. | Navy-and-gold identity and motion system kept. Hero particles/typing caret, marquee, reveal and split headings, ribbon drawing, counters, timeline spine, testimonial carousel, gallery lightbox, preloader rings/glow, page transitions, Lenis and reduced-motion support remain. Split headings now reveal on desktop. | **PASS** |
-| **Mobile UI** | Original responsive layout; stock images. | 390×844: no horizontal overflow on all 13 public pages (scrollWidth = clientWidth = 375), no broken images, no hidden headings, hamburger menu opens, preloader emblem fits at 205×205, map and forms fit. One real issue found and fixed: hidden timeline slide-in caused 6px overflow; fixed with `overflow-x-clip`. | **PASS** |
+| **Animations** | Reveal, SplitHeading, Lenis smooth scroll, page transitions, custom cursor, marquee, counters, timeline spine, gallery lightbox, preloader, crest SVG. | Navy-and-gold identity and motion system kept. Hero particles/typing caret, marquee, reveal and split headings, ribbon drawing, counters, timeline spine, testimonial carousel, gallery lightbox, gold-sketch preloader with rings/glow/gold dust, page transitions, Lenis and reduced-motion support remain. Split headings now reveal on desktop. | **PASS** |
+| **Mobile UI** | Original responsive layout; stock images. | 390×844: no horizontal overflow on all 13 public pages (scrollWidth = clientWidth = 375), no broken images, no hidden headings, hamburger menu opens, preloader gold-sketch crest fits at 208×208, map and forms fit. One real issue found and fixed: hidden timeline slide-in caused 6px overflow; fixed with `overflow-x-clip`. | **PASS** |
 | **Contact page** | OpenStreetMap map, three info cards, WhatsApp button, contact form with fallback. | Confirmed address, working hours, two phones, two emails, WhatsApp `2348025697501`, restored OpenStreetMap card with gold dot and truthful note, form saves to inbox. Contact form tested in browser: 200 and “Message sent”. Invalid API input returns 400. | **PASS** |
 | **Footer** | Old brand, single phone/email, stock crest, newsletter text promising a term email, unconfirmed MoE/WAEC/NECO badges. | Official emblem, Temidire Group of Schools, confirmed address, both phones, both emails, working hours, truthful newsletter text (“contact list for future updates. No spam.”), motto and “Nursery · Primary · College” chips; no Facebook or unconfirmed badges. | **PASS** |
 
@@ -43,13 +43,13 @@ No section disappeared or is shortened. Page height is 6467px desktop and 8304px
 
 ## 3. Opening animation verification
 
-- Official school emblem loaded from `/images/school-emblem.png`.
-- Gold drawing outer ring, drifting dashed inner ring, soft gold glow, wordmark `TEMIDIRE`, motto `LET YOUR LIGHT SHINE`.
-- Desktop and mobile screenshots show correct centring; mobile emblem measured 205×205px.
+- Gold line-sketch crest (`src/components/motion/CrestSketch.tsx`): 11 SVG paths for the shield, cap, flame, torch, book, pen, ribbon and laurel branches; 4 drawing gold rings; drifting dashed ring; soft gold glow; six gold dust particles.
+- Wordmark `TEMIDIRE GROUP OF SCHOOLS` and motto `LET YOUR LIGHT SHINE`. The wordmark wraps to two lines on mobile.
+- Desktop and mobile screenshots show correct centring; mobile crest is 208×208px and the overlay width equals the 375px viewport with no horizontal overflow.
 - Curtain wipe reveals the homepage; no click blocking after exit.
-- Plays once per session (`sessionStorage` key `tmd-preloaded`); reload did not replay it.
-- Reduced motion, hidden-tab skip, click-to-skip, 4-second ceiling timer and 900ms exit fallback are in the component.
-- Only preview-proxy manifest 403 and headless WebGL warnings appeared in console; no preloader errors.
+- Plays once per session (`sessionStorage` key `tmd-preloaded`); direct test showed `tmd-preloaded=1` and reload did not show the overlay again.
+- Timing: 3200ms hold, 900ms exit wipe, 4-second hard ceiling, click-to-skip, hidden-tab skip and reduced motion retained. Reduced motion shows the static sketch and dismisses quickly.
+- Only preview-proxy manifest 403 and headless WebGL warnings appeared in console; no app or preloader errors.
 
 ## 4. Location section verification
 
@@ -87,8 +87,8 @@ Titles are correct on every page. Header and footer navigation links resolved to
 
 ## 7. Technical and functional checks
 
-- `npx tsc --noEmit`: exit 0.
-- `npm run vercel-build`: exit 0. Build still runs `node scripts/prisma-generate.mjs && next build`; no database push or seed.
+- `npx tsc --noEmit`: exit 0 on the latest PR #2 commit.
+- `npm run vercel-build`: exit 0 on the latest PR #2 commit (full production build after `0d9ebc9`, the mobile Timeline fix and the gold-sketch preloader patch). Build still runs `node scripts/prisma-generate.mjs && next build`; no database push or seed.
 - No broken images on any page.
 - No missing headings; no hidden split headings after scroll-in.
 - No hydration errors, page errors or app console errors on any tested page.
@@ -98,7 +98,14 @@ Titles are correct on every page. Header and footer navigation links resolved to
 - Test contact rows created during QA were deleted from the local test database.
 - Original-vs-current report and original file ZIP remain in `docs/ORIGINAL-VS-CURRENT-REPORT.md` and `docs/original-main-files.zip`.
 
-## 8. Screenshots
+## 8. PR #2 contents, security and Vercel preview
+
+- PR #2 branch commits: `9bfebc0` (homepage restoration), `0d9ebc9` (original location restoration, report and original-files ZIP), `0ad7acb` (mobile Timeline overflow fix and final QA report), `6c8f481` (gold line-sketch preloader from the supplied patch).
+- All restoration changes in this report are in PR #2: confirmed homepage sections, counters, timeline, testimonial quote slots, gold-sketch preloader, restored OpenStreetMap location presentation and mobile Timeline fix.
+- Security and database protections: no change from `main`/PR #1 in `src/lib/auth.ts`, `src/lib/auth-server.ts`, `src/lib/guards.ts`, `src/middleware.ts`, admin backup/restore routes, Prisma schema, API route validation, `scripts/prisma-generate.mjs` or `package.json`. PR #2 changes are limited to public UI/content components, docs and screenshots. `vercel-build` still runs no schema push, migration or seed.
+- Vercel preview: the preview is protected by Vercel Authentication, so anonymous page access redirects to login. Verification uses the Vercel commit status and deployment link attached to the latest PR #2 commit on GitHub, plus the Vercel “Deployment has completed” status.
+
+## 9. Screenshots
 
 ### Desktop homepage
 ![Desktop homepage](screenshots/final-homepage-desktop.jpg)
@@ -118,8 +125,8 @@ Titles are correct on every page. Header and footer navigation links resolved to
 ### Testimonial section
 ![Testimonial section](screenshots/final-testimonials.jpg)
 
-## 9. Recommendation
+## 10. Recommendation
 
-**GO** for merging PR #2. The branch has the restored homepage structure, confirmed counters, complete testimonial quote cards, confirmed history timeline, official-emblem preloader with rings/glow/motto, restored original OpenStreetMap location presentation without an unverified entrance pin, working navigation and forms, clean mobile layout, passing TypeScript and passing production build.
+**GO** for merging PR #2. The branch has the restored homepage structure, confirmed counters, complete testimonial quote cards, confirmed history timeline, gold line-sketch preloader with rings/glow/gold dust/motto, restored original OpenStreetMap location presentation without an unverified entrance pin, working navigation and forms, clean mobile layout, passing TypeScript and passing production build.
 
 Restrictions observed: PR #2 was not merged, nothing was deployed, production data and credentials were not touched, security improvements remain, and the site was not redesigned. Owner-side production backup and production admin login checks from earlier deployment steps remain owner actions before any production deploy.

@@ -9,7 +9,7 @@ Repository: `animatrixxgamer/temidire-international-college`
 |---|---|---|
 | Original `main` before the corrections | `6b91bc0` | The version before PR #1 changed content and design. All "original" files in the ZIP come from this commit. |
 | PR #1 final branch commit | `de0e38a` | Content corrections, security and deployment fixes. Merged into `main` as `90a979a` by the owner on 22 December 2026 at 17:16 UTC. |
-| Current feature branch | `freebuff/0ae54df81b146de4e1f00243` (PR #2) | Starts at `9bfebc0` (homepage restoration) and now also has the location restoration and this report. |
+| Current feature branch | `freebuff/0ae54df81b146de4e1f00243` (PR #2) | Commits `9bfebc0` (homepage restoration), `0d9ebc9` (original location restoration + original files ZIP), `0ad7acb` (mobile Timeline fix + final QA) and `6c8f481` (gold line-sketch preloader). |
 
 The assistant did not modify `main`, did not merge, did not deploy and did not change production data or credentials. The branch history was not reset or overwritten; new work is added as a new commit.
 
@@ -43,6 +43,7 @@ On top of the current branch:
 - The note is kept truthful: it shows the confirmed address, says the map is centred on Ondo Town, says the exact entrance pin is not confirmed, and says **no point on the map is shown as the entrance**. It keeps the signboard junction as a landmark.
 - The unverified coordinate pin, Google Maps embed, coordinate-based directions button and landmark buttons are removed. `src/content/siteContent.ts` now keeps `school.maps` empty with a comment explaining why.
 - All confirmed contact details (address, hours, two phones, two emails, WhatsApp) are kept.
+- Final QA rechecked the restored location section on desktop and mobile: OpenStreetMap iframe title “Map of Ondo Town”, same bbox/layer, animated gold dot, confirmed address and truthful note; no Google Maps links, no directions button and no entrance pin.
 
 ## 2. Categorised list of all changes from original `6b91bc0` to current branch
 
@@ -83,7 +84,7 @@ Files: `src/components/motion/Preloader.tsx`, `src/components/RootClient.tsx`, `
 - Original dependencies: `react`, `framer-motion` (`motion`, `useReducedMotion`), Tailwind colour classes (`bg-navy-950`) and CSS tokens. **No image, font file or external asset was used by the preloader.** The motto font was `Georgia, 'Times New Roman', serif`.
 - Separate original `src/components/motion/Crest.tsx` was a different SVG crest component (motto default “SCIENTIA · ET · VIRTUS”, used by Header, Footer, About and Login). The original Preloader did not import Crest; it repeated its own SVG strokes.
 - Correction branch: replaced both with the official school emblem image `public/images/school-emblem.png`. `Crest.tsx` now renders that image; Preloader shows the emblem fade/scale with the curtain wipe. The Latin motto and invented crest were removed.
-- Current branch: the preloader has the official emblem with drawing gold rings, drifting dashed ring, glow, wordmark “TEMIDIRE” and motto “Let Your Light Shine”, still with the sessionStorage, skip, ceiling and curtain-wipe safety behaviour.
+- Current branch: the preloader has a gold line-sketch crest (`src/components/motion/CrestSketch.tsx`, from the supplied `preloader-gold-sketch.patch`) with 11 drawing paths, four drawing gold rings, drifting dashed ring, glow, six gold dust particles, wordmark “TEMIDIRE GROUP OF SCHOOLS” and motto “Let Your Light Shine”. It keeps the sessionStorage, skip, reduced-motion, ceiling and curtain-wipe safety behaviour.
 - The original Preloader and Crest source files are included **unchanged** in the ZIP for Claude. They were not recreated or approximated.
 
 ### School logo and branding
@@ -108,7 +109,7 @@ Files: `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/components
 Files: `src/components/motion/Preloader.tsx`, `src/components/motion/Crest.tsx`, `src/components/motion/Testimonials.tsx`, `src/components/motion/Timeline.tsx`, `src/components/motion/Extras.tsx`, `src/components/motion/primitives.tsx`, `src/components/motion/AdmissionsSteps.tsx`, `src/components/SchoolSpines.tsx`.
 - `src/app/globals.css`, motion tokens (`src/components/motion/tokens.ts`), `SmoothScroll` (Lenis desktop only, reduced motion off), `CustomCursor`, `PageTransition` / `src/app/template.tsx`, `ScrollProgress`, `Reveal`, `ImageReveal`, `Marquee`, `TiltCard`, `RouteMap`, `Gallery` lightbox, `LostBook` and `Portal` remain in the codebase.
 - Correction branch had removed default testimonial quotes, default timeline milestones, stock hover images on school panels, and replaced the animated SVG crest/preloader with the official emblem.
-- Current branch restored the school panel hover visual and richer emblem intro, added the homepage counters/timeline/testimonial slots, and fixed `SplitHeading` so headings reveal on desktop. `CountUp` gained the `plain` option.
+- Current branch restored the school panel hover visual and added the gold line-sketch preloader intro, homepage counters, homepage timeline, testimonial quote slots and mobile Timeline overflow clip. It also fixed `SplitHeading` so headings reveal on desktop. `CountUp` gained the `plain` option.
 - Admission steps animation kept its drawing-line behaviour; copy changed to confirmed process steps (no invented reply times, assessment day or acceptance fee).
 
 ### About and leadership pages
@@ -167,7 +168,7 @@ Files: `prisma/schema.prisma`, `prisma/seed.ts`, `src/app/api/apply/route.ts`, `
 - `npx tsc --noEmit` and `npm run vercel-build` exited 0 earlier in this branch. No production performance measurement was done; no speedup is claimed.
 
 ### Other visual or functional changes / docs and assets
-- Docs: original had `README.md`, `docs/CONTENT-CORRECTION-SHEET.md`, `docs/DEPLOYMENT.md`, `docs/REAL-CONTENT-CHECKLIST.md`. Added `docs/CONTENT-AUDIT.md`, `docs/DEPLOYMENT-CHECKLIST.md`, `docs/FINAL-CONTENT-UPDATE-REPORT.md`, `docs/HOMEPAGE-RESTORATION-REPORT.md`, `docs/READINESS-REPORT.md`, `docs/VERIFICATION-REPORT.md`, this report, and preview screenshots under `docs/screenshots/`.
+- Docs: original had `README.md`, `docs/CONTENT-CORRECTION-SHEET.md`, `docs/DEPLOYMENT.md`, `docs/REAL-CONTENT-CHECKLIST.md`. Added `docs/CONTENT-AUDIT.md`, `docs/DEPLOYMENT-CHECKLIST.md`, `docs/FINAL-CONTENT-UPDATE-REPORT.md`, `docs/HOMEPAGE-RESTORATION-REPORT.md`, `docs/READINESS-REPORT.md`, `docs/VERIFICATION-REPORT.md`, `docs/FINAL-QA-REPORT.md`, this report, and preview screenshots under `docs/screenshots/`.
 - Assets: added `public/icons/*`, `public/manifest.webmanifest`, `public/images/school-emblem.png`, `public/images/physics-lab.webp`, `public/images/administrator-yetunde-dada.jpg`, `scripts/make-emblem-icons.py`; replaced five school photos; updated favicon/apple-icon/icon.
 - Page metadata layouts added for `/contact`, `/admissions/apply`, `/login`.
 - `robots.ts`, `sitemap.ts`, `layout.tsx`, `global-error.tsx` updated with the new brand/domain/contact details.
