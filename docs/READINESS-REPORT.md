@@ -35,7 +35,7 @@ Status: **PR #1 is ready for owner review. Not merged and not deployed to produc
 - Vercel branch previews stay protected by Vercel Authentication. They were not made public, so production security is unchanged. The owner can open them from the Vercel dashboard while signed in.
 
 ### Test data note
-- All local test rows and the test database are deleted after testing. Production was never contacted.
+- The preview uses a temporary local SQLite database at `prisma/dev.db` (git-ignored) with one test admin and the test form rows. Delete this file after review. Production was never contacted.
 
 ## 1. Branch and commits
 
