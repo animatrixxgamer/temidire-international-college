@@ -1,6 +1,6 @@
 /**
  * Seed: super admin only.
- * Safe to re-run (upserts by unique key). Reads .env itself.
+ * Safe to re-run: an existing account is never changed. Reads .env itself.
  * Run: npm run db:seed
  *
  * No demo pupils, parents, scores, attendance, timetable, classrooms, subjects,
@@ -41,19 +41,25 @@ async function main() {
     return;
   }
 
-  const hash = await bcrypt.hash(password, 12);
-
   // ——— Super admin ———
-  await prisma.user.upsert({
-    where: { email },
-    update: { passwordHash: hash, role: "SUPER_ADMIN", active: true },
-    create: {
-      email,
-      passwordHash: hash,
-      name: "School Owner",
-      role: "SUPER_ADMIN",
-    },
-  });
+  // Never change an existing account. If the production admin already exists,
+  // the seed leaves its password, role, name and active state untouched. It only
+  // creates the account when no user with this email exists.
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing) {
+    console.log("Seed: super admin already exists and was left unchanged:", email);
+  } else {
+    const hash = await bcrypt.hash(password, 12);
+    await prisma.user.create({
+      data: {
+        email,
+        passwordHash: hash,
+        name: "School Owner",
+        role: "SUPER_ADMIN",
+      },
+    });
+    console.log("Seed: super admin created:", email);
+  }
 
   // Confirmed session only. Term dates and other settings stay unset until the
   // school confirms them.

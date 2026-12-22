@@ -66,6 +66,7 @@ No deploy, no merge into `main`, no database reset, and no deletion of productio
 ## 2. Seed and deployment safety
 
 - `prisma/seed.ts` rewritten. It now creates only the super admin account, and only when `SUPER_ADMIN_PASSWORD` is set. Without that variable it prints a skip message and exits 0. It does not fall back to a hard-coded password.
+- The seed never changes an existing account. If a user with `SUPER_ADMIN_EMAIL` (or the default email) already exists, its password, role, name and active state are left untouched. It only creates the account when no such user exists. So a manual seed run cannot reset the production admin password.
 - Removed from the seed: demo pupils, demo parent, scores, attendance, timetable, result sheet, Creche classroom and subject, demo staff, classrooms, subjects, bus routes, fees, news, events, term dates and `current_term`.
 - It keeps only the confirmed `current_session` setting (2026/2027).
 - `package.json` `vercel-build` no longer runs `tsx prisma/seed.ts`: `node scripts/prisma-generate.mjs && prisma db push && next build`.
@@ -91,10 +92,20 @@ No deploy, no merge into `main`, no database reset, and no deletion of productio
 | Working hours on `/contact` | present |
 | Old testimonial names on home page | absent |
 
+Later local end-to-end checks (22 December 2026, local SQLite test database only):
+- Seed created one super admin and zero news posts, students, classrooms, subjects, routes or fees. Only the `current_session` setting was written.
+- Running the seed again with a different password left the existing password hash unchanged.
+- Contact form `POST /api/contact` saved one message; invalid input returned 400.
+- Application form `POST /api/apply` saved one application with reference `TMD-2026-20686721`; level `CRECHE` returned 400.
+- Local admin login returned 200 with role `SUPER_ADMIN` and redirect `/admin`.
+- Test database and test rows were deleted after the checks. No production data was touched.
+
 Not verified:
-- Administrator photograph loading on desktop and mobile: the image file is not available.
-- Live database contents, admin login, CMS and end-to-end form saves: no production credentials in the workspace.
+- Administrator photograph loading on desktop and mobile: the image file is not available in the workspace.
+- Live database contents, backup and production admin login: no production credentials or backup file in the workspace.
 - Email delivery: no email provider is configured. No email-notification claim is made.
+
+See `docs/DEPLOYMENT-CHECKLIST.md` for the final pre-deploy and post-deploy checklist.
 
 ## 4. Open questions for management
 
