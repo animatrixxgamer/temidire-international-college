@@ -6,20 +6,15 @@ Status: **Not ready to deploy yet.** See blockers first.
 
 ## A. Blockers before deploy
 
-1. **Administrator photograph is not in the repository.**
-   - The uploaded image did not reach the workspace as a file.
-   - Add the photo file to `public/images/administrator-yetunde-dada.jpg` on this branch.
-   - Then set `photo` for Dr. (Mrs.) Yetunde Dada in `src/content/siteContent.ts`.
-   - Check `/about` and `/about/leadership` on desktop and mobile.
-2. **Production database was not reviewed.**
+1. **Production database was not reviewed.**
    - The workspace has no `DATABASE_URL` and no database backup file.
    - The database owner must run `npm run db:backup -- prod` with the production `DATABASE_URL` and keep the dump safe.
    - Review old demo records in Admin before removing anything. Remove only confirmed demo rows. Do not reset the database.
-3. **Production admin login was not tested.**
+2. **Production admin login was not tested.**
    - Local login was tested and worked. The production account and password were not available.
-4. **Contact form does not send email.**
+3. **Contact form does not send email.**
    - Messages save to Admin → Inbox only. Decide if this is acceptable or add an email provider and test it.
-5. **Content still needs management approval or answers.**
+4. **Content still needs management approval or answers.**
    - Second-term date: 4 January 2026 (past) or 4 January 2027?
    - Approval of the administrator biography and any public Facebook link.
    - Exact wording for the 2018 NNPC award and other achievements.
@@ -38,7 +33,7 @@ Status: **Not ready to deploy yet.** See blockers first.
 - [ ] Back up production database and store the dump outside the repo.
 - [ ] Review old demo records and remove only confirmed demo rows in Admin (never reset).
 - [ ] Confirm host environment variables: `DATABASE_URL`, `AUTH_SECRET`, `SUPER_ADMIN_EMAIL` (optional), `SUPER_ADMIN_PASSWORD` (optional). Add `PAYSTACK_SECRET_KEY` only when payments are ready.
-- [ ] Add the administrator photo file and set the path.
+- [x] Administrator photo added (`public/images/administrator-yetunde-dada.jpg`) and set in `src/content/siteContent.ts`; checked on desktop and mobile.
 - [ ] `npx tsc --noEmit` exits 0.
 - [ ] `npm run build` exits 0.
 - [ ] Deploy approval from the owner. Do not merge into `main` without approval.

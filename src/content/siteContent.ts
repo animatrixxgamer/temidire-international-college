@@ -111,9 +111,8 @@ export const leadership: Array<{
     name: "Dr. (Mrs.) Yetunde Dada",
     role: "School Administrator",
     institution: "Temidire Group of Schools",
-    // Official photograph supplied by the website owner is added here once it is
-    // available as a file in public/images/. Do not use a Facebook photo.
-    photo: null,
+    // Official photograph supplied by the website owner (file in public/images/).
+    photo: "/images/administrator-yetunde-dada.jpg",
     // Management-provided biography, used with the administrator's approval.
     bio: "Dada Yetunde Olusola is an accomplished educationist, school administrator, and PhD holder in Curriculum Studies (Science Education) from Obafemi Awolowo University, Ile-Ife.\n\nShe is the School Administrator of Temidire Group of Schools, where she provides strategic leadership, promotes academic excellence, and supports effective teaching and learning.\n\nWith extensive experience in educational administration, curriculum development, and science education, she is passionate about improving educational standards, empowering teachers, and creating learning environments where students can thrive.\n\nShe holds a B.Ed. in Biology Education and an M.Sc. in Education (Zoology), alongside professional teaching qualifications, including TRCN and Qualified Teacher Status (QTS) in England.\n\nShe is committed to lifelong learning, educational innovation, and the development of future generations.",
   },

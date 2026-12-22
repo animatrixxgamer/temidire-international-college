@@ -27,10 +27,12 @@ No deploy, no merge into `main`, no database reset, and no deletion of productio
 - The biography is labelled in code as management-provided and subject to the administrator's approval.
 
 ### Administrator photograph
-- The photograph attached in the chat did **not** arrive as a file in the workspace, so it could not be copied into `public/images/` or verified.
-- The code is ready: set `photo` for Dr. (Mrs.) Yetunde Dada in `src/content/siteContent.ts` (for example `/images/administrator-yetunde-dada.jpg`) after placing the file in `public/images/`.
-- Until then, the leadership pages show initials and "Official photograph to be added" on the administrator card.
-- No Facebook photo or other substitute was used.
+- The official photo was downloaded from the link supplied by the owner on 22 December 2026. It is an 814×1071 JPEG and matches the photo supplied in chat.
+- Saved as `public/images/administrator-yetunde-dada.jpg` and set as `photo` for Dr. (Mrs.) Yetunde Dada in `src/content/siteContent.ts`. No replacement was generated and no Facebook photo was used.
+- Verified in a browser on `/about/leadership` and `/about`:
+  - Desktop 1366×900: image loaded (814×1071 natural size), shown at 347×433 in a 4:5 crop; alt text "Dr. (Mrs.) Yetunde Dada, School Administrator".
+  - Mobile 390×844: image loaded, shown at 327×409 on `/about/leadership` and 192×240 on `/about`; no horizontal overflow.
+  - The "Official photograph to be added" placeholder is gone.
 
 ### Contact information
 - Official address updated to: No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo, Ondo State, Nigeria. It appears in the footer, contact page, fallback and metadata.
@@ -101,7 +103,6 @@ Later local end-to-end checks (22 December 2026, local SQLite test database only
 - Test database and test rows were deleted after the checks. No production data was touched.
 
 Not verified:
-- Administrator photograph loading on desktop and mobile: the image file is not available in the workspace.
 - Live database contents, backup and production admin login: no production credentials or backup file in the workspace.
 - Email delivery: no email provider is configured. No email-notification claim is made.
 
@@ -111,7 +112,6 @@ See `docs/DEPLOYMENT-CHECKLIST.md` for the final pre-deploy and post-deploy chec
 
 1. Confirm the second-term start date: 4 January 2026 (past) or 4 January 2027?
 2. Does Dr. (Mrs.) Yetunde Dada approve her biography and a public link to her Facebook profile? Which parts are approved?
-3. Please upload her official photograph as a file for `public/images/`.
 4. Which working days apply (hours are confirmed: 7:00 AM–5:00 PM)?
 5. Approve the exact wording for the 2018 NNPC award and any other achievements.
 6. Mission and vision statements.
@@ -130,7 +130,6 @@ See `docs/DEPLOYMENT-CHECKLIST.md` for the final pre-deploy and post-deploy chec
 - Code, type check and production build are ready on the feature branch.
 - Before deployment:
   1. Back up the production database and review old demo records. Do not reset it.
-  2. Add the administrator photograph file and set its path if approved.
-  3. Confirm the open questions above, especially the calendar date and awards.
-  4. Confirm environment variables on the host (`DATABASE_URL`, `AUTH_SECRET`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`).
+  2. Confirm the open questions above, especially the calendar date and awards.
+  3. Confirm environment variables on the host (`DATABASE_URL`, `AUTH_SECRET`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`).
 - Deployment and merge into `main` still need explicit approval.
