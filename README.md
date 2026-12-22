@@ -136,8 +136,9 @@ generates the client from that, so the two can never drift apart.
 
 1. Create a free Neon Postgres project and copy the **pooled** connection string (the host
    contains `-pooler`).
-2. Push the repo and import it at vercel.com. Vercel detects Next.js; `npm run build` runs
-   `prisma generate` (Postgres) before `next build`.
+2. Push the repo and import it at vercel.com. Vercel detects Next.js; `npm run build` and the
+   Vercel build run `node scripts/prisma-generate.mjs && next build`, which generates the
+   Postgres Prisma client before `next build`. No database command runs in the build.
 3. Add these environment variables in the Vercel project:
 
    ```
@@ -153,13 +154,15 @@ generates the client from that, so the two can never drift apart.
    DATABASE_URL="<neon-url>" npm run db:setup:prod
    ```
 
-   That generates the Postgres client, pushes the schema and runs the seed. Run
+   That generates the Postgres client, pushes the schema and runs the seed. Use it only on a
+   new, empty database. Do not re-run `db:setup:prod` on a live database with school records:
+   `prisma db push` can change the schema. The seed never changes an existing account. Run
    `npm run db:local` (or just `npm run dev`) afterwards to put the SQLite client back for local
    work. The two clients share one install slot, so it is one command either way.
 
-5. Sign in and change the demo passwords. If sign-in still refuses, open `/api/status` on the
+5. Sign in with your owner account. If sign-in still refuses, open `/api/status` on the
    deployed site: it names the cause (missing `DATABASE_URL`, no tables yet, wrong client) in
-   plain words.
+   plain words. Create other staff accounts in Admin > Users.
 
 `docs/DEPLOYMENT.md` has the longer version, including custom domains.
 

@@ -7,6 +7,15 @@ Repository: `animatrixxgamer/temidire-international-college`
 
 Status: **PR #1 is ready for owner review. Not merged and not deployed to production.**
 
+## Final audit — 22 December 2026
+
+- PR #1 is open, not draft, with 10 commits on base `main` at `6b91bc0`; the branch head before this audit's documentation commit was `d893240`. The full branch was reviewed again; no security defect or unintended change was found in the 66 changed files.
+- Vercel built the latest PR commit `d893240` as a **preview** deployment (`dpl_2MyyrCxSi6rxQJPqmAgdSxbKLtJ2`) with state **READY**. Its build log shows commit `d893240`, then `npm run vercel-build` running `node scripts/prisma-generate.mjs && next build`, and Prisma client generation. No `prisma db push`, migration, or seed appears in the build command or log. Vercel builds each pushed PR commit; merging to `main` uses the same `vercel-build` command.
+- Newsletter API was tested against the local SQLite database: `Audit.Subscriber@Example.COM` returned 200 and stored `audit.subscriber@example.com`; sending the same address again returned 200 and did not create a duplicate; an invalid email returned 400. The stored row has an `id` and `createdAt`. The footer says “Join the school's contact list for future updates. No spam.” That matches the behaviour: the address is stored, and no newsletter email is sent. Saved addresses are included in the JSON backup (table `newsletterSubscriber`). There is no newsletter admin list screen yet.
+- Backup download was tested locally with the test owner login: `GET /api/admin/backup` returned 200, `Content-Type: application/json`, `Content-Disposition: attachment; filename="temidire-backup-....json"`, `Cache-Control: no-store`, format `temidire-backup` version 1, all 29 tables. The file contains password hashes, so it must stay private. A logged-out request returned 403. The local `npm run db:backup` script also created a timestamped copy. Production backup was not accessed.
+- Existing admin preservation was tested locally: running the seed with a different `SUPER_ADMIN_PASSWORD` left the existing account's password hash, role, name and active state byte-for-byte identical. Running the seed without a password exited 0 and created no account. Only one user and one setting exist; no demo students, news, classrooms, subjects or fees were created. Deploys run neither the seed nor schema push, so the existing production admin account is unchanged by deployment.
+- Documentation was corrected: `docs/DEPLOYMENT.md` and `README.md` no longer say `db:setup:prod` is safe to re-run or that the seed upserts. They now say to use `db:setup:prod` only on a new empty database, to back up first, and how to download a backup safely. `docs/VERIFICATION-REPORT.md` is marked as a historical pre-fix report. Admin health messages no longer suggest reseeding to reset a password, and the schema-missing message now warns live databases to take a backup first.
+
 ## Final review pass — 22 December 2026
 
 ### Fixes made in this pass

@@ -1,5 +1,7 @@
 # Pre-deployment verification report
 
+> Historical report: this is the initial pre-fix review. Later commits resolved the seed and deploy findings. See `docs/READINESS-REPORT.md` and `docs/DEPLOYMENT-CHECKLIST.md` for the current state.
+
 Date: 21 December 2026
 Branch: `freebuff/0ae54df81b146de4e1f00243`
 Base commit: `5347e52` (pushed). This report's changes are in the commit after it.

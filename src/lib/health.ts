@@ -152,7 +152,7 @@ export function classifyDbError(err: unknown): Verdict {
       ok: false,
       code: "database-schema-missing",
       message: "The database is reachable but is missing a table or column this version of the app needs.",
-      fix: "Run `npx prisma db push` once with the production DATABASE_URL, then reload. (Admin → System health names the exact table or column.)",
+      fix: "On a new empty database, run `npx prisma db push` once with its DATABASE_URL, then reload. On a live database, take a backup first. (Admin → System health names the exact table or column.)",
     };
   }
 

@@ -71,9 +71,9 @@ No deploy, no merge into `main`, no database reset, and no deletion of productio
 - The seed never changes an existing account. If a user with `SUPER_ADMIN_EMAIL` (or the default email) already exists, its password, role, name and active state are left untouched. It only creates the account when no such user exists. So a manual seed run cannot reset the production admin password.
 - Removed from the seed: demo pupils, demo parent, scores, attendance, timetable, result sheet, Creche classroom and subject, demo staff, classrooms, subjects, bus routes, fees, news, events, term dates and `current_term`.
 - It keeps only the confirmed `current_session` setting (2026/2027).
-- `package.json` `vercel-build` no longer runs `tsx prisma/seed.ts`: `node scripts/prisma-generate.mjs && prisma db push && next build`.
+- `package.json` `vercel-build` no longer runs the seed. Commit `289e07e` also removed `prisma db push`; the final build is `node scripts/prisma-generate.mjs && next build`.
 - `prisma/schema.prisma` comments no longer list `CRECHE` as a valid arm or level.
-- Existing production records were not touched. The live database may still contain demo records from earlier seeds. Back it up with `npm run db:backup -- prod`, review each table in Admin, and remove only confirmed demo rows. Do not reset the database.
+- Existing production records were not touched. The live database may still contain demo records from earlier seeds. Back it up from **Admin → Backups** (owner login), or with `DATABASE_URL="<neon-url>" npm run db:backup -- prod` (needs `pg_dump`), review each table in Admin, and remove only confirmed demo rows. Do not reset the database.
 - Updated `docs/CONTENT-AUDIT.md`, `docs/DEPLOYMENT.md` and `README.md` to match.
 
 ## 3. Checks run
