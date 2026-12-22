@@ -27,8 +27,9 @@ Not deployment blockers, but still open content items:
 
 ## B. Pre-deploy checks
 
-- [x] Branch and commit are correct (`d073218`). `main` was not changed.
+- [x] Branch and commit are correct. `main` was not changed.
 - [x] `prisma/seed.ts` changes are in the commit. `vercel-build` does not run the seed.
+- [x] `vercel-build` no longer runs `prisma db push`. Deploy only generates the Prisma client and builds.
 - [x] Schema diff against `main` is comments only; no data-affecting table changes.
 - [x] Existing production admin account is safe:
   - Deploy does **not** run the seed.
@@ -45,7 +46,7 @@ Not deployment blockers, but still open content items:
 
 ## C. After deploy — smoke test on the live site
 
-- [ ] `GET /api/status` shows `ok: true`, Postgres client, and the expected commit (`d073218` or the merge commit).
+- [ ] `GET /api/status` shows `ok: true`, Postgres client, and the merge/deploy commit.
 - [ ] `/`, `/about`, `/about/leadership`, `/contact`, `/transport`, `/admissions`, `/admissions/apply`, `/schools`, `/gallery`, `/news` return 200.
 - [ ] `/about/leadership` shows the administrator photo and all three leaders.
 - [ ] `/contact` shows the new address, 7:00 AM–5:00 PM, and the Google Map.

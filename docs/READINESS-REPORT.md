@@ -2,7 +2,7 @@
 
 Date: 22 December 2026
 Branch: `freebuff/0ae54df81b146de4e1f00243`
-Latest commit: `d073218`
+Branch head: see PR #1 (this report is updated in the latest commit)
 Repository: `animatrixxgamer/temidire-international-college`
 
 Status: **Prepared for owner approval. Not merged and not deployed to production.**
@@ -10,29 +10,30 @@ Status: **Prepared for owner approval. Not merged and not deployed to production
 ## 1. Branch and commits
 
 - Remote `main`: `6b91bc0` (unchanged).
-- Feature branch tip: `d073218` (pushed to origin).
-- Branch is 5 commits ahead of `main` and 0 behind.
+- Feature branch tip: pushed to origin (see PR #1).
+- Branch is ahead of `main` and 0 behind.
 - Commits included:
   - `5347e52` Update school identity, content and branding to Temidire Group of Schools
   - `03dee1e` Add Facebook link, Google Maps directions and verification report
   - `d85898b` Apply verified school details and remove demo seed data
   - `28df2e6` Keep existing admin account untouched on seed and add deploy checklist
   - `d073218` Add the administrator official photograph
+  - `3c9e9d5` Add deployment readiness report and finalize checklist
+  - Latest commit: remove `prisma db push` from `vercel-build`
 - Working tree is clean.
 
 ## 2. Vercel configuration
 
 - Project: `temidire-international-college` (team `animatrixx-gamer`).
-- No `vercel.json` in the repository; Vercel uses the package script `vercel-build`:
-  `node scripts/prisma-generate.mjs && prisma db push && next build`.
-- `vercel-build` does **not** run the seed.
+- No `vercel.json` in the repository; Vercel uses the package script `vercel-build`.
+- `vercel-build` was changed to `node scripts/prisma-generate.mjs && next build`. It no longer runs `prisma db push` or the seed. Deploys now only build code and never write the database.
 - Vercel deployments from the branch:
   - `d073218`: READY (preview, not production)
   - `28df2e6`: READY (preview)
   - `d85898b`: READY (preview)
   - Older `03dee1e` and `5347e52`: failed during `vercel-build` with a Prisma error, before the seed was removed from the build.
 - Production site still runs old build `6b91bc0`; `/api/status` shows `ok: true`, Postgres scheme.
-- Preview URLs are protected by Vercel Authentication, so the pages could not be opened without a Vercel login. The READY state confirms the Vercel build and `prisma db push` completed.
+- Preview URLs are protected by Vercel Authentication, so the pages could not be opened without a Vercel login. The READY state confirms the Vercel build completed. Those preview builds ran the old `vercel-build` that still had `prisma db push`; new builds will not.
 
 ### Environment variables seen in Vercel (names only; values not read)
 
@@ -40,6 +41,14 @@ Status: **Prepared for owner approval. Not merged and not deployed to production
 - Present for production, preview and development (from the Neon integration): `DATABASE_URL` and other `POSTGRES_*`/`NEON_*` connection values.
 - `PAYSTACK_SECRET_KEY` was not seen. Online fee payments stay off until it is added.
 - Values are secret/encrypted in Vercel and were not decrypted or printed.
+
+### Production schema safety
+
+- The project has **no Prisma migration history**: there is no `prisma/migrations` folder. It has used `prisma db push` instead.
+- `prisma db push` makes the live database match `schema.prisma`. It can add or remove tables, columns, indexes and constraints. If a destructive change is needed it warns and needs `--accept-data-loss`, but non-interactive builds are still the wrong place for schema changes.
+- The Vercel build log for deployment `d073218` (22 December 2026) showed `prisma db push` connected to Neon database `neondb`, schema `public`, and printed: "The database is already in sync with the Prisma schema." So there was no schema drift at that time. The schema is also unchanged from `main` except comments. This is build-log evidence, not a fresh direct database inspection.
+- Even though no drift was found, `prisma db push` was removed from `vercel-build` so future deploys cannot modify the database. Schema changes, if ever needed, must be applied by hand after a backup and review, never during a build.
+- The Admin → Backups page exists on the current production build (`main`): `/admin/backup` redirects to login, and `/api/admin/backup` returns 403 without an owner session. So the owner can use it after signing in.
 
 ## 3. Production database and backup
 
@@ -55,7 +64,8 @@ Status: **Prepared for owner approval. Not merged and not deployed to production
 
 - Deployment no longer runs the seed.
 - `prisma/seed.ts` now creates the super admin only when no account with that email exists. It never changes an existing account's password, role, name or active state. Local test confirmed the hash stayed the same after a second seed run with a different password.
-- `prisma/schema.prisma` diff against `main` is comments only. No table, column or relation changes. `prisma db push` on deploy does not drop or alter data.
+- `prisma/schema.prisma` diff against `main` is comments only. No table, column or relation changes.
+- Deployment no longer runs `prisma db push`, so a deploy cannot add, drop or alter tables, columns or rows.
 - The seed no longer creates demo pupils, parents, scores, attendance, timetable, results, Creche rows, staff, routes, fees, news, events or term dates.
 - Production admin login was **not** confirmed because the production password is not available here. The owner should sign in once before and after deploy.
 
@@ -84,7 +94,7 @@ Not deployment blockers, but still open content items:
 
 ## 7. Deployment steps after approval
 
-1. Back up production database and review old demo records.
+1. Back up production database and review old demo records (recommended before deploy; the deploy build no longer writes the schema).
 2. Confirm the owner can sign in on the current live site.
 3. Owner approves the draft PR and merges it into `main`.
 4. Deploy to production.
