@@ -12,11 +12,13 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [mapMode, setMapMode] = useState<"map" | "satellite">("map");
-  const mapQuery = encodeURIComponent("Ondo Town, Ondo State, Nigeria");
+  // Confirmed school location: https://maps.app.goo.gl/61A9sxd9u2r91oRH9
+  const schoolLat = 7.0603889;
+  const schoolLon = 4.8408889;
   const mapSrc =
     mapMode === "map"
-      ? "https://www.openstreetmap.org/export/embed.html?bbox=4.79%2C7.05%2C4.89%2C7.14&layer=mapnik"
-      : `https://maps.google.com/maps?q=${mapQuery}&t=k&z=13&ie=UTF8&iwloc=&output=embed`;
+      ? `https://www.openstreetmap.org/export/embed.html?bbox=${schoolLon - 0.012}%2C${schoolLat - 0.012}%2C${schoolLon + 0.012}%2C${schoolLat + 0.012}&layer=mapnik&marker=${schoolLat}%2C${schoolLon}`
+      : `https://maps.google.com/maps?q=Temidire+Group+of+Schools@${schoolLat},${schoolLon}&t=k&z=17&ie=UTF8&iwloc=&output=embed`;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,8 +40,8 @@ export default function ContactPage() {
     <main className="pt-16">
       <section className="mx-auto max-w-4xl px-6 pb-12 pt-20 text-center">
         <Reveal>
-          <p className="text-sm tracking-wide text-gold-500">Contact us</p>
-          <SplitHeading text="Come and see us on an ordinary day" className="mt-3 font-serif text-3xl md:text-5xl" />
+          <SplitHeading text="Contact Us" className="mt-3 font-serif text-3xl md:text-5xl" />
+          <p className="mx-auto mt-4 max-w-2xl text-ivory-100/70">Come and see us on an ordinary day.</p>
         </Reveal>
       </section>
 
@@ -56,14 +58,27 @@ export default function ContactPage() {
               <p className="mt-1 font-semibold">{school.hours}</p>
             </div>
             <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
-              <p className="text-xs uppercase tracking-wider text-ivory-100/50">Phone</p>
-              <div className="mt-1 flex flex-wrap gap-x-4 font-semibold">
-                {school.phones.map((p) => (
-                  <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`} className="hover:text-gold-500">
-                    {p}
-                  </a>
-                ))}
-              </div>
+              <p className="text-xs uppercase tracking-wider text-ivory-100/50">Principal</p>
+              <p className="mt-1 font-semibold">Mr Femi Olayemi — Principal</p>
+              <a
+                href={`tel:${school.principalPhone.replace(/[^\d+]/g, "")}`}
+                className="mt-1 inline-block font-semibold hover:text-gold-500"
+              >
+                {school.principalPhone}
+              </a>
+            </div>
+            <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+              <p className="text-xs uppercase tracking-wider text-ivory-100/50">School Administrator</p>
+              <p className="mt-1 font-semibold">School Administrator</p>
+              <p className="text-sm text-ivory-100/60">Official WhatsApp</p>
+              <a
+                href={`https://wa.me/${school.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-navy-950"
+              >
+                Chat with School Administrator
+              </a>
             </div>
             <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
               <p className="text-xs uppercase tracking-wider text-ivory-100/50">Email</p>
@@ -76,14 +91,6 @@ export default function ContactPage() {
                 {school.emails.admin}
               </a>
             </div>
-            <a
-              href={`https://wa.me/${school.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-navy-950"
-            >
-              Chat on WhatsApp
-            </a>
             {school.socials?.facebook && (
               <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
                 <p className="text-xs uppercase tracking-wider text-ivory-100/50">Facebook</p>
@@ -127,7 +134,7 @@ export default function ContactPage() {
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs font-semibold">
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(school.address)}`}
+                    href="https://maps.app.goo.gl/61A9sxd9u2r91oRH9"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gold-500 hover:text-gold-300"
@@ -135,7 +142,7 @@ export default function ContactPage() {
                     Open in Google Maps ↗
                   </a>
                   <a
-                    href="https://www.openstreetmap.org/#map=13/7.10/4.84"
+                    href={`https://www.openstreetmap.org/?mlat=${7.0603889}&mlon=${4.8408889}#map=17/${7.0603889}/${4.8408889}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gold-500 hover:text-gold-300"
@@ -147,7 +154,7 @@ export default function ContactPage() {
               <div className="relative overflow-hidden rounded-2xl border border-ivory-100/12">
                 <iframe
                   key={mapMode}
-                  title={mapMode === "map" ? "Map of Ondo Town" : "Satellite map of Ondo Town"}
+                  title={mapMode === "map" ? "Map of Temidire Group of Schools" : "Satellite map of Temidire Group of Schools"}
                   src={mapSrc}
                   className={`h-64 w-full ${mapMode === "map" ? "grayscale-[30%]" : ""}`}
                   loading="lazy"
@@ -159,12 +166,17 @@ export default function ContactPage() {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.4 }}
                 />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-9 rounded-full bg-navy-950/90 px-2 py-0.5 text-xs font-semibold text-gold-500"
+                >
+                  Temidire Group of Schools
+                </span>
               </div>
             </div>
             <p className="text-xs text-ivory-100/40">
-              School address: {school.address}. The map is centred on Ondo Town. The exact school
-              entrance pin has not been confirmed yet, so no point on this map is shown as the entrance.
-              Use the junction with the Temidire signboard as a landmark.
+              School address: {school.address}. The map shows the confirmed school location. Use the links
+              above for directions.
             </p>
           </div>
         </Reveal>

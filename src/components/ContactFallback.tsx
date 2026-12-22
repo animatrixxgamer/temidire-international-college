@@ -47,20 +47,25 @@ export function ContactFallback({ draft }: { draft?: EnquiryDraft }) {
 
       <dl className="mt-4 space-y-3 text-sm">
         <div>
-          <dt className="text-xs uppercase tracking-wider text-ivory-100/50">Phone / WhatsApp</dt>
+          <dt className="text-xs uppercase tracking-wider text-ivory-100/50">Principal (telephone)</dt>
           <dd className="mt-0.5 flex flex-wrap gap-x-2">
             {school.phones.map((p) => (
               <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`} className="font-semibold text-ivory-100 hover:text-gold-500">
                 {p}
               </a>
             ))}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs uppercase tracking-wider text-ivory-100/50">School Administrator (WhatsApp)</dt>
+          <dd className="mt-0.5">
             <a
               href={`https://wa.me/${school.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-ivory-100 hover:text-gold-500"
             >
-              WhatsApp
+              Chat with School Administrator
             </a>
           </dd>
         </div>

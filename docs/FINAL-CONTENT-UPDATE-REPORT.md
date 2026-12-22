@@ -20,7 +20,7 @@ No deploy, no merge into `main`, no database reset, and no deletion of productio
 ### Leadership
 - `leadership` now lists:
   - Pastor Dayo Babatunde — Proprietor (no invented bio or photo).
-  - Mr Femi Oluyemi — Principal (no invented bio or photo).
+  - Mr Femi Olayemi — Principal (no invented bio or photo).
   - Dr. (Mrs.) Yetunde Dada — School Administrator, with the management-provided biography.
 - `/about/leadership` now shows a photo when supplied, or initials while no photo is set. Photo styling is 4:5 crop (`object-cover object-top`) with alt text `<name>, <role>`.
 - `/about` shows the administrator card with the full biography, and names the proprietor and principal.
