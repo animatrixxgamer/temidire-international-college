@@ -84,6 +84,22 @@ export default function ContactPage() {
             >
               Chat on WhatsApp
             </a>
+            {school.socials?.facebook && (
+              <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+                <p className="text-xs uppercase tracking-wider text-ivory-100/50">Facebook</p>
+                <a
+                  href={school.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-2 font-semibold hover:text-gold-500"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 21v-7h2.3l.35-2.7h-2.65V9.5c0-.78.2-1.3 1.35-1.3h1.4V5.8c-.24-.03-1.07-.1-2-.1-1.98 0-3.35 1.2-3.35 3.45V11.3H8.5V14h2.45v7h2.55z" />
+                  </svg>
+                  Follow us on Facebook
+                </a>
+              </div>
+            )}
             {/* Map of Ondo — OpenStreetMap by default, with optional satellite view and map links */}
             <div>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

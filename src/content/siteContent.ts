@@ -36,9 +36,10 @@ export const school = {
   session: "2026/2027",
   // confirmed by management: working hours only, no opening days yet
   hours: "7:00 AM–5:00 PM",
-  // Management confirms the school has no official social-media accounts yet.
-  // The administrator's Facebook profile is not linked publicly until she approves it.
-  socials: {} as Record<string, string>,
+  // Confirmed by management: official school Facebook Page.
+  socials: {
+    facebook: "https://www.facebook.com/profile.php?id=61583949384888",
+  } as Record<string, string>,
   // No confirmed map pin for the school entrance yet. The supplied Google Maps
   // links are not used as the school entrance: one is another school and the
   // unnamed pin is unconfirmed. The contact map is centred on Ondo Town until
