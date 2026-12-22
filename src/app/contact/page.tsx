@@ -12,11 +12,13 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [mapMode, setMapMode] = useState<"map" | "satellite">("map");
-  const mapQuery = encodeURIComponent("Ondo Town, Ondo State, Nigeria");
+  // Confirmed school location: https://maps.app.goo.gl/61A9sxd9u2r91oRH9
+  const schoolLat = 7.0603889;
+  const schoolLon = 4.8408889;
   const mapSrc =
     mapMode === "map"
-      ? "https://www.openstreetmap.org/export/embed.html?bbox=4.79%2C7.05%2C4.89%2C7.14&layer=mapnik"
-      : `https://maps.google.com/maps?q=${mapQuery}&t=k&z=13&ie=UTF8&iwloc=&output=embed`;
+      ? `https://www.openstreetmap.org/export/embed.html?bbox=${schoolLon - 0.012}%2C${schoolLat - 0.012}%2C${schoolLon + 0.012}%2C${schoolLat + 0.012}&layer=mapnik&marker=${schoolLat}%2C${schoolLon}`
+      : `https://maps.google.com/maps?q=${schoolLat},${schoolLon}&t=k&z=17&ie=UTF8&iwloc=&output=embed`;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,7 +129,7 @@ export default function ContactPage() {
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs font-semibold">
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(school.address)}`}
+                    href="https://maps.app.goo.gl/61A9sxd9u2r91oRH9"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gold-500 hover:text-gold-300"
@@ -135,7 +137,7 @@ export default function ContactPage() {
                     Open in Google Maps ↗
                   </a>
                   <a
-                    href="https://www.openstreetmap.org/#map=13/7.10/4.84"
+                    href={`https://www.openstreetmap.org/?mlat=${7.0603889}&mlon=${4.8408889}#map=17/${7.0603889}/${4.8408889}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gold-500 hover:text-gold-300"
@@ -162,9 +164,8 @@ export default function ContactPage() {
               </div>
             </div>
             <p className="text-xs text-ivory-100/40">
-              School address: {school.address}. The map is centred on Ondo Town. The exact school
-              entrance pin has not been confirmed yet, so no point on this map is shown as the entrance.
-              Use the junction with the Temidire signboard as a landmark.
+              School address: {school.address}. The map shows the confirmed school location. Use the
+              junction with the Temidire signboard as a landmark.
             </p>
           </div>
         </Reveal>
