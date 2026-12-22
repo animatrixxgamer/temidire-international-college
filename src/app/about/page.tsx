@@ -120,7 +120,7 @@ export default function AboutPage() {
                   <p className="mt-3 max-w-xl whitespace-pre-line text-sm text-ivory-100/75">{admin.bio}</p>
                 )}
                 <p className="mt-4 text-sm text-ivory-100/70">
-                  Proprietor: Pastor Dayo Babatunde · Principal: Mr Femi Oluyemi
+                  Proprietor: Pastor Dayo Babatunde · Principal: Mr Femi Olayemi
                 </p>
                 <Link href="/about/leadership" className="mt-4 inline-block text-sm font-semibold text-gold-500 hover:text-gold-300">
                   Leadership &amp; staff →

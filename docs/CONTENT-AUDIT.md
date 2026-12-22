@@ -18,7 +18,7 @@ confirmed by the school, and what the school still needs to supply.
 | Working hours | 7:00 AM–5:00 PM (days not confirmed) | Management, Dec 2026 |
 | History | Primary School established in 1980; bought by Pastor Dayo and Sike Babatunde in 2016 | Management, Dec 2026 |
 | Proprietor | Pastor Dayo Babatunde | Management, Dec 2026 |
-| Principal | Mr Femi Oluyemi | Management, Dec 2026 |
+| Principal | Mr Femi Olayemi | Management, Dec 2026 |
 | Transport coverage | Buses run throughout Ondo town, extending to Igunsin–Bagbe | Management, Dec 2026 |
 | Social media | No official school accounts | Management, Dec 2026 |
 | General email | info@temidiregroupofschool.com.ng | School |
