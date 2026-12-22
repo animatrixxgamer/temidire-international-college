@@ -52,8 +52,17 @@ export const school = {
   },
 };
 
-/** Statistics are NOT supplied by the school yet, so none are published. */
-export const stats: Array<{ label: string; value: number; suffix: string }> = [];
+/**
+ * Verified counters only. Sources: management (Primary School established in
+ * 1980; new ownership in 2016) and the school's admission flyer (three
+ * programmes: Nursery, Primary, College). Student, teacher, graduate and
+ * result figures are NOT confirmed, so they are not shown.
+ */
+export const stats: Array<{ label: string; value: number; suffix: string; plain?: boolean }> = [
+  { label: "Primary School established", value: 1980, suffix: "", plain: true },
+  { label: "New ownership", value: 2016, suffix: "", plain: true },
+  { label: "Programmes offered", value: 3, suffix: "" },
+];
 
 /** Programmes confirmed on the school's admission flyer: Nursery, Primary, College. */
 export const schools = [

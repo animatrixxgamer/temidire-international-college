@@ -45,21 +45,27 @@ export function Reveal({
 export function SplitHeading({ text, className = "" }: { text: string; className?: string }) {
   const reduce = useReducedMotion();
   return (
-    <h2 className={className} aria-label={text}>
+    <motion.h2
+      className={className}
+      aria-label={text}
+      initial={reduce ? false : "hidden"}
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
+    >
       {text.split(" ").map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
           <motion.span
             className="inline-block"
-            initial={reduce ? false : { y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: i * 0.06, ease: EASE_OUT }}
+            variants={{
+              hidden: { y: "110%" },
+              show: { y: 0, transition: { duration: 0.7, delay: i * 0.06, ease: EASE_OUT } },
+            }}
           >
             {w}&nbsp;
           </motion.span>
         </span>
       ))}
-    </h2>
+    </motion.h2>
   );
 }
 

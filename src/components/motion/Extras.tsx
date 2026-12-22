@@ -49,12 +49,15 @@ export function CountUp({
   prefix = "",
   duration = 1.8,
   format,
+  plain = false,
 }: {
   to: number;
   suffix?: string;
   prefix?: string;
   duration?: number;
   format?: (n: number) => string;
+  /** Show the number without thousands separators (for years such as 1980). */
+  plain?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
@@ -69,7 +72,7 @@ export function CountUp({
   return (
     <span ref={ref} className="tabular">
       {prefix}
-      {format ? format(v) : v.toLocaleString()}
+      {format ? format(v) : plain ? String(v) : v.toLocaleString()}
       {suffix}
     </span>
   );
