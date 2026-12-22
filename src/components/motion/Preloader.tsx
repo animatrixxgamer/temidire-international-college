@@ -1,10 +1,10 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import CrestSketch from "./CrestSketch";
 
 // Time the emblem stays before the curtain wipes away.
-const ENTRY_HOLD_MS = 1800;
+const ENTRY_HOLD_MS = 3200;
 // Hard ceiling: if the intro has not finished by now (e.g. the tab was opened
 // in the background and timers are throttled), we dismiss anyway. This is the
 // guarantee that the overlay can never sit over the page and swallow clicks.
@@ -145,9 +145,20 @@ export default function Preloader({ onDone }: { onDone?: () => void }) {
                 strokeLinecap="round"
                 initial={reduce ? false : { pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: reduce ? 0.01 : 1.5, ease: [0.2, 0.7, 0.2, 1] }}
+                transition={{ duration: reduce ? 0.01 : 0.52, ease: [0.2, 0.7, 0.2, 1] }}
               />
             </g>
+            <motion.circle
+              cx="130"
+              cy="130"
+              r="111"
+              fill="none"
+              stroke="#c9a24b"
+              strokeWidth="1"
+              initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 0.52, delay: reduce ? 0 : 0.22, ease: "easeInOut" }}
+            />
             <motion.circle
               cx="130"
               cy="130"
@@ -170,32 +181,39 @@ export default function Preloader({ onDone }: { onDone?: () => void }) {
             aria-label="Temidire Group of Schools emblem"
             initial={reduce ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.82 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: reduce ? 0.01 : 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={{ duration: reduce ? 0.01 : 0.8, delay: 0, ease: [0.2, 0.7, 0.2, 1] }}
           >
-            <Image
-              src="/images/school-emblem.png"
-              alt=""
-              width={1024}
-              height={1024}
-              priority
-              sizes="256px"
-              className="h-52 w-52 object-contain drop-shadow-[0_0_32px_rgba(201,162,75,0.25)] md:h-60 md:w-60"
-            />
+            <CrestSketch still={!!reduce} />
           </motion.div>
         </div>
 
+        {!reduce &&
+          [[4, 12], [92, 8], [-6, 52], [104, 46], [14, 80], [86, 76]].map(([x, y], i) => (
+            <motion.span
+              key={i}
+              aria-hidden
+              className="absolute h-1 w-1 rounded-full bg-gold-500"
+              style={{ left: `${x}%`, top: `${y}%` }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0, 0.9, 0], y: -24 }}
+              transition={{ duration: 2.2, delay: 0.3 + i * 0.15 }}
+            />
+          ))}
+
         {/* wordmark + motto fade up under the emblem */}
         <motion.div
-          className="relative mt-6 text-center"
+          className="relative mt-14 text-center"
           initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: reduce ? 0.01 : 0.8,
-            delay: reduce ? 0 : 0.35,
+            delay: reduce ? 0 : 1.6,
             ease: [0.2, 0.7, 0.2, 1],
           }}
         >
-          <p className="font-serif text-lg tracking-[0.35em] text-ivory-100/90">TEMIDIRE</p>
+          <p className="max-w-[18rem] px-2 font-serif text-lg leading-snug tracking-[0.18em] text-ivory-100/90 md:max-w-none">
+            TEMIDIRE GROUP OF SCHOOLS
+          </p>
           <p className="mt-2 text-[0.65rem] uppercase tracking-[0.3em] text-gold-500/90">
             Let Your Light Shine
           </p>
