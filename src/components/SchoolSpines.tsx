@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { TransitionLink } from "@/components/motion/PageTransition";
+import { onImgError } from "@/lib/img";
 import { EASE_OUT } from "@/components/motion/tokens";
 import { schools } from "@/content/siteContent";
 
@@ -22,7 +23,21 @@ export default function SchoolSpines() {
             onMouseEnter={() => setActiveMobile(i)}
             aria-label={`${s.name}: ${s.ages}`}
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+            <span
+              aria-hidden
+              className="absolute left-0 top-0 z-10 h-1 w-full origin-left scale-x-0 bg-gold-500 transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+            />
+            <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={s.image}
+                alt=""
+                loading="lazy"
+                onError={onImgError}
+                className="absolute inset-0 h-full w-full scale-110 object-contain p-8 opacity-20 transition-transform duration-700 group-hover:scale-100 group-focus-visible:scale-100"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-navy-900/20" />
+            </div>
             <div className="relative mt-auto w-full p-5">
               <p className="font-serif text-2xl [writing-mode:vertical-rl] group-hover:[writing-mode:horizontal-tb] group-focus-visible:[writing-mode:horizontal-tb] md:rotate-180">
                 {s.name}

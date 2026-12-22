@@ -14,7 +14,7 @@ export default function Timeline({ items = [] }: { items?: Milestone[] }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
   return (
-    <ol ref={ref} className="relative mx-auto max-w-4xl px-6 py-16">
+    <ol ref={ref} className="relative mx-auto max-w-4xl overflow-x-clip px-6 py-16">
       <span aria-hidden className="absolute bottom-16 left-6 top-16 w-px bg-ivory-100/15 md:left-1/2" />
       <motion.span
         aria-hidden
@@ -28,7 +28,7 @@ export default function Timeline({ items = [] }: { items?: Milestone[] }) {
         >
           <motion.span
             aria-hidden
-            className={`absolute left-[-5px] top-2 h-3 w-3 rounded-full bg-gold-500 md:left-auto ${i % 2 ? "md:-left-[6px]" : "md:-right-[6px]"}`}
+            className={`absolute left-[-5px] top-2 h-3 w-3 rounded-full bg-gold-500 ${i % 2 ? "md:left-[-6px]" : "md:left-auto md:right-[-6px]"}`}
             initial={reduce ? false : { scale: 0 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true, amount: 0.8 }}

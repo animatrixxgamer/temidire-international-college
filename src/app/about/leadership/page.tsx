@@ -1,51 +1,11 @@
 import type { Metadata } from "next";
 import { Reveal, SplitHeading } from "@/components/motion/primitives";
 import { leadership } from "@/content/siteContent";
-import { prisma } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Leadership & staff",
   description: "School administration and staff directory of Temidire Group of Schools, Ondo City.",
 };
-
-export const dynamic = "force-dynamic";
-
-type DirectoryEntry = {
-  id: string;
-  name: string;
-  role: string;
-  bio: string | null;
-};
-
-/** Titles come from /admin/staff. No invented fallback list. */
-async function getStaffDirectory(): Promise<DirectoryEntry[]> {
-  try {
-    const profiles = await prisma.staffProfile.findMany({
-      where: { user: { active: true } },
-      select: {
-        id: true,
-        title: true,
-        roleTitle: true,
-        bio: true,
-        user: { select: { name: true, role: true } },
-        classTeacherOf: { select: { name: true } },
-      },
-      orderBy: { staffNo: "asc" },
-    });
-    return profiles.map((p) => ({
-      id: p.id,
-      name: p.title && !p.user.name.startsWith(p.title) ? `${p.title} ${p.user.name}` : p.user.name,
-      role:
-        p.roleTitle ??
-        (p.classTeacherOf
-          ? `Class Teacher, ${p.classTeacherOf.name}`
-          : p.user.role.toLowerCase().replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())),
-      bio: p.bio,
-    }));
-  } catch {
-    return []; // DB unreachable
-  }
-}
 
 /** "Dr. (Mrs.) Yetunde Dada" → "YD"; honorifics are skipped. */
 function initials(name: string) {
@@ -53,9 +13,7 @@ function initials(name: string) {
   return (parts.length ? parts : name.split(" ")).map((w) => w[0]).slice(0, 2).join("");
 }
 
-export default async function LeadershipPage() {
-  const people = await getStaffDirectory();
-
+export default function LeadershipPage() {
   return (
     <main className="pt-16">
       <section className="mx-auto max-w-4xl px-6 pb-12 pt-20 text-center">
@@ -108,28 +66,9 @@ export default async function LeadershipPage() {
             <h2 className="font-serif text-3xl">Our staff &amp; class teachers</h2>
             <p className="mt-2 opacity-70">Staff profiles are added by the school administration.</p>
           </Reveal>
-          {people.length > 0 ? (
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {people.map((s, i) => (
-                <Reveal key={s.id} delay={i * 0.05}>
-                  <li className="flex items-center gap-4 rounded-xl border border-navy-950/10 bg-white/60 p-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy-950 font-serif text-lg text-gold-500">
-                      {initials(s.name)}
-                    </span>
-                    <div>
-                      <p className="font-semibold">{s.name}</p>
-                      <p className="text-sm opacity-70">{s.role}</p>
-                      {s.bio && <p className="mt-1 text-sm opacity-60">{s.bio}</p>}
-                    </div>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-6 rounded-xl border border-navy-950/10 bg-white/60 p-5 text-sm opacity-70">
-              The staff directory will appear here as profiles are added by the school office.
-            </p>
-          )}
+          <p className="mt-6 rounded-xl border border-navy-950/10 bg-white/60 p-5 text-sm opacity-70">
+            Staff and class teacher profiles will appear here once the school confirms their names and roles.
+          </p>
         </div>
       </section>
     </main>

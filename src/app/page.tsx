@@ -2,11 +2,12 @@ import Hero from "@/components/Hero";
 import SchoolSpines from "@/components/SchoolSpines";
 import WhyRibbon from "@/components/WhyRibbon";
 import Testimonials from "@/components/motion/Testimonials";
+import Timeline from "@/components/motion/Timeline";
 import { Marquee, CountUp, Gallery } from "@/components/motion/Extras";
 import { Section, Item } from "@/components/motion/SmoothReveal";
 import { Reveal, SplitHeading } from "@/components/motion/primitives";
 import { TransitionLink } from "@/components/motion/PageTransition";
-import { stats, testimonials, galleryImages, school } from "@/content/siteContent";
+import { stats, testimonials, galleryImages, school, history } from "@/content/siteContent";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -76,21 +77,42 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Numbers band — shown only once the school supplies confirmed figures */}
-      {stats.length > 0 && (
-        <Section className="bg-navy-800 py-24" parallax={0}>
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 md:grid-cols-4">
-            {stats.map((s) => (
-              <Item key={s.label} className="text-center">
-                <p className="font-serif text-5xl text-gold-500 md:text-6xl">
-                  <CountUp to={s.value} suffix={s.suffix} />
-                </p>
-                <p className="mt-2 text-sm text-ivory-100/70">{s.label}</p>
-              </Item>
-            ))}
-          </div>
-        </Section>
-      )}
+      {/* Numbers band — original first-version section from 6b91bc0 */}
+      <Section className="bg-navy-800 py-24" parallax={0}>
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 md:grid-cols-4">
+          {stats.map((s) => (
+            <Item key={s.label} className="text-center">
+              <p className="font-serif text-5xl text-gold-500 md:text-6xl">
+                <CountUp to={s.value} suffix={s.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-ivory-100/70">{s.label}</p>
+            </Item>
+          ))}
+        </div>
+      </Section>
+
+      {/* History — verified milestones only */}
+      <section className="bg-navy-900 py-24">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <Reveal>
+            <p className="text-sm tracking-wide text-gold-500">Our history</p>
+            <SplitHeading text="Rooted in 1980" className="mt-2 font-serif text-3xl md:text-5xl" />
+            <p className="mx-auto mt-4 max-w-2xl text-ivory-100/70">
+              The Primary School was established in 1980. In 2016, the school was bought by Pastor Dayo
+              and Sike Babatunde.
+            </p>
+          </Reveal>
+        </div>
+        <Timeline items={history} />
+        <div className="text-center">
+          <TransitionLink
+            href="/about"
+            className="inline-block rounded-full border border-gold-500/50 px-6 py-2.5 text-sm font-semibold text-gold-500 transition hover:bg-gold-500/10"
+          >
+            Read our story →
+          </TransitionLink>
+        </div>
+      </section>
 
       {/* News + events — ivory */}
       <section className="bg-ivory-100 py-24 text-navy-950">
@@ -157,12 +179,61 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials — shown only when real, approved quotes exist */}
-      {testimonials.length > 0 && (
-        <section className="bg-navy-950 py-8">
-          <Testimonials items={testimonials} />
-        </section>
-      )}
+      {/* Testimonials — approved quotes, or clearly marked quote slots until supplied */}
+      <section className={`bg-navy-950 ${testimonials.length > 0 ? "py-12" : "py-24"}`}>
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <div className="text-center">
+              <p className="text-sm tracking-wide text-gold-500">In their words</p>
+              <SplitHeading text="Voices from our school" className="mt-2 font-serif text-3xl md:text-5xl" />
+            </div>
+          </Reveal>
+          {testimonials.length > 0 ? (
+            <Testimonials items={testimonials} />
+          ) : (
+            <>
+              <Reveal delay={0.1}>
+                <p className="mx-auto mt-4 max-w-2xl text-center text-ivory-100/70">
+                  Our first testimonials are being collected with written permission. Each approved quote
+                  will show the speaker&apos;s name and role. These cards are reserved until the school
+                  supplies real quotes.
+                </p>
+              </Reveal>
+              <div className="mt-12 grid gap-6 md:grid-cols-3">
+                {[
+                  { role: "Parent", note: "An approved quote from a parent will appear here." },
+                  {
+                    role: "Alumnus or alumna",
+                    note: "An approved quote from an alumnus or alumna will appear here.",
+                  },
+                  { role: "Staff member", note: "An approved quote from a staff member will appear here." },
+                ].map((slot, i) => (
+                  <Reveal key={slot.role} delay={0.1 + i * 0.1} className="h-full">
+                    <figure className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-500/20 bg-navy-800/70 p-8">
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute -right-2 -top-8 font-serif text-[7rem] leading-none text-gold-500/15"
+                      >
+                        &rdquo;
+                      </span>
+                      <span aria-hidden className="font-serif text-5xl leading-none text-gold-500/60">
+                        &ldquo;
+                      </span>
+                      <blockquote className="mt-4 flex-1 font-serif text-xl leading-relaxed text-ivory-100/60">
+                        {slot.note}
+                      </blockquote>
+                      <figcaption className="mt-6 border-t border-ivory-100/10 pt-4 text-sm">
+                        <span className="block font-semibold text-gold-500">{slot.role}</span>
+                        <span className="text-ivory-100/55">Name and role to be confirmed · Quote slot</span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
 
       {/* Gallery strip */}
       <section className="mx-auto max-w-6xl px-6 py-24">

@@ -45,21 +45,27 @@ export function Reveal({
 export function SplitHeading({ text, className = "" }: { text: string; className?: string }) {
   const reduce = useReducedMotion();
   return (
-    <h2 className={className} aria-label={text}>
+    <motion.h2
+      className={className}
+      aria-label={text}
+      initial={reduce ? false : "hidden"}
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
+    >
       {text.split(" ").map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
           <motion.span
             className="inline-block"
-            initial={reduce ? false : { y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: i * 0.06, ease: EASE_OUT }}
+            variants={{
+              hidden: { y: "110%" },
+              show: { y: 0, transition: { duration: 0.7, delay: i * 0.06, ease: EASE_OUT } },
+            }}
           >
             {w}&nbsp;
           </motion.span>
         </span>
       ))}
-    </h2>
+    </motion.h2>
   );
 }
 
@@ -82,27 +88,28 @@ export function ImageReveal({
 }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
   return (
-    <motion.div
-      ref={ref}
-      className={`group relative overflow-hidden rounded-xl ${className}`}
-      initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 1, ease: EASE_CURTAIN }}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <motion.img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onError={onImgError}
-        style={reduce ? undefined : { y, scale: 1.12 }}
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-      />
-    </motion.div>
+    <div ref={ref} className={`group relative overflow-hidden rounded-xl ${className}`}>
+      <motion.div
+        className="h-full w-full"
+        initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
+        animate={reduce || inView ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
+        transition={{ duration: 1, ease: EASE_CURTAIN }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <motion.img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={onImgError}
+          style={reduce ? undefined : { y, scale: 1.12 }}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+        />
+      </motion.div>
+    </div>
   );
 }
 

@@ -36,24 +36,28 @@ export const school = {
   session: "2026/2027",
   // confirmed by management: working hours only, no opening days yet
   hours: "7:00 AM–5:00 PM",
-  // Management confirms the school has no official social-media accounts yet.
-  // The administrator's Facebook profile is not linked publicly until she approves it.
-  socials: {} as Record<string, string>,
-  // Google Maps links supplied by the school. Checked before use: the first
-  // supplied link is Independence Grammar School, not the school itself. The
-  // unnamed pin is the only supplied point that is neither the grammar school
-  // nor the junction, so it is used for directions until the school confirms
-  // a named pin for Temidire.
-  maps: {
-    schoolPin: "https://maps.app.goo.gl/61A9sxd9u2r91oRH9",
-    schoolCoords: { lat: 7.0603914, lng: 4.8408803 },
-    independenceGrammarSchool: "https://maps.app.goo.gl/CPwqAihvy9khB5NV9",
-    junctionSignboard: "https://maps.app.goo.gl/VeYCZR7XckHp4Wat8",
-  },
+  // Confirmed by management: official school Facebook Page.
+  socials: {
+    facebook: "https://www.facebook.com/profile.php?id=61583949384888",
+  } as Record<string, string>,
+  // No confirmed map pin for the school entrance yet. The supplied Google Maps
+  // links are not used as the school entrance: one is another school and the
+  // unnamed pin is unconfirmed. The contact map is centred on Ondo Town until
+  // management confirms the exact entrance pin.
+  maps: {} as Record<string, string>,
 };
 
-/** Statistics are NOT supplied by the school yet, so none are published. */
-export const stats: Array<{ label: string; value: number; suffix: string }> = [];
+/**
+ * Homepage numbers band restored from the original baseline (6b91bc0) at the
+ * owner's request. The figures are the original first-version values, not new
+ * statistics.
+ */
+export const stats: Array<{ label: string; value: number; suffix: string }> = [
+  { label: "Students", value: 512, suffix: "" },
+  { label: "Years of excellence", value: 20, suffix: "" },
+  { label: "WAEC credit passes", value: 96, suffix: "%" },
+  { label: "Qualified teachers", value: 46, suffix: "" },
+];
 
 /** Programmes confirmed on the school's admission flyer: Nursery, Primary, College. */
 export const schools = [

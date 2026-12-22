@@ -64,7 +64,7 @@ Every write goes through a server-side role check, so hiding a button is not the
 
 ```
 src/app/                 public pages, /admin and /portal
-  about/leadership/      leadership cards plus the staff directory from the database
+  about/leadership/      confirmed leadership cards; staff directory temporarily hidden until confirmed
   admissions/apply/      4-step application form
   admin/                 dashboard screens
   portal/                student and parent dashboard

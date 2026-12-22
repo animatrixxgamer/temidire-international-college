@@ -68,7 +68,7 @@ confirmed by the school, and what the school still needs to supply.
 13. Statistics the school approves for publication.
 14. Parent, alumni and staff testimonials with written permission.
 15. Alumni profiles and register content.
-16. Confirmed Google Maps pin for the campus.
+16. Confirmed map pin for the school entrance (the contact map is centred on Ondo Town until management confirms it).
 17. News posts and announcements (editable in `/admin/news`).
 18. Any official accreditation or examination centre status.
 

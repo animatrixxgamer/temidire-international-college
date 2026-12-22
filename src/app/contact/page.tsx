@@ -11,6 +11,12 @@ export default function ContactPage() {
   const reduce = useReducedMotion();
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [mapMode, setMapMode] = useState<"map" | "satellite">("map");
+  const mapQuery = encodeURIComponent("Ondo Town, Ondo State, Nigeria");
+  const mapSrc =
+    mapMode === "map"
+      ? "https://www.openstreetmap.org/export/embed.html?bbox=4.79%2C7.05%2C4.89%2C7.14&layer=mapnik"
+      : `https://maps.google.com/maps?q=${mapQuery}&t=k&z=13&ie=UTF8&iwloc=&output=embed`;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,45 +84,87 @@ export default function ContactPage() {
             >
               Chat on WhatsApp
             </a>
-            {/* Google Map on the school pin supplied for the location check */}
-            <div className="overflow-hidden rounded-2xl border border-ivory-100/12">
-              <iframe
-                title="Google Map showing the school location on Ola Oluwa Street, Oka, Ondo City"
-                src={`https://www.google.com/maps?q=${school.maps.schoolCoords.lat},${school.maps.schoolCoords.lng}&z=17&output=embed`}
-                className="h-64 w-full"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${school.maps.schoolCoords.lat},${school.maps.schoolCoords.lng}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 transition hover:brightness-110"
-              >
-                Get Directions
-              </a>
-              <a
-                href={school.maps.independenceGrammarSchool}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-ivory-100/20 px-5 py-2.5 text-sm text-ivory-100/80 transition hover:border-gold-500 hover:text-gold-500"
-              >
-                Landmark: Independence Grammar School
-              </a>
-              <a
-                href={school.maps.junctionSignboard}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-ivory-100/20 px-5 py-2.5 text-sm text-ivory-100/80 transition hover:border-gold-500 hover:text-gold-500"
-              >
-                Landmark: junction with Temidire signboard
-              </a>
+            {school.socials?.facebook && (
+              <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+                <p className="text-xs uppercase tracking-wider text-ivory-100/50">Facebook</p>
+                <a
+                  href={school.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-2 font-semibold hover:text-gold-500"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 21v-7h2.3l.35-2.7h-2.65V9.5c0-.78.2-1.3 1.35-1.3h1.4V5.8c-.24-.03-1.07-.1-2-.1-1.98 0-3.35 1.2-3.35 3.45V11.3H8.5V14h2.45v7h2.55z" />
+                  </svg>
+                  Follow us on Facebook
+                </a>
+              </div>
+            )}
+            {/* Map of Ondo — OpenStreetMap by default, with optional satellite view and map links */}
+            <div>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <div role="group" aria-label="Map view" className="inline-flex overflow-hidden rounded-full border border-ivory-100/20">
+                  <button
+                    type="button"
+                    onClick={() => setMapMode("map")}
+                    aria-pressed={mapMode === "map"}
+                    className={`px-3 py-1.5 text-xs font-semibold transition ${
+                      mapMode === "map" ? "bg-gold-500 text-navy-950" : "text-ivory-100/70 hover:text-gold-500"
+                    }`}
+                  >
+                    Map
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMapMode("satellite")}
+                    aria-pressed={mapMode === "satellite"}
+                    className={`px-3 py-1.5 text-xs font-semibold transition ${
+                      mapMode === "satellite" ? "bg-gold-500 text-navy-950" : "text-ivory-100/70 hover:text-gold-500"
+                    }`}
+                  >
+                    Satellite
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-3 text-xs font-semibold">
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(school.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-500 hover:text-gold-300"
+                  >
+                    Open in Google Maps ↗
+                  </a>
+                  <a
+                    href="https://www.openstreetmap.org/#map=13/7.10/4.84"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-500 hover:text-gold-300"
+                  >
+                    Open in OpenStreetMap ↗
+                  </a>
+                </div>
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-ivory-100/12">
+                <iframe
+                  key={mapMode}
+                  title={mapMode === "map" ? "Map of Ondo Town" : "Satellite map of Ondo Town"}
+                  src={mapSrc}
+                  className={`h-64 w-full ${mapMode === "map" ? "grayscale-[30%]" : ""}`}
+                  loading="lazy"
+                />
+                <motion.span
+                  aria-hidden
+                  className="pointer-events-none absolute left-1/2 top-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-gold-500"
+                  initial={reduce ? false : { y: -30, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.4 }}
+                />
+              </div>
             </div>
             <p className="text-xs text-ivory-100/40">
-              The school is at No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo. Use the junction with the Temidire signboard as a landmark.
+              School address: {school.address}. The map is centred on Ondo Town. The exact school
+              entrance pin has not been confirmed yet, so no point on this map is shown as the entrance.
+              Use the junction with the Temidire signboard as a landmark.
             </p>
           </div>
         </Reveal>
