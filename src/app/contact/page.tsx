@@ -91,6 +91,14 @@ export default function ContactPage() {
                 {school.emails.admin}
               </a>
             </div>
+            <a
+              href={`https://wa.me/${school.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-navy-950"
+            >
+              Chat on WhatsApp
+            </a>
             {school.socials?.facebook && (
               <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
                 <p className="text-xs uppercase tracking-wider text-ivory-100/50">Facebook</p>
