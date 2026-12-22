@@ -55,7 +55,7 @@ Not deployment blockers, but still open content items:
 - [ ] `GET /api/status` shows `ok: true`, Postgres client, and the merge/deploy commit.
 - [ ] `/`, `/about`, `/about/leadership`, `/contact`, `/transport`, `/admissions`, `/admissions/apply`, `/schools`, `/gallery`, `/news` return 200.
 - [ ] `/about/leadership` shows the administrator photo and all three leaders.
-- [ ] `/contact` shows the new address, 7:00 AM–5:00 PM, and the Google Map.
+- [ ] `/contact` shows the confirmed address, 7:00 AM–5:00 PM, and the OpenStreetMap map centred on Ondo Town (no unverified entrance pin).
 - [ ] WhatsApp button opens `https://wa.me/2348025697501`.
 - [ ] Facebook link is absent from the footer.
 - [ ] No demo names, Creche, or old testimonials appear.
