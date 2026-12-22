@@ -4,7 +4,7 @@ import { news as fallbackNews } from "@/content/siteContent";
 
 export const dynamic = "force-dynamic";
 
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://temidirecollege.ng").replace(/\/$/, "");
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://temidiregroupofschool.com.ng").replace(/\/$/, "");
 
 const PAGES: Array<[string, number]> = [
   ["", 1],

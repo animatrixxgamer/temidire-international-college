@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photos from campus life at Temidire International College, Ondo.",
+  description: "School photographs of Temidire Group of Schools, Ondo City — campus, library, laboratories and buses.",
 };
 
 /** Albums staff create in /admin/gallery — merged in after the standing set. */

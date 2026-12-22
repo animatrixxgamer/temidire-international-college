@@ -30,7 +30,7 @@ const EMPTY: Form = {
   email: "", address: "", notes: "", heardVia: "", consent: false,
 };
 
-const LEVELS = ["CRECHE", "NURSERY", "PRIMARY", "SECONDARY"];
+const LEVELS = ["NURSERY", "PRIMARY", "SECONDARY"];
 const RELATIONSHIPS = ["Mother", "Father", "Guardian", "Other"];
 const HEARD = ["Friend or family", "Church/Mosque", "Online", "Passed by the school", "Radio", "Other"];
 
@@ -176,7 +176,7 @@ export default function ApplyPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reduce ? 0 : 0.65, duration: 0.5 }}
           >
-            <p className="mt-4 text-ivory-100/70">We'll call or WhatsApp you within two working days.</p>
+            <p className="mt-4 text-ivory-100/70">We will call or WhatsApp you about your application.</p>
             <div className="mt-6 rounded-xl border border-gold-500/40 bg-navy-800 p-4">
               <p className="text-xs uppercase tracking-wider text-ivory-100/50">Your reference</p>
               <p className="mt-1 font-serif text-2xl text-gold-500">{ref}</p>
@@ -320,7 +320,7 @@ export default function ApplyPage() {
                   {RELATIONSHIPS.map((r) => <option key={r}>{r}</option>)}
                 </select>
               </div>
-              {field("phone", "Phone number", { type: "tel", hint: "We call or WhatsApp within two working days." })}
+              {field("phone", "Phone number", { type: "tel", hint: "We call or WhatsApp you about your application." })}
               <label className="flex items-center gap-3 text-sm">
                 <input
                   type="checkbox"
@@ -389,7 +389,7 @@ export default function ApplyPage() {
                   className="mt-0.5 h-4 w-4 accent-[#C9A24B]"
                 />
                 <span>
-                  I confirm these details are correct and consent to Temidire International College contacting me
+                  I confirm these details are correct and consent to Temidire Group of Schools contacting me
                   about this application.
                 </span>
               </label>

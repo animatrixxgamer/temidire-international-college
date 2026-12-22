@@ -4,7 +4,7 @@ import { school } from "@/content/siteContent";
 export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${school.whatsapp}?text=${encodeURIComponent("Hello Temidire International College, I would like to ask about admissions.")}`}
+      href={`https://wa.me/${school.whatsapp}?text=${encodeURIComponent("Hello Temidire Group of Schools, I would like to ask about admissions.")}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

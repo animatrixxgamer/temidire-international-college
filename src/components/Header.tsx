@@ -43,10 +43,10 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-          <TransitionLink href="/" className="flex items-center gap-2" aria-label="Temidire International College home">
-            <Crest className="h-10 w-8" motto="" />
+          <TransitionLink href="/" className="flex items-center gap-2.5" aria-label="Temidire Group of Schools home">
+            <Crest className="h-11 w-11" priority />
             <span className="font-serif text-lg font-semibold tracking-tight">Temidire</span>
-            <span className="hidden text-xs text-ivory-100/60 sm:inline">International College</span>
+            <span className="hidden text-xs text-ivory-100/60 sm:inline">Group of Schools</span>
           </TransitionLink>
 
           <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
@@ -106,6 +106,13 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
+            <div className="mb-6 flex items-center gap-3">
+              <Crest className="h-14 w-14" />
+              <div>
+                <p className="font-serif text-lg font-semibold">Temidire</p>
+                <p className="text-xs text-ivory-100/60">Group of Schools</p>
+              </div>
+            </div>
             <ul className="space-y-2">
               {[...LINKS, { href: "/login", label: "Portal login" }].map((l, i) => (
                 <motion.li

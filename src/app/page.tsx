@@ -6,7 +6,7 @@ import { Marquee, CountUp, Gallery } from "@/components/motion/Extras";
 import { Section, Item } from "@/components/motion/SmoothReveal";
 import { Reveal, SplitHeading } from "@/components/motion/primitives";
 import { TransitionLink } from "@/components/motion/PageTransition";
-import { stats, testimonials, galleryImages, events as fallbackEvents, news as fallbackNews, school } from "@/content/siteContent";
+import { stats, testimonials, galleryImages, school } from "@/content/siteContent";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -18,31 +18,22 @@ async function getNews() {
       orderBy: { createdAt: "desc" },
       take: 4,
     });
-    if (rows.length) return rows;
+    return rows;
   } catch {
-    /* fall through to placeholders */
+    return [];
   }
-  return fallbackNews.slice(0, 4).map((p) => ({
-    id: String(p.id),
-    slug: p.slug,
-    title: p.title,
-    excerpt: p.excerpt,
-    createdAt: new Date(p.date),
-  }));
 }
 
 async function getEvents() {
   try {
-    const rows = await prisma.event.findMany({
+    return await prisma.event.findMany({
       where: { published: true, date: { gte: new Date() } },
       orderBy: { date: "asc" },
       take: 3,
     });
-    if (rows.length) return rows;
   } catch {
-    /* ignore */
+    return [];
   }
-  return fallbackEvents.map((e, i) => ({ id: String(i), title: e.title, date: new Date(e.date), where: e.where || null }));
 }
 
 const fmtDate = (d: Date) =>
@@ -58,13 +49,13 @@ export default async function HomePage() {
 
       {/* Admissions marquee */}
       <div className="border-y border-gold-500/20 bg-navy-950">
-        <Marquee items={["Admissions open: 2026/2027", "Creche · Nursery · Primary · Secondary", "Book a campus visit today"]} />
+        <Marquee items={[`Admissions open: ${school.session}`, "Nursery · Primary · College", "Oka, Ondo City, Ondo State"]} />
       </div>
 
-      {/* Our four schools — book spines */}
+      {/* Our schools — book spines */}
       <section className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
-          <p className="text-sm tracking-wide text-gold-500">From six months to sixteen years</p>
+          <p className="text-sm tracking-wide text-gold-500">Nursery · Primary · College</p>
           <SplitHeading text="One school for the whole journey" className="mt-2 font-serif text-3xl md:text-5xl" />
         </Reveal>
         <div className="mt-12">
@@ -77,7 +68,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
             <p className="text-sm tracking-wide text-navy-700">Why Temidire</p>
-            <h2 className="mt-2 font-serif text-3xl md:text-5xl">What we promise your child</h2>
+            <h2 className="mt-2 font-serif text-3xl md:text-5xl">What we stand for</h2>
           </Reveal>
           <div className="mt-14">
             <WhyRibbon />
@@ -85,19 +76,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Numbers band */}
-      <Section className="bg-navy-800 py-24" parallax={0}>
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 md:grid-cols-4">
-          {stats.map((s) => (
-            <Item key={s.label} className="text-center">
-              <p className="font-serif text-5xl text-gold-500 md:text-6xl">
-                <CountUp to={s.value} suffix={s.suffix} />
-              </p>
-              <p className="mt-2 text-sm text-ivory-100/70">{s.label}</p>
-            </Item>
-          ))}
-        </div>
-      </Section>
+      {/* Numbers band — shown only once the school supplies confirmed figures */}
+      {stats.length > 0 && (
+        <Section className="bg-navy-800 py-24" parallax={0}>
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 md:grid-cols-4">
+            {stats.map((s) => (
+              <Item key={s.label} className="text-center">
+                <p className="font-serif text-5xl text-gold-500 md:text-6xl">
+                  <CountUp to={s.value} suffix={s.suffix} />
+                </p>
+                <p className="mt-2 text-sm text-ivory-100/70">{s.label}</p>
+              </Item>
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* News + events — ivory */}
       <section className="bg-ivory-100 py-24 text-navy-950">
@@ -111,7 +104,7 @@ export default async function HomePage() {
                 </TransitionLink>
               </div>
             </Reveal>
-            {featured && (
+            {featured ? (
               <Reveal delay={0.1}>
                 <TransitionLink href={`/news/${featured.slug}`} className="mt-8 block rounded-2xl border border-navy-950/10 bg-white/60 p-8 transition hover:border-gold-500">
                   <p className="text-sm text-navy-700">{fmtDate(new Date(featured.createdAt))}</p>
@@ -119,6 +112,10 @@ export default async function HomePage() {
                   <p className="mt-3 opacity-75">{featured.excerpt}</p>
                 </TransitionLink>
               </Reveal>
+            ) : (
+              <p className="mt-8 rounded-2xl border border-navy-950/10 bg-white/60 p-6 opacity-75">
+                School news and announcements will appear here once they are published by the school office.
+              </p>
             )}
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {rest.map((n, i) => (
@@ -135,29 +132,37 @@ export default async function HomePage() {
           <div>
             <Reveal>
               <h2 className="font-serif text-2xl">Coming up</h2>
-              <ul className="mt-6 space-y-4">
-                {events.map((e) => (
-                  <li key={e.id} className="flex gap-4 rounded-2xl border border-navy-950/10 bg-white/60 p-4">
-                    <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-navy-950 text-center text-ivory-100">
-                      <span className="text-[10px] uppercase">{new Date(e.date).toLocaleString("en-NG", { month: "short" })}</span>
-                      <span className="font-serif text-xl leading-none">{new Date(e.date).getDate()}</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold">{e.title}</p>
-                      {e.where && <p className="text-sm opacity-70">{e.where}</p>}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              {events.length > 0 ? (
+                <ul className="mt-6 space-y-4">
+                  {events.map((e) => (
+                    <li key={e.id} className="flex gap-4 rounded-2xl border border-navy-950/10 bg-white/60 p-4">
+                      <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-navy-950 text-center text-ivory-100">
+                        <span className="text-[10px] uppercase">{new Date(e.date).toLocaleString("en-NG", { month: "short" })}</span>
+                        <span className="font-serif text-xl leading-none">{new Date(e.date).getDate()}</span>
+                      </div>
+                      <div>
+                        <p className="font-semibold">{e.title}</p>
+                        {e.where && <p className="text-sm opacity-70">{e.where}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-6 rounded-2xl border border-navy-950/10 bg-white/60 p-4 text-sm opacity-75">
+                  Upcoming events will be listed here once the school publishes them.
+                </p>
+              )}
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-navy-950 py-8">
-        <Testimonials items={testimonials} />
-      </section>
+      {/* Testimonials — shown only when real, approved quotes exist */}
+      {testimonials.length > 0 && (
+        <section className="bg-navy-950 py-8">
+          <Testimonials items={testimonials} />
+        </section>
+      )}
 
       {/* Gallery strip */}
       <section className="mx-auto max-w-6xl px-6 py-24">
@@ -181,7 +186,7 @@ export default async function HomePage() {
       <section className="bg-gold-500 py-20 text-navy-950">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <Reveal>
-            <h2 className="font-serif text-4xl md:text-5xl">Your child's place is waiting.</h2>
+            <h2 className="font-serif text-4xl md:text-5xl">Your child&apos;s place is waiting.</h2>
             <p className="mx-auto mt-4 max-w-xl opacity-80">
               Applications for the {school.session} session are open. Apply online in five minutes, or come and see us on an ordinary school day.
             </p>

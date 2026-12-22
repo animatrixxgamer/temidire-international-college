@@ -48,7 +48,7 @@ export default function Hero() {
           <span aria-hidden className="ml-1 inline-block h-[0.9em] w-[3px] translate-y-1 animate-caret bg-gold-500 motion-reduce:animate-none" />
         </h1>
         <p className="mt-6 max-w-xl animate-rise text-lg text-ivory-100/75 [animation-delay:600ms] motion-reduce:animate-none">
-          Small classes, serious teaching, and a campus that feels like home — from Creche to SSS 3.
+          Small classes, serious teaching, and a campus that feels like home — from Nursery to SSS 3.
         </p>
         <div className="mt-10 flex flex-wrap gap-4 animate-rise [animation-delay:800ms] motion-reduce:animate-none">
           <TransitionLink

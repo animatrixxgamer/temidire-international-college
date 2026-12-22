@@ -90,7 +90,7 @@ export default function LoginForm() {
       className={`grid min-h-screen place-items-center px-6 pt-16 ${error ? "motion-safe:animate-wiggle" : ""}`}
     >
       <div className="w-full max-w-sm rounded-3xl border border-ivory-100/10 bg-navy-800/60 p-8 backdrop-blur">
-        <Crest className="mx-auto h-20 w-16" motto="" />
+        <Crest className="mx-auto h-24 w-24" priority />
         <h1 className="mt-4 text-center font-serif text-2xl">Portal login</h1>
         <p className="mt-1 text-center text-sm text-ivory-100/60">Staff, students and parents</p>
 

@@ -5,16 +5,10 @@ import { EASE_OUT } from "./tokens";
 
 type Milestone = { year: string; title: string; text: string };
 
-const DEFAULT: Milestone[] = [
-  { year: "2006", title: "Founded", text: "Twelve pupils, two teachers and one borrowed classroom." },
-  { year: "2011", title: "Secondary section opens", text: "First JSS 1 class admitted." },
-  { year: "2016", title: "First full WAEC set", text: "Our first SSS 3 class sits the exam on campus." },
-  { year: "2021", title: "School bus service", text: "Four routes across Ondo Town." },
-  { year: "2025", title: "New science block", text: "Purpose-built laboratories for every year group." },
-];
+// No fallback milestones: only verified school history is shown.
 
 // The gold spine draws as you scroll; each milestone pops in when reached.
-export default function Timeline({ items = DEFAULT }: { items?: Milestone[] }) {
+export default function Timeline({ items = [] }: { items?: Milestone[] }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });

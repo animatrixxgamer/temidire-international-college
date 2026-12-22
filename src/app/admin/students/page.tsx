@@ -89,7 +89,7 @@ export default async function AdminStudentsPage({
           name="email"
           type="email"
           required
-          placeholder="pupil@student.temidirecollege.ng"
+          placeholder="pupil@student.temidiregroupofschool.com.ng"
           className="rounded-md border border-ivory-100/20 bg-navy-950 px-3 py-2.5"
         />
         <input

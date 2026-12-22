@@ -138,7 +138,7 @@ export default async function HealthPage() {
         : {
             status: "fail",
             detail: "The owner's password is not a bcrypt hash, so sign-in cannot succeed.",
-            fix: "Reset the password in Admin → Users, or reseed the database.",
+            fix: "Reset the password in Admin → Users.",
           };
     }),
     await check("Fees and payments", async () => {

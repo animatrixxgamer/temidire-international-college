@@ -1,195 +1,193 @@
 /**
- * PLACEHOLDER CONTENT — every name, figure and route below is invented so the
- * site looks real during build. Replace each block with confirmed details before
- * launch. Search "TODO-REAL" to find what still needs real data.
- * Keep this file as the single source; pages import from here.
+ * Temidire Group of Schools — public site content.
+ *
+ * Only confirmed school information lives here. Details supplied by the school
+ * are marked "confirmed". Anything the school still has to supply is kept
+ * unpublished (empty arrays or removed) instead of invented — see
+ * docs/CONTENT-AUDIT.md for the full list.
  */
-export const PLACEHOLDER = true;
+
+/** False: the site no longer runs on demo/placeholder data. */
+export const PLACEHOLDER = false;
 
 export const school = {
-  name: "Temidire International College",
+  // confirmed: official identity and motto
+  name: "Temidire Group of Schools",
   short: "Temidire",
-  motto: "Knowledge with character",
-  crestMotto: "Scientia et Virtus",
-  founded: 2006,
-  address: "18 Adegoke Street, Ondo Town, Ondo State, Nigeria",
-  phone: "+234 803 555 0142",
-  whatsapp: "2348035550142",
-  email: "info@temidirecollege.ng",
+  college: "Temidire International College",
+  motto: "Let Your Light Shine",
+  crestMotto: "Let Your Light Shine",
+  tagline: "Nurturing Future Leaders with Academic & Moral Excellence",
+  // confirmed: from the school's admission flyer (2026/2027 session)
+  values: ["Discipline", "Hardwork", "Excellence"],
+  // confirmed by management: full official address
+  address: "No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo, Ondo State, Nigeria",
+  city: "Ondo",
+  state: "Ondo State",
+  phones: ["0806 497 3564", "0803 369 4235"],
+  phone: "0806 497 3564",
+  // confirmed by management: official WhatsApp line (international format, no +)
+  whatsapp: "2348025697501",
+  email: "info@temidiregroupofschool.com.ng",
+  emails: {
+    info: "info@temidiregroupofschool.com.ng",
+    admin: "admin@temidiregroupofschool.com.ng",
+  },
   session: "2026/2027",
-  hours: "Mon–Fri, 7:30am – 4:00pm",
-  socials: {
-    facebook: "https://facebook.com/temidireinternationalcollege",
-    instagram: "https://instagram.com/temidirecollege",
-    x: "https://x.com/temidirecollege",
-    youtube: "https://youtube.com/@temidirecollege",
+  // confirmed by management: working hours only, no opening days yet
+  hours: "7:00 AM–5:00 PM",
+  // Management confirms the school has no official social-media accounts yet.
+  // The administrator's Facebook profile is not linked publicly until she approves it.
+  socials: {} as Record<string, string>,
+  // Google Maps links supplied by the school. Checked before use: the first
+  // supplied link is Independence Grammar School, not the school itself. The
+  // unnamed pin is the only supplied point that is neither the grammar school
+  // nor the junction, so it is used for directions until the school confirms
+  // a named pin for Temidire.
+  maps: {
+    schoolPin: "https://maps.app.goo.gl/61A9sxd9u2r91oRH9",
+    schoolCoords: { lat: 7.0603914, lng: 4.8408803 },
+    independenceGrammarSchool: "https://maps.app.goo.gl/CPwqAihvy9khB5NV9",
+    junctionSignboard: "https://maps.app.goo.gl/VeYCZR7XckHp4Wat8",
   },
 };
 
-export const stats = [
-  { label: "Students", value: 512, suffix: "" },
-  { label: "Years of excellence", value: 20, suffix: "" },
-  { label: "WAEC credit passes", value: 96, suffix: "%" },
-  { label: "Qualified teachers", value: 46, suffix: "" },
-];
+/** Statistics are NOT supplied by the school yet, so none are published. */
+export const stats: Array<{ label: string; value: number; suffix: string }> = [];
 
+/** Programmes confirmed on the school's admission flyer: Nursery, Primary, College. */
 export const schools = [
-  {
-    id: "creche",
-    name: "Creche",
-    ages: "6 months – 2 years",
-    line: "Play, routine, and gentle first steps.",
-    image: "/images/school-creche.webp",
-  },
   {
     id: "nursery",
     name: "Nursery",
-    ages: "3 – 5 years",
-    line: "Letters, numbers and plenty of mud.",
-    image: "/images/school-nursery.webp",
+    ages: "Early years",
+    line: "A caring start to school life, with early literacy, numeracy and play.",
+    image: "/images/school-emblem.png",
   },
   {
     id: "primary",
     name: "Primary",
-    ages: "6 – 11 years",
-    line: "Strong foundations in reading, maths and curiosity.",
-    image: "/images/school-primary.webp",
+    ages: "Primary 1 – 6",
+    line: "Strong foundations in reading, writing, mathematics and science.",
+    image: "/images/school-emblem.png",
   },
   {
     id: "secondary",
-    name: "Secondary",
+    name: "College",
     ages: "JSS 1 – SSS 3",
-    line: "BECE, WAEC and NECO preparation with real mentoring.",
-    image: "/images/school-secondary.webp",
+    line: "Temidire International College: junior and senior secondary education.",
+    image: "/images/school-emblem.png",
   },
 ];
 
-// Per term, in naira. Confirm with the bursar before each session.
-export const fees = [
-  { level: "Creche", tuition: 85000, levies: 15000, transport: 30000 },
-  { level: "Nursery", tuition: 95000, levies: 16000, transport: 30000 },
-  { level: "Primary 1–6", tuition: 120000, levies: 20000, transport: 32000 },
-  { level: "JSS 1–3", tuition: 150000, levies: 25000, transport: 34000 },
-  { level: "SSS 1–3", tuition: 175000, levies: 30000, transport: 34000 },
+/** Fee amounts are NOT confirmed yet. The fee table stays unpublished. */
+export const fees: Array<{ level: string; tuition: number; levies: number; transport: number }> = [];
+
+export const leadership: Array<{
+  name: string;
+  role: string;
+  institution: string;
+  photo: string | null;
+  bio: string | null;
+}> = [
+  {
+    // confirmed by management
+    name: "Pastor Dayo Babatunde",
+    role: "Proprietor",
+    institution: "Temidire Group of Schools",
+    photo: null,
+    bio: null,
+  },
+  {
+    // confirmed by management
+    name: "Mr Femi Oluyemi",
+    role: "Principal",
+    institution: "Temidire Group of Schools",
+    photo: null,
+    bio: null,
+  },
+  {
+    // confirmed by management: school administrator, not proprietor or principal
+    name: "Dr. (Mrs.) Yetunde Dada",
+    role: "School Administrator",
+    institution: "Temidire Group of Schools",
+    // Official photograph supplied by the website owner (file in public/images/).
+    photo: "/images/administrator-yetunde-dada.jpg",
+    // Management-provided biography, used with the administrator's approval.
+    bio: "Dada Yetunde Olusola is an accomplished educationist, school administrator, and PhD holder in Curriculum Studies (Science Education) from Obafemi Awolowo University, Ile-Ife.\n\nShe is the School Administrator of Temidire Group of Schools, where she provides strategic leadership, promotes academic excellence, and supports effective teaching and learning.\n\nWith extensive experience in educational administration, curriculum development, and science education, she is passionate about improving educational standards, empowering teachers, and creating learning environments where students can thrive.\n\nShe holds a B.Ed. in Biology Education and an M.Sc. in Education (Zoology), alongside professional teaching qualifications, including TRCN and Qualified Teacher Status (QTS) in England.\n\nShe is committed to lifelong learning, educational innovation, and the development of future generations.",
+  },
 ];
 
-export const principal = {
-  name: "Mrs. Olufunmilayo Akinwale",
-  title: "Principal",
-  photo: "/images/principal.webp",
-  welcome:
-    "Every child who walks through our gates carries something worth discovering. Our work is to notice it early, protect it, and give it room to grow. At Temidire we keep our classes small so that no pupil is a stranger to a teacher, and we keep our standards high because we believe your child can meet them. Come and see the school on an ordinary day. Sit in a lesson, ask our pupils what they think, and judge us by what you see.",
+/**
+ * Confirmed school history. Only these two facts are supplied by management.
+ * The Primary School was established in 1980; do not call 1980 the founding year
+ * of the whole group.
+ */
+export const history: Array<{ year: string; title: string; text: string }> = [
+  {
+    year: "1980",
+    title: "Primary School established",
+    text: "The Primary School was established in 1980.",
+  },
+  {
+    year: "2016",
+    title: "New ownership",
+    text: "In 2016, the school was bought by Pastor Dayo and Sike Babatunde.",
+  },
+];
+
+/**
+ * Confirmed school transport coverage. Individual routes, stops, fares and
+ * timetables are not supplied yet and stay unpublished.
+ */
+export const transport = {
+  coverage: "School buses operate throughout Ondo town, extending to Igunsin–Bagbe.",
 };
 
-export const leadership = [
-  { name: "Mrs. Olufunmilayo Akinwale", role: "Principal", photo: "/images/portrait-teacher-a.webp", bio: "Leads the college with twenty years in Nigerian education." },
-  { name: "Mr. Adebayo Fasanya", role: "Vice Principal (Academics)", photo: "/images/portrait-teacher-b.webp", bio: "Keeps our teaching sharp and our results honest." },
-  { name: "Mrs. Bukola Oyelade", role: "Vice Principal (Student Welfare)", photo: "/images/portrait-teacher-c.webp", bio: "Every child known, every concern heard." },
-  { name: "Mr. Segun Adewale", role: "Bursar", photo: "/images/portrait-teacher-b.webp", bio: "Clear fees, clear receipts, no surprises." },
-];
+/** Staff directory comes from the admin CMS (/admin/staff). No invented fallback. */
+export const staff: Array<{ name: string; role: string }> = [];
 
-export const staff = [
-  { name: "Mrs. Titilayo Bamidele", role: "Head of Primary" },
-  { name: "Mr. Kayode Ogunleye", role: "Head of Science" },
-  { name: "Mrs. Folake Ajayi", role: "Class Teacher, JSS 1 A" },
-  { name: "Mr. Tunde Ogundele", role: "Class Teacher, JSS 2 B" },
-  { name: "Mrs. Ronke Adegoke", role: "Class Teacher, Primary 4" },
-  { name: "Miss Damilola Ojo", role: "Class Teacher, Nursery 2" },
-];
+/** School bus routes are NOT confirmed yet. */
+export const routes: Array<{ id: string; name: string; stops: string[]; pickup: string; termFee: number }> = [];
 
-export const routes = [
-  { id: "r1", name: "Yaba – Odojomu", stops: ["Yaba Junction", "Odojomu Market", "Ondo Poly Gate", "School"], pickup: "6:45am", termFee: 34000 },
-  { id: "r2", name: "Fagun – Sabo", stops: ["Fagun Roundabout", "Sabo Park", "Lagos Garage", "School"], pickup: "6:50am", termFee: 32000 },
-  { id: "r3", name: "Akure Road", stops: ["Akure Road Junction", "Bolorunduro", "Town Hall", "School"], pickup: "6:40am", termFee: 36000 },
-  { id: "r4", name: "Ife Road", stops: ["Ife Road Filling Station", "Oke-Odo", "Market Square", "School"], pickup: "6:55am", termFee: 32000 },
-];
+/** News comes from the admin CMS. No invented fallback posts. */
+export const news: Array<{ id: number; slug: string; date: string; title: string; excerpt: string; body: string }> = [];
 
-/** Fallback posts — used when the news table is empty or unreachable, so every
- *  `/news/...` link on the site still resolves to a real page. Slugs match the
- *  ones the admin CMS generates. */
-export const news = [
-  {
-    id: 1,
-    slug: "admissions-open-for-the-2026-2027-session",
-    date: "2026-10-01",
-    title: "Admissions open for the 2026/2027 session",
-    excerpt: "Places are available from Creche to SSS 1. Book a visit this month.",
-    body: "Places are open from Creche to SSS 1 for the 2026/2027 session, and the school office is receiving applications now. Book a campus visit this month — sit in a lesson on an ordinary day, meet the class teacher, and judge the school by what you see.\n\nEvery application is answered within a week, and entrance assessments run on the dates published on the admissions page.",
-  },
-  {
-    id: 2,
-    slug: "our-jss-3-team-wins-the-zonal-quiz",
-    date: "2026-09-22",
-    title: "Our JSS 3 team wins the zonal quiz",
-    excerpt: "Five pupils beat 14 schools in Ondo to take the trophy home.",
-    body: "Five pupils from JSS 3 beat 14 schools across Ondo to take the zonal quiz trophy home. The team trained after closing for three weeks with Mr. Ogunleye, and came from behind in the final round.\n\nThey now go on to the state competition in November. We are proud of all five.",
-  },
-  {
-    id: 3,
-    slug: "new-science-laboratory-opens",
-    date: "2026-09-10",
-    title: "New science laboratory opens",
-    excerpt: "Every SSS class now has weekly practical sessions in the new lab.",
-    body: "The new laboratory seats forty at a time and is equipped for chemistry, biology and physics practicals. Every SSS class now has a weekly session there, and JSS classes visit twice a term.\n\nIt was funded partly by the Parents–Teachers Association, and we are grateful to everyone who gave.",
-  },
-  {
-    id: 4,
-    slug: "inter-house-sports-day-results-and-photos",
-    date: "2026-08-28",
-    title: "Inter-house sports day: results and photos",
-    excerpt: "Gold House takes the cup after a close finish in the relay.",
-    body: "Gold House took the cup after a close finish in the senior relay, with Blue House second by a single point. House positions for the term are now on the noticeboard.\n\nPhotographs from the day — the relay, the marches and the crowd — are in the gallery.",
-  },
-];
+/** Events come from the admin CMS. No invented dates. */
+export const events: Array<{ date: string; title: string; where: string }> = [];
 
-export const events = [
-  { date: "2026-10-17", title: "Open day", where: "Main campus" },
-  { date: "2026-10-31", title: "Mid-term break begins", where: "—" },
-  { date: "2026-11-14", title: "Entrance assessment", where: "Main hall" },
-  { date: "2026-12-10", title: "First term examination begins", where: "All classrooms" },
-  { date: "2026-12-19", title: "End of first term / vacation", where: "—" },
-];
+export const testimonials: Array<{ quote: string; name: string; role: string }> = [];
 
-export const testimonials = [
-  { quote: "My daughter walked in shy and left leading the debate team. The teachers noticed her before she did.", name: "Adaeze O.", role: "Parent, JSS 2" },
-  { quote: "Small classes meant I could ask the question I was embarrassed to ask. That changed my grades.", name: "Tunde A.", role: "Alumnus, class of 2021" },
-  { quote: "I came to teach physics and learned how to teach people. The school takes both seriously.", name: "Mr. Ogunleye", role: "Head of Science" },
-];
+export const timeline: Array<{ year: string; title: string; text: string }> = history;
 
-export const timeline = [
-  { year: "2006", title: "Founded", text: "Twelve pupils, two teachers and one borrowed classroom." },
-  { year: "2011", title: "Secondary section opens", text: "First JSS 1 class admitted." },
-  { year: "2016", title: "First full WAEC set", text: "Our first SSS 3 class sits the exam on campus." },
-  { year: "2021", title: "School bus service", text: "Four routes across Ondo Town." },
-  { year: "2025", title: "New science block", text: "Purpose-built laboratories for every year group." },
-];
+export const alumni: Array<{ name: string; set: string; now: string }> = [];
 
-export const alumni = [
-  { name: "Dr. Ifeoluwa Adesina", set: "2012", now: "Medical doctor, Lagos" },
-  { name: "Engr. Tobi Akintola", set: "2014", now: "Civil engineer, Abuja" },
-  { name: "Mrs. Chiamaka Eze", set: "2018", now: "Software engineer, Lagos" },
-  { name: "Mr. Femi Adebisi", set: "2015", now: "Chartered accountant, Ibadan" },
-];
-
+/** Based on the school's stated values and tagline. */
 export const whyTemidire = [
-  { statement: "Classes small enough to know every child.", body: "An average of 18 pupils per class means every name is known, every weakness noticed early, every strength given room." },
-  { statement: "Teachers who stay.", body: "Our teachers choose Temidire and remain — your child is not re-learning new faces every session." },
-  { statement: "Results you can see each term.", body: "Continuous assessment published every half term, so progress is never a surprise in June." },
+  { statement: "Discipline", body: "We encourage self-control, respect and good conduct in every part of school life." },
+  { statement: "Hardwork", body: "We teach pupils to work steadily and take pride in doing their best." },
+  { statement: "Excellence", body: "We aim for academic and moral excellence, and support every child to reach it." },
 ];
 
 export const admissionSteps = [
-  { title: "Apply online", when: "Any time", text: "Send us a short form. We reply within two working days with dates and fees." },
-  { title: "Visit", when: "Weekdays 9:00–14:00", text: "Tour the campus, sit in a lesson and meet the head of year." },
-  { title: "Assessment", when: "First Saturday of the month", text: "A friendly written test and a conversation. No preparation needed." },
-  { title: "Offer", when: "Within one week", text: "We send a place offer with a fee schedule and a start date." },
-  { title: "Enrol", when: "Before term starts", text: "Upload documents, pay the acceptance fee and receive your portal login." },
+  { title: "Enquire or apply", when: "Any time", text: "Fill the online application form or contact the school office." },
+  { title: "Visit", when: "By appointment", text: "Tour the campus and meet the school administrator. Call the office to book a time." },
+  { title: "Assessment", when: "Date from the school office", text: "Your child may be invited for an entrance assessment. The office will give you the date." },
+  { title: "Offer", when: "After assessment", text: "The school will contact you about the outcome and the next steps." },
+  { title: "Enrol", when: "Before term starts", text: "Complete your registration and documents at the school office." },
 ];
 
+/** General document guide — the school office confirms the current list for each level. */
 export const admissionRequirements: Record<string, string[]> = {
-  Creche: ["Child's birth certificate", "2 passport photographs", "Immunisation card", "Guardian's ID"],
-  Nursery: ["Child's birth certificate", "2 passport photographs", "Immunisation card", "Guardian's ID"],
-  Primary: ["Child's birth certificate", "2 passport photographs", "Last school report", "Guardian's ID"],
-  Secondary: ["Child's birth certificate", "2 passport photographs", "Last school report", "Primary School Leaving Certificate", "Guardian's ID"],
+  Nursery: ["Child's birth certificate", "2 passport photographs", "Immunisation card", "Parent or guardian's ID"],
+  Primary: ["Child's birth certificate", "2 passport photographs", "Last school report", "Parent or guardian's ID"],
+  Secondary: [
+    "Child's birth certificate",
+    "2 passport photographs",
+    "Last school report",
+    "Primary School Leaving Certificate",
+    "Parent or guardian's ID",
+  ],
 };
 
 export const departments = [
@@ -210,81 +208,80 @@ export const gradingSystem = [
   { grade: "F9", range: "0–39", remark: "Fail" },
 ];
 
-/** Real photographs in public/images. `album` drives the filter chips on /gallery. */
+/**
+ * Genuine photographs of the school supplied by the management.
+ * `album` drives the filter chips on /gallery.
+ */
 export const galleryImages = [
-  { id: "assembly", src: "/images/assembly.webp", alt: "Morning assembly on the courtyard", album: "Campus life", caption: "Rows of pupils in navy uniforms line up for assembly" },
-  { id: "playground", src: "/images/playground.webp", alt: "Children playing on the school playground", album: "Campus life", caption: "Break time on the playground" },
-  { id: "school-bus", src: "/images/school-bus.webp", alt: "Pupils boarding the school bus", album: "Campus life", caption: "The bus at the gate after closing" },
-  { id: "library", src: "/images/library.webp", alt: "Quiet school library with wooden shelves", album: "Classrooms", caption: "Reading period in the library" },
-  { id: "computer-lab", src: "/images/computer-lab.webp", alt: "Students at desktop computers in the school computer room", album: "Classrooms", caption: "Computer studies, two pupils to a machine" },
-  { id: "classroom", src: "/images/classroom.webp", alt: "Wide shot of a secondary classroom in session", album: "Classrooms", caption: "A secondary class mid-lesson" },
-  { id: "science-lab", src: "/images/science-lab.webp", alt: "Modern school science lab with microscopes and glassware", album: "Science", caption: "Practical work at the lab benches" },
-  { id: "sports-day", src: "/images/sports-day.webp", alt: "Children in house colours running a relay", album: "Sports", caption: "Inter-house relay on sports day" },
-  { id: "graduation", src: "/images/graduation.webp", alt: "Graduates in navy gowns throwing their caps", album: "Celebrations", caption: "Leavers throw their caps at the closing ceremony" },
+  { id: "assembly", src: "/images/assembly.webp", alt: "Pupils at morning assembly in the school courtyard", album: "Campus", caption: "Morning assembly in the school courtyard" },
+  { id: "school-bus", src: "/images/school-bus.webp", alt: "Yellow school buses parked in front of the school building", album: "Campus", caption: "The school buses at the campus" },
+  { id: "library", src: "/images/library.webp", alt: "School library with bookshelves and reading desks", album: "Facilities", caption: "The school library" },
+  { id: "computer-lab", src: "/images/computer-lab.webp", alt: "Computer laboratory with desktop computers", album: "Facilities", caption: "The computer laboratory" },
+  { id: "science-lab", src: "/images/science-lab.webp", alt: "Chemistry laboratory with laboratory benches and apparatus", album: "Laboratories", caption: "Chemistry laboratory" },
+  { id: "physics-lab", src: "/images/physics-lab.webp", alt: "Physics laboratory with laboratory benches and equipment", album: "Laboratories", caption: "Physics laboratory" },
 ];
 
 export const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
-/** Sample week for the student/parent portal timetable.
- *  Real per-class timetables arrive with the Phase 2 schema. */
+/** Sample week shown in the portal only when no real timetable is published yet. */
 export const portalTimetable = {
   Mon: [
     { id: "mon-1", start: "08:00", end: "08:45", subject: "Assembly", room: "Courtyard" },
-    { id: "mon-2", start: "08:45", end: "09:30", subject: "Mathematics", teacher: "Mr. Kayode Ogunleye", room: "Room 12" },
-    { id: "mon-3", start: "09:30", end: "10:15", subject: "English Language", teacher: "Mrs. Folake Ajayi", room: "Room 12" },
+    { id: "mon-2", start: "08:45", end: "09:30", subject: "Mathematics", room: "Classroom" },
+    { id: "mon-3", start: "09:30", end: "10:15", subject: "English Language", room: "Classroom" },
     { id: "mon-4", start: "10:15", end: "10:45", subject: "Break", kind: "break" as const },
-    { id: "mon-5", start: "10:45", end: "11:30", subject: "Basic Science", teacher: "Mr. Kayode Ogunleye", room: "Lab 1" },
-    { id: "mon-6", start: "11:30", end: "12:15", subject: "Civic Education", teacher: "Mrs. Ronke Adegoke", room: "Room 12" },
+    { id: "mon-5", start: "10:45", end: "11:30", subject: "Basic Science", room: "Laboratory" },
+    { id: "mon-6", start: "11:30", end: "12:15", subject: "Civic Education", room: "Classroom" },
     { id: "mon-7", start: "12:15", end: "13:00", subject: "Lunch", kind: "break" as const },
-    { id: "mon-8", start: "13:00", end: "13:45", subject: "Yoruba", teacher: "Miss Damilola Ojo", room: "Room 12" },
-    { id: "mon-9", start: "13:45", end: "14:30", subject: "Creative Arts", teacher: "Mrs. Titilayo Bamidele", room: "Art room" },
+    { id: "mon-8", start: "13:00", end: "13:45", subject: "Yoruba", room: "Classroom" },
+    { id: "mon-9", start: "13:45", end: "14:30", subject: "Creative Arts", room: "Classroom" },
   ],
   Tue: [
-    { id: "tue-1", start: "08:00", end: "08:45", subject: "Morning reading", room: "Room 12" },
-    { id: "tue-2", start: "08:45", end: "09:30", subject: "Mathematics", teacher: "Mr. Kayode Ogunleye", room: "Room 12" },
-    { id: "tue-3", start: "09:30", end: "10:15", subject: "Social Studies", teacher: "Mrs. Ronke Adegoke", room: "Room 12" },
+    { id: "tue-1", start: "08:00", end: "08:45", subject: "Morning reading", room: "Classroom" },
+    { id: "tue-2", start: "08:45", end: "09:30", subject: "Mathematics", room: "Classroom" },
+    { id: "tue-3", start: "09:30", end: "10:15", subject: "Social Studies", room: "Classroom" },
     { id: "tue-4", start: "10:15", end: "10:45", subject: "Break", kind: "break" as const },
-    { id: "tue-5", start: "10:45", end: "11:30", subject: "English Language", teacher: "Mrs. Folake Ajayi", room: "Room 12" },
-    { id: "tue-6", start: "11:30", end: "12:15", subject: "Computer Studies", teacher: "Mr. Adebayo Fasanya", room: "Computer room" },
+    { id: "tue-5", start: "10:45", end: "11:30", subject: "English Language", room: "Classroom" },
+    { id: "tue-6", start: "11:30", end: "12:15", subject: "Computer Studies", room: "Computer laboratory" },
     { id: "tue-7", start: "12:15", end: "13:00", subject: "Lunch", kind: "break" as const },
-    { id: "tue-8", start: "13:00", end: "13:45", subject: "Physical Education", teacher: "Mr. Tunde Ogundele", room: "Field" },
+    { id: "tue-8", start: "13:00", end: "13:45", subject: "Physical Education", room: "Field" },
     { id: "tue-9", start: "13:45", end: "14:30", subject: "Library period", room: "Library" },
   ],
   Wed: [
     { id: "wed-1", start: "08:00", end: "08:45", subject: "Devotion", room: "Hall" },
-    { id: "wed-2", start: "08:45", end: "09:30", subject: "Basic Science", teacher: "Mr. Kayode Ogunleye", room: "Lab 1" },
-    { id: "wed-3", start: "09:30", end: "10:15", subject: "Mathematics", teacher: "Mr. Kayode Ogunleye", room: "Room 12" },
+    { id: "wed-2", start: "08:45", end: "09:30", subject: "Basic Science", room: "Laboratory" },
+    { id: "wed-3", start: "09:30", end: "10:15", subject: "Mathematics", room: "Classroom" },
     { id: "wed-4", start: "10:15", end: "10:45", subject: "Break", kind: "break" as const },
-    { id: "wed-5", start: "10:45", end: "11:30", subject: "Creative Arts", teacher: "Mrs. Titilayo Bamidele", room: "Art room" },
-    { id: "wed-6", start: "11:30", end: "12:15", subject: "English Language", teacher: "Mrs. Folake Ajayi", room: "Room 12" },
+    { id: "wed-5", start: "10:45", end: "11:30", subject: "Creative Arts", room: "Classroom" },
+    { id: "wed-6", start: "11:30", end: "12:15", subject: "English Language", room: "Classroom" },
     { id: "wed-7", start: "12:15", end: "13:00", subject: "Lunch", kind: "break" as const },
-    { id: "wed-8", start: "13:00", end: "14:30", subject: "Inter-house sports", teacher: "Mr. Tunde Ogundele", room: "Field" },
+    { id: "wed-8", start: "13:00", end: "14:30", subject: "Sports", room: "Field" },
   ],
   Thu: [
-    { id: "thu-1", start: "08:00", end: "08:45", subject: "Morning reading", room: "Room 12" },
-    { id: "thu-2", start: "08:45", end: "09:30", subject: "English Language", teacher: "Mrs. Folake Ajayi", room: "Room 12" },
-    { id: "thu-3", start: "09:30", end: "10:15", subject: "Basic Technology", teacher: "Mr. Adebayo Fasanya", room: "Workshop" },
+    { id: "thu-1", start: "08:00", end: "08:45", subject: "Morning reading", room: "Classroom" },
+    { id: "thu-2", start: "08:45", end: "09:30", subject: "English Language", room: "Classroom" },
+    { id: "thu-3", start: "09:30", end: "10:15", subject: "Basic Technology", room: "Classroom" },
     { id: "thu-4", start: "10:15", end: "10:45", subject: "Break", kind: "break" as const },
-    { id: "thu-5", start: "10:45", end: "11:30", subject: "Mathematics", teacher: "Mr. Kayode Ogunleye", room: "Room 12" },
-    { id: "thu-6", start: "11:30", end: "12:15", subject: "Civic Education", teacher: "Mrs. Ronke Adegoke", room: "Room 12" },
+    { id: "thu-5", start: "10:45", end: "11:30", subject: "Mathematics", room: "Classroom" },
+    { id: "thu-6", start: "11:30", end: "12:15", subject: "Civic Education", room: "Classroom" },
     { id: "thu-7", start: "12:15", end: "13:00", subject: "Lunch", kind: "break" as const },
-    { id: "thu-8", start: "13:00", end: "13:45", subject: "Yoruba", teacher: "Miss Damilola Ojo", room: "Room 12" },
-    { id: "thu-9", start: "13:45", end: "14:30", subject: "Music", teacher: "Mrs. Titilayo Bamidele", room: "Music room" },
+    { id: "thu-8", start: "13:00", end: "13:45", subject: "Yoruba", room: "Classroom" },
+    { id: "thu-9", start: "13:45", end: "14:30", subject: "Music", room: "Classroom" },
   ],
   Fri: [
     { id: "fri-1", start: "08:00", end: "08:45", subject: "Assembly", room: "Courtyard" },
-    { id: "fri-2", start: "08:45", end: "09:30", subject: "Mathematics", teacher: "Mr. Kayode Ogunleye", room: "Room 12" },
-    { id: "fri-3", start: "09:30", end: "10:15", subject: "English Language", teacher: "Mrs. Folake Ajayi", room: "Room 12" },
+    { id: "fri-2", start: "08:45", end: "09:30", subject: "Mathematics", room: "Classroom" },
+    { id: "fri-3", start: "09:30", end: "10:15", subject: "English Language", room: "Classroom" },
     { id: "fri-4", start: "10:15", end: "10:45", subject: "Break", kind: "break" as const },
-    { id: "fri-5", start: "10:45", end: "11:30", subject: "Quiz & club activities", teacher: "Mr. Kayode Ogunleye", room: "Hall" },
+    { id: "fri-5", start: "10:45", end: "11:30", subject: "Quiz & club activities", room: "Hall" },
     { id: "fri-6", start: "11:30", end: "12:15", subject: "Close of week", kind: "break" as const },
   ],
 };
 
-/** Demo fee position for the portal. Real balances come from the fee table in Phase 3. */
+/** Sample fee position shown only when a pupil has no invoices in the database yet. */
 export const portalFees = {
-  level: "Primary 1–6",
-  paid: 85000,
-  total: 140000,
-  status: "PARTIAL" as const,
+  level: "Sample",
+  paid: 0,
+  total: 0,
+  status: "UNPAID" as const,
 };

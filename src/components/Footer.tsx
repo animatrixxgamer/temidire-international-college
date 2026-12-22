@@ -29,15 +29,19 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <Crest className="h-14 w-11" motto="" />
+            <Crest className="h-16 w-16" />
             <div>
               <p className="font-serif text-lg font-semibold">Temidire</p>
-              <p className="text-xs text-ivory-100/60">International College</p>
+              <p className="text-xs text-ivory-100/60">Group of Schools</p>
             </div>
           </div>
           <p className="mt-4 max-w-xs text-sm text-ivory-100/60">{school.address}</p>
-          <p className="mt-2 text-sm text-ivory-100/60">{school.phone}</p>
-          <p className="text-sm text-ivory-100/60">{school.email}</p>
+          <p className="mt-2 text-sm text-ivory-100/60">{school.phones.join(" · ")}</p>
+          <p className="text-sm text-ivory-100/60">{school.emails.info}</p>
+          <p className="text-sm text-ivory-100/60">{school.emails.admin}</p>
+          {school.hours && (
+            <p className="mt-3 text-sm text-ivory-100/60">Working hours: {school.hours}</p>
+          )}
         </div>
 
         <nav aria-label="School">
@@ -79,8 +83,8 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-ivory-100/50">Term news by email</h3>
-          <p className="mt-4 text-sm text-ivory-100/60">One short email at the start of each term. No spam.</p>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-ivory-100/50">School updates</h3>
+          <p className="mt-4 text-sm text-ivory-100/60">Join the school&apos;s contact list for future updates. No spam.</p>
           <form onSubmit={subscribe} className="mt-4">
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
@@ -103,13 +107,12 @@ export default function Footer() {
                 {state === "sending" ? "…" : "Join"}
               </button>
             </div>
-            {state === "done" && <p className="mt-2 text-sm text-emerald-600">You're on the list. Thank you.</p>}
+            {state === "done" && <p className="mt-2 text-sm text-emerald-600">You&apos;re on the list. Thank you.</p>}
             {state === "error" && <p className="mt-2 text-sm text-ember-500">Something went wrong. Try again.</p>}
           </form>
           <div className="mt-6 flex flex-wrap gap-2 text-xs text-ivory-100/50">
-            <span className="rounded-full border border-ivory-100/20 px-3 py-1">Ondo State MoE approved</span>
-            <span className="rounded-full border border-ivory-100/20 px-3 py-1">WAEC centre</span>
-            <span className="rounded-full border border-ivory-100/20 px-3 py-1">NECO centre</span>
+            <span className="rounded-full border border-ivory-100/20 px-3 py-1">{school.motto}</span>
+            <span className="rounded-full border border-ivory-100/20 px-3 py-1">Nursery · Primary · College</span>
           </div>
         </div>
       </div>

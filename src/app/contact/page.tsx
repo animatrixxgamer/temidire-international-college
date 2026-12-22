@@ -5,9 +5,11 @@ import { Reveal, SplitHeading } from "@/components/motion/primitives";
 import { ContactFallback } from "@/components/ContactFallback";
 import { school } from "@/content/siteContent";
 
+const SUBJECTS = ["Admissions enquiry", "Fees and payments", "School bus", "Administration enquiry", "General enquiry"];
+
 export default function ContactPage() {
   const reduce = useReducedMotion();
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "Admissions enquiry", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   const submit = async (e: React.FormEvent) => {
@@ -39,16 +41,35 @@ export default function ContactPage() {
         {/* Info + map */}
         <Reveal>
           <div className="space-y-5">
-            {[
-              ["Address", school.address],
-              ["Phone / WhatsApp", `${school.phone} · ${school.hours}`],
-              ["Email", school.email],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
-                <p className="text-xs uppercase tracking-wider text-ivory-100/50">{k}</p>
-                <p className="mt-1 font-semibold">{v}</p>
+            <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+              <p className="text-xs uppercase tracking-wider text-ivory-100/50">Address</p>
+              <p className="mt-1 font-semibold">{school.address}</p>
+            </div>
+            <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+              <p className="text-xs uppercase tracking-wider text-ivory-100/50">Working hours</p>
+              <p className="mt-1 font-semibold">{school.hours}</p>
+            </div>
+            <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+              <p className="text-xs uppercase tracking-wider text-ivory-100/50">Phone</p>
+              <div className="mt-1 flex flex-wrap gap-x-4 font-semibold">
+                {school.phones.map((p) => (
+                  <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`} className="hover:text-gold-500">
+                    {p}
+                  </a>
+                ))}
               </div>
-            ))}
+            </div>
+            <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+              <p className="text-xs uppercase tracking-wider text-ivory-100/50">Email</p>
+              <p className="mt-1 text-sm text-ivory-100/60">General enquiries</p>
+              <a href={`mailto:${school.emails.info}`} className="break-all font-semibold hover:text-gold-500">
+                {school.emails.info}
+              </a>
+              <p className="mt-3 text-sm text-ivory-100/60">Administration</p>
+              <a href={`mailto:${school.emails.admin}`} className="break-all font-semibold hover:text-gold-500">
+                {school.emails.admin}
+              </a>
+            </div>
             <a
               href={`https://wa.me/${school.whatsapp}`}
               target="_blank"
@@ -57,23 +78,46 @@ export default function ContactPage() {
             >
               Chat on WhatsApp
             </a>
-            {/* Map of Ondo */}
-            <div className="relative overflow-hidden rounded-2xl border border-ivory-100/12">
+            {/* Google Map on the school pin supplied for the location check */}
+            <div className="overflow-hidden rounded-2xl border border-ivory-100/12">
               <iframe
-                title="Map of Ondo Town"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=4.79%2C7.05%2C4.89%2C7.14&layer=mapnik&marker=7.0955%2C4.8436"
-                className="h-64 w-full grayscale-[30%]"
+                title="Google Map showing the school location on Ola Oluwa Street, Oka, Ondo City"
+                src={`https://www.google.com/maps?q=${school.maps.schoolCoords.lat},${school.maps.schoolCoords.lng}&z=17&output=embed`}
+                className="h-64 w-full"
                 loading="lazy"
-              />
-              <motion.span
-                aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-gold-500"
-                initial={reduce ? false : { y: -30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.4 }}
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
             </div>
-            <p className="text-xs text-ivory-100/40">Map is centered on Ondo Town — we'll pin the exact campus address once confirmed.</p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${school.maps.schoolCoords.lat},${school.maps.schoolCoords.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-950 transition hover:brightness-110"
+              >
+                Get Directions
+              </a>
+              <a
+                href={school.maps.independenceGrammarSchool}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-ivory-100/20 px-5 py-2.5 text-sm text-ivory-100/80 transition hover:border-gold-500 hover:text-gold-500"
+              >
+                Landmark: Independence Grammar School
+              </a>
+              <a
+                href={school.maps.junctionSignboard}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-ivory-100/20 px-5 py-2.5 text-sm text-ivory-100/80 transition hover:border-gold-500 hover:text-gold-500"
+              >
+                Landmark: junction with Temidire signboard
+              </a>
+            </div>
+            <p className="text-xs text-ivory-100/40">
+              The school is at No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo. Use the junction with the Temidire signboard as a landmark.
+            </p>
           </div>
         </Reveal>
 
@@ -92,7 +136,7 @@ export default function ContactPage() {
                 />
               </motion.svg>
               <h2 className="mt-6 font-serif text-2xl">Message sent</h2>
-              <p className="mt-2 text-ivory-100/70">Thank you — we reply within two working days.</p>
+              <p className="mt-2 text-ivory-100/70">Thank you — the school office will reply to you.</p>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-5 rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-6">
@@ -129,10 +173,13 @@ export default function ContactPage() {
                   onChange={(e) => setForm({ ...form, subject: e.target.value })}
                   className="mt-1.5 w-full rounded-md border border-ivory-100/20 bg-navy-950 px-3 py-2.5 focus:border-gold-500 focus:outline-none"
                 >
-                  {["Admissions enquiry", "Fees and payments", "School bus", "Something else"].map((s) => (
+                  {SUBJECTS.map((s) => (
                     <option key={s}>{s}</option>
                   ))}
                 </select>
+                <p className="mt-1.5 text-xs text-ivory-100/50">
+                  General enquiries go to {school.emails.info}. Administration enquiries go to {school.emails.admin}.
+                </p>
               </div>
               <div>
                 <label htmlFor="message" className="block text-sm font-medium">Message *</label>

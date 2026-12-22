@@ -63,7 +63,9 @@ Now create the tables and the owner login on the hosted database, from your mach
 DATABASE_URL="postgresql://user:pass@ep-xxx-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require" npm run db:setup:prod
 ```
 
-That one command generates the Postgres client, pushes the schema to Neon (creating every table and column, including `User.sessionVersion` and `Payment.checkoutUrl`) and runs the seed, which creates your `SUPER_ADMIN_EMAIL` account and the demo content. Re-running it is safe: the seed upserts.
+That one command generates the Postgres client, pushes the schema to Neon (creating every table and column, including `User.sessionVersion` and `Payment.checkoutUrl`) and runs the seed. The seed creates the `SUPER_ADMIN_EMAIL` account only when no account with that email exists. It never changes an existing account, and it creates no demo pupils, parents, scores, news or Creche data.
+
+**Use this command only for a new, empty database.** Do not re-run it on a live database that holds school records. `prisma db push` can change the schema, and the seed is not an upsert for the account. For a live site, back up first (see the backup section below). Routine Vercel deployments do not run `db push` or the seed.
 
 Now reload `/api/status`: it answers `"ok": true`. Sign in at `/login` and open **Admin → System health** — its first check, **Deployed build**, shows the commit, the Prisma client and the `DATABASE_URL` scheme, and the banner reads "Everything checked here works".
 
@@ -127,17 +129,31 @@ If a parent says money left their account but the portal still shows the balance
 - [ ] Log in at `/login` with your super admin account
 - [ ] Create the Administrator / Principal / VP / Bursar accounts in **Admin → Users**
 - [ ] Change their temp passwords
-- [ ] Post the first real news item (delete the 4 demo posts)
-- [ ] Replace placeholder fees in `src/content/siteContent.ts` (they also appear in the Admissions table)
+- [ ] Post the first real news item
+- [ ] Back up the production database and review old demo records before removing any of them (never reset the database)
 - [ ] Test the application form on a phone — the reference number should appear in **Admin → Applications**
 - [ ] If using Paystack, set the webhook URL and make one test payment
 - [ ] Download a backup from **Admin → Backups** and keep the file somewhere safe
 
+## Backing up the production database (do this before big changes)
+
+1. **Admin backup page (preferred).** Sign in on the live site as the owner (`SUPER_ADMIN`) and open **Admin → Backups**. Press **Download backup file**. It downloads one JSON file with every table. It contains password hashes, so keep it private. Do not email it, commit it, or share it in chat. A logged-out request to `/api/admin/backup` returns 403.
+2. **Neon dashboard.** Open the Neon project and use its backup, restore or branch tools to keep a copy. This needs your Neon login.
+3. **Command line dump.** With a production `DATABASE_URL` set and `pg_dump` installed on your machine, run:
+
+   ```bash
+   DATABASE_URL="<neon-url>" npm run db:backup -- prod
+   ```
+
+   This writes `backups/school-<timestamp>.dump` outside git. If `pg_dump` is missing, the script stops with a message. The Admin backup page is simpler and does not need `pg_dump`.
+
+Never reset the database, and do not restore a backup over live data without a fresh backup and owner approval.
+
 ## Troubleshooting
 
 - **Anything looks wrong after a deploy** → open `https://your-domain/api/status`. Its `code`, `message` and `fix` name the fault and the change that repairs it, and it cannot be fooled by a stale deploy because it reports the running commit and Prisma client too. Correct the environment variable, redeploy, and reload it. Then sign in as the owner or an administrator and open **Admin → System health**, which additionally tests the sign-in table and its columns, the owner account, the fee and payment tables and `AUTH_SECRET`.
-- **"Error 500" on pages that read the DB** → `/api/status` says `database-schema-missing` or `database-unreachable`: the seed or the schema push has not run on the production database (repeat step 4's `db:setup:prod`).
-- **Login says "Wrong email or password"** → the database is fine (step 4's check said `"ok": true`), so there is no account, or the password differs from `.env`. Re-run `db:setup:prod`, or reset the password in Admin → Users. Resetting a password there also signs that account out everywhere.
+- **"Error 500" on pages that read the DB** → `/api/status` says `database-schema-missing` or `database-unreachable`: on a new empty database, run step 4. On a live site, take a backup first, check **Admin → Backups**, and do not run `db push` as part of a deploy or routine fix.
+- **Login says "Wrong email or password"** → the database is fine (step 4's check said `"ok": true`), so there is no account, or the password differs. Reset the password in **Admin → Users**. Resetting a password there also signs that account out everywhere. Do not re-run schema setup on live data just to reset a password.
 - **Local dev suddenly says the client and `DATABASE_URL` disagree** → the last thing you generated was the Postgres client. Run `npm run db:local` (or `npm run dev`, which does it first). The two clients cannot be installed at the same time, and the swap is one command.
 - **A user was signed out after a password change** → expected: changing a password (or an admin resetting it) invalidates every other session. The device that made the change stays signed in.
 - **Images broken** → files go in `public/images/` using the filenames the pages reference; the list in `docs/REAL-CONTENT-CHECKLIST.md` covers the photos still to be supplied.

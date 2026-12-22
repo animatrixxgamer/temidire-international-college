@@ -251,7 +251,7 @@ export default async function PortalPage({
           />
           <p className="mt-6 max-w-2xl text-ivory-100/70">
             Today’s timetable, the fee position for this term and the notices that
-            matter, all in one place. Office hours: {school.hours}.
+            matter, all in one place.
           </p>
         </Reveal>
 
