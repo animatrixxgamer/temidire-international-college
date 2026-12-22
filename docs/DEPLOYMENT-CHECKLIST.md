@@ -2,45 +2,50 @@
 
 Date: 22 December 2026
 Branch: `freebuff/0ae54df81b146de4e1f00243`
-Status: **Not ready to deploy yet.** See blockers first.
+Status: **Prepared for owner approval. Not merged and not deployed.** See blockers first.
+
+Note: Contact-form email delivery is **not a blocker**. By owner decision it is set aside. Messages save to Admin → Inbox and the site does not advertise email delivery.
 
 ## A. Blockers before deploy
 
-1. **Production database was not reviewed.**
-   - The workspace has no `DATABASE_URL` and no database backup file.
-   - The database owner must run `npm run db:backup -- prod` with the production `DATABASE_URL` and keep the dump safe.
+1. **Production database backup and review are pending.**
+   - Database provider: Neon Postgres (Vercel Neon integration).
+   - The workspace has no production `DATABASE_URL` and no backup file.
+   - Owner: download a backup from Admin → Backups on the live site, or create a Neon backup/branch, and keep it safe.
    - Review old demo records in Admin before removing anything. Remove only confirmed demo rows. Do not reset the database.
 2. **Production admin login was not tested.**
-   - Local login was tested and worked. The production account and password were not available.
-3. **Contact form does not send email.**
-   - Messages save to Admin → Inbox only. Decide if this is acceptable or add an email provider and test it.
-4. **Content still needs management approval or answers.**
-   - Second-term date: 4 January 2026 (past) or 4 January 2027?
-   - Approval of the administrator biography and any public Facebook link.
-   - Exact wording for the 2018 NNPC award and other achievements.
-   - Mission and vision statements.
-   - Working days (hours are confirmed: 7:00 AM–5:00 PM).
-   - Confirmed Google Maps pin for the school.
-   - Fees, bus routes/stops/fares, term dates, admission requirements.
+   - Local login was tested and worked. The production account and password were not available here. Owner should sign in on the live site once.
+
+Not deployment blockers, but still open content items:
+- Second-term date: 4 January 2026 (past) or 4 January 2027?
+- Approval of the administrator biography and any public Facebook link.
+- Exact wording for the 2018 NNPC award and other achievements.
+- Mission and vision statements.
+- Working days (hours are confirmed: 7:00 AM–5:00 PM).
+- Confirmed Google Maps pin for the school.
+- Fees, bus routes/stops/fares, term dates, admission requirements.
 
 ## B. Pre-deploy checks
 
-- [ ] Branch and commit are correct. `main` was not changed.
-- [ ] `prisma/seed.ts` changes are in the commit. `vercel-build` does not run the seed.
-- [ ] Existing production admin account is safe:
+- [x] Branch and commit are correct (`d073218`). `main` was not changed.
+- [x] `prisma/seed.ts` changes are in the commit. `vercel-build` does not run the seed.
+- [x] Schema diff against `main` is comments only; no data-affecting table changes.
+- [x] Existing production admin account is safe:
   - Deploy does **not** run the seed.
   - A manual `npm run db:seed` only creates an account when the email does not exist. It does not change an existing account.
-- [ ] Back up production database and store the dump outside the repo.
-- [ ] Review old demo records and remove only confirmed demo rows in Admin (never reset).
-- [ ] Confirm host environment variables: `DATABASE_URL`, `AUTH_SECRET`, `SUPER_ADMIN_EMAIL` (optional), `SUPER_ADMIN_PASSWORD` (optional). Add `PAYSTACK_SECRET_KEY` only when payments are ready.
+- [x] Vercel project confirmed, environment variable names confirmed (values not read).
+- [x] Vercel branch previews for `d073218`, `28df2e6` and `d85898b` are READY.
 - [x] Administrator photo added (`public/images/administrator-yetunde-dada.jpg`) and set in `src/content/siteContent.ts`; checked on desktop and mobile.
-- [ ] `npx tsc --noEmit` exits 0.
-- [ ] `npm run build` exits 0.
+- [x] `npx tsc --noEmit` exits 0.
+- [x] `npm run build` exits 0.
+- [ ] Back up production database and store the backup outside the repo.
+- [ ] Review old demo records and remove only confirmed demo rows in Admin (never reset).
+- [ ] Owner confirms sign-in on the live site with the existing admin account.
 - [ ] Deploy approval from the owner. Do not merge into `main` without approval.
 
 ## C. After deploy — smoke test on the live site
 
-- [ ] `GET /api/status` shows `ok: true`, Postgres client, and the expected commit.
+- [ ] `GET /api/status` shows `ok: true`, Postgres client, and the expected commit (`d073218` or the merge commit).
 - [ ] `/`, `/about`, `/about/leadership`, `/contact`, `/transport`, `/admissions`, `/admissions/apply`, `/schools`, `/gallery`, `/news` return 200.
 - [ ] `/about/leadership` shows the administrator photo and all three leaders.
 - [ ] `/contact` shows the new address, 7:00 AM–5:00 PM, and the Google Map.
