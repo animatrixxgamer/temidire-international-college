@@ -39,19 +39,8 @@ export default function Footer() {
           <p className="mt-2 text-sm text-ivory-100/60">{school.phones.join(" · ")}</p>
           <p className="text-sm text-ivory-100/60">{school.emails.info}</p>
           <p className="text-sm text-ivory-100/60">{school.emails.admin}</p>
-          {school.socials.facebook && (
-            <a
-              href={school.socials.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="School Administrator on Facebook (opens in a new tab)"
-              className="mt-3 inline-flex items-center gap-2 text-sm text-ivory-100/70 transition hover:text-gold-500"
-            >
-              <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-                <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.7V21h3.1z" />
-              </svg>
-              School Administrator on Facebook
-            </a>
+          {school.hours && (
+            <p className="mt-3 text-sm text-ivory-100/60">Working hours: {school.hours}</p>
           )}
         </div>
 

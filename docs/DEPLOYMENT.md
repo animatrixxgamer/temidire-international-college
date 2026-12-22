@@ -63,7 +63,7 @@ Now create the tables and the owner login on the hosted database, from your mach
 DATABASE_URL="postgresql://user:pass@ep-xxx-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require" npm run db:setup:prod
 ```
 
-That one command generates the Postgres client, pushes the schema to Neon (creating every table and column, including `User.sessionVersion` and `Payment.checkoutUrl`) and runs the seed, which creates your `SUPER_ADMIN_EMAIL` account and the demo content. Re-running it is safe: the seed upserts.
+That one command generates the Postgres client, pushes the schema to Neon (creating every table and column, including `User.sessionVersion` and `Payment.checkoutUrl`) and runs the seed, which creates your `SUPER_ADMIN_EMAIL` account only (when `SUPER_ADMIN_PASSWORD` is set). No demo pupils, parents, scores, news or Creche data are created. Re-running it is safe: the seed upserts.
 
 Now reload `/api/status`: it answers `"ok": true`. Sign in at `/login` and open **Admin → System health** — its first check, **Deployed build**, shows the commit, the Prisma client and the `DATABASE_URL` scheme, and the banner reads "Everything checked here works".
 
@@ -127,8 +127,8 @@ If a parent says money left their account but the portal still shows the balance
 - [ ] Log in at `/login` with your super admin account
 - [ ] Create the Administrator / Principal / VP / Bursar accounts in **Admin → Users**
 - [ ] Change their temp passwords
-- [ ] Post the first real news item (delete the 4 demo posts)
-- [ ] Replace placeholder fees in `src/content/siteContent.ts` (they also appear in the Admissions table)
+- [ ] Post the first real news item
+- [ ] Back up the production database and review old demo records before removing any of them (never reset the database)
 - [ ] Test the application form on a phone — the reference number should appear in **Admin → Applications**
 - [ ] If using Paystack, set the webhook URL and make one test payment
 - [ ] Download a backup from **Admin → Backups** and keep the file somewhere safe

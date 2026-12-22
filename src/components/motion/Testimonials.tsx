@@ -3,15 +3,11 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EASE_OUT } from "./tokens";
 
-const DEFAULT = [
-  { quote: "My daughter walked in shy and left leading the debate team. The teachers noticed her before she did.", name: "Adaeze O.", role: "Parent, JSS 2" },
-  { quote: "Small classes meant I could ask the question I was embarrassed to ask. That changed everything for my grades.", name: "Tunde A.", role: "Alumnus, Class of 2021" },
-  { quote: "I came to teach physics and ended up learning how to teach people. It is a school that takes both seriously.", name: "Mrs. Bello", role: "Head of Science" },
-];
+// No fallback quotes: only approved testimonials are shown.
 
 type Item = { quote: string; name: string; role: string };
 
-export default function Testimonials({ items = DEFAULT, interval = 7000 }: { items?: Item[]; interval?: number }) {
+export default function Testimonials({ items = [], interval = 7000 }: { items?: Item[]; interval?: number }) {
   const reduce = useReducedMotion();
   const [[i, dir], set] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
@@ -24,6 +20,7 @@ export default function Testimonials({ items = DEFAULT, interval = 7000 }: { ite
   }, [reduce, paused, interval, items.length]);
 
   const t = items[i];
+  if (!t) return null;
   return (
     <section
       aria-roledescription="carousel"

@@ -18,7 +18,7 @@ You need Node 20 or newer.
 ```bash
 npm install
 npm run db:push     # creates prisma/dev.db from the schema
-npm run db:seed     # creates the owner login and demo data
+npm run db:seed     # creates the owner login only (needs SUPER_ADMIN_PASSWORD)
 npm run dev         # http://localhost:3000
 ```
 
@@ -40,14 +40,9 @@ All logins are at `/login`. Staff land in `/admin`, students and parents in `/po
 
 | Account | Email |
 |---|---|
-| Owner / super admin | `admin@temidirecollege.ng` |
-| Principal (demo) | `principal@temidirecollege.ng` |
-| School administrator (demo) | `schooladmin@temidirecollege.ng` |
-| Vice principal (demo) | `vp@temidirecollege.ng` |
-| Bursar (demo) | `bursar@temidirecollege.ng` |
+| Owner / super admin | `SUPER_ADMIN_EMAIL` (default `admin@temidiregroupofschool.com.ng`) |
 
-The seed gives every demo account the same password as the super admin. Change them in
-Admin > Users before anyone outside the school gets a login.
+The seed creates only this account. Create other staff accounts in Admin > Users.
 
 ## What staff can do
 
@@ -75,10 +70,10 @@ src/app/                 public pages, /admin and /portal
   portal/                student and parent dashboard
   sitemap.ts, robots.ts  generated for search engines
 src/components/          shared UI, including the motion components
-src/content/siteContent.ts   copy, fees, demo news, testimonials and fallback staff
+src/content/siteContent.ts   verified school content (single source)
 src/lib/                 database client, auth, guards, audit, rate limiting
 prisma/schema.prisma     full schema
-prisma/seed.ts           owner account and demo data
+prisma/seed.ts           owner account only (no demo data)
 scripts/backup-db.mjs    local SQLite backup
 docs/                    deployment notes and the content checklist
 ```
@@ -170,12 +165,9 @@ generates the client from that, so the two can never drift apart.
 
 ## Before the school goes live
 
-- Replace the demo names, figures, fees and news in `src/content/siteContent.ts` and in the admin
-  screens. The portraits and campus photographs in `public/images/` are placeholders too.
-- Fill in the real staff list in Admin > Staff so the public directory stops using the fallback.
-- Check the fee amounts with the bursar. They are repeated in the admissions table.
-- Swap the crest in `src/components/motion/Crest.tsx` for the school's own.
-- Work through `docs/REAL-CONTENT-CHECKLIST.md`.
+- Check `docs/CONTENT-AUDIT.md` for the confirmed content and the list of details the school still must supply.
+- Do not reset the production database. Back it up first and review any old demo records.
+- Contact form messages save to Admin > Inbox only; no email provider is configured.
 
 ## Not built yet
 
@@ -187,4 +179,4 @@ generates the client from that, so the two can never drift apart.
 
 https://github.com/animatrixxgamer/temidire-international-college
 
-Maintained by Animatrixx Gamer. The demo people and figures in the seed data are fictional.
+Maintained by Animatrixx Gamer.

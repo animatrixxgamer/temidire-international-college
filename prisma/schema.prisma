@@ -97,7 +97,7 @@ model StudentParent {
 
 model Classroom {
   id             String  @id @default(cuid())
-  arm            String  // CRECHE | NURSERY | PRIMARY | SECONDARY
+  arm            String  // NURSERY | PRIMARY | SECONDARY
   name           String  // "JSS 1 A", "Primary 4", "Nursery 2"
   order          Int     // sort order within arm
   capacity       Int     @default(30)
@@ -113,7 +113,7 @@ model Subject {
   id          String @id @default(cuid())
   code        String @unique // MTH, ENG, PHY...
   name        String
-  arm         String // CRECHE | NURSERY | PRIMARY | SECONDARY
+  arm         String // NURSERY | PRIMARY | SECONDARY
   track       String? // SCIENCE | ARTS | COMMERCIAL | CORE (SSS tracks)
 
   assignments TeachingAssignment[]
@@ -252,7 +252,7 @@ model StudentTransport {
 model FeeStructure {
   id          String @id @default(cuid())
   session     String
-  arm         String  // CRECHE | NURSERY | PRIMARY | SECONDARY
+  arm         String  // NURSERY | PRIMARY | SECONDARY
   kind        String  // TUITION | LEVIES | TRANSPORT
   amount      Float
 }
@@ -297,7 +297,7 @@ model AdmissionApplication {
   childName     String
   dateOfBirth   String    // ISO string from form
   gender        String
-  level         String    // CRECHE | NURSERY | PRIMARY | SECONDARY
+  level         String    // NURSERY | PRIMARY | SECONDARY
   previousSchool String?
   guardianName  String
   relationship  String

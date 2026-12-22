@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Reveal, SplitHeading, ImageReveal } from "@/components/motion/primitives";
 import { Section, Item } from "@/components/motion/SmoothReveal";
 import Crest from "@/components/motion/Crest";
-import { school, leadership } from "@/content/siteContent";
+import Timeline from "@/components/motion/Timeline";
+import { school, leadership, history } from "@/content/siteContent";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -20,7 +21,7 @@ const FACILITIES = [
 ];
 
 export default function AboutPage() {
-  const admin = leadership[0];
+  const admin = leadership.find((p) => p.role === "School Administrator") ?? leadership[0];
   return (
     <main className="pt-16">
       {/* Intro */}
@@ -33,9 +34,9 @@ export default function AboutPage() {
             className="mx-auto mt-3 max-w-2xl font-serif text-3xl md:text-5xl"
           />
           <p className="mx-auto mt-6 max-w-2xl text-ivory-100/70">
-            Temidire Group of Schools is located on Ola Oluwa Street, opposite Independence Grammar School,
-            Oka, Ondo City, Ondo State. The group provides Nursery, Primary and College education, with
-            Temidire International College as the name of the college.
+            Temidire Group of Schools is located at No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo,
+            Ondo State. The group provides Nursery, Primary and College education, with Temidire
+            International College as the name of the college.
           </p>
           <p className="mx-auto mt-4 max-w-2xl font-serif text-xl text-gold-500">“{school.motto}”</p>
         </Reveal>
@@ -65,10 +66,25 @@ export default function AboutPage() {
         </div>
         <div className="mx-auto mt-14 max-w-4xl px-6">
           <p className="text-sm opacity-60">
-            The school&apos;s full history, mission and vision statements are being supplied by the management.
+            Our mission and vision statements will be published once management supplies and approves them.
             Please contact the school office for details.
           </p>
         </div>
+      </section>
+
+      {/* History — verified milestones only */}
+      <section className="bg-navy-900 py-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <Reveal>
+            <p className="text-sm tracking-wide text-gold-500">Our history</p>
+            <h2 className="mt-2 font-serif text-3xl md:text-4xl">Primary School established in 1980</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-ivory-100/70">
+              The Primary School was established in 1980. In 2016, the school was bought by Pastor Dayo and
+              Sike Babatunde.
+            </p>
+          </Reveal>
+        </div>
+        <Timeline items={history} />
       </section>
 
       {/* School administration */}
@@ -79,16 +95,33 @@ export default function AboutPage() {
             <h2 className="mt-2 font-serif text-3xl md:text-4xl">Administrative leadership</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="mt-10 flex flex-col items-center gap-8 rounded-2xl border border-ivory-100/10 bg-navy-800/60 p-8 sm:flex-row">
-              <div className="grid h-28 w-28 shrink-0 place-items-center rounded-full border-2 border-gold-500 bg-navy-950 font-serif text-3xl text-gold-500" aria-hidden>
-                YD
-              </div>
+            <div className="mt-10 flex flex-col items-center gap-8 rounded-2xl border border-ivory-100/10 bg-navy-800/60 p-8 sm:flex-row sm:items-start">
+              {admin.photo ? (
+                <img
+                  src={admin.photo}
+                  alt={`${admin.name}, ${admin.role}`}
+                  loading="lazy"
+                  className="w-48 shrink-0 rounded-2xl object-cover object-top sm:w-56"
+                  style={{ aspectRatio: "4 / 5" }}
+                />
+              ) : (
+                <div className="grid h-28 w-28 shrink-0 place-items-center rounded-full border-2 border-gold-500 bg-navy-950 font-serif text-3xl text-gold-500" aria-hidden>
+                  YD
+                </div>
+              )}
               <div className="text-center sm:text-left">
-                <p className="text-xs uppercase tracking-wider text-ivory-100/50">Official photograph to be added</p>
+                {!admin.photo && (
+                  <p className="text-xs uppercase tracking-wider text-ivory-100/50">Official photograph to be added</p>
+                )}
                 <h3 className="mt-2 font-serif text-2xl">{admin.name}</h3>
                 <p className="text-gold-500">{admin.role}</p>
                 <p className="text-sm text-ivory-100/60">{admin.institution}</p>
-                {admin.bio && <p className="mt-3 max-w-xl text-sm text-ivory-100/75">{admin.bio}</p>}
+                {admin.bio && (
+                  <p className="mt-3 max-w-xl whitespace-pre-line text-sm text-ivory-100/75">{admin.bio}</p>
+                )}
+                <p className="mt-4 text-sm text-ivory-100/70">
+                  Proprietor: Pastor Dayo Babatunde · Principal: Mr Femi Oluyemi
+                </p>
                 <Link href="/about/leadership" className="mt-4 inline-block text-sm font-semibold text-gold-500 hover:text-gold-300">
                   Leadership &amp; staff →
                 </Link>

@@ -20,26 +20,25 @@ export const school = {
   tagline: "Nurturing Future Leaders with Academic & Moral Excellence",
   // confirmed: from the school's admission flyer (2026/2027 session)
   values: ["Discipline", "Hardwork", "Excellence"],
-  address: "Ola Oluwa Street, Opposite Independence Grammar School, Oka, Ondo City, Ondo State, Nigeria",
-  city: "Ondo City",
+  // confirmed by management: full official address
+  address: "No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo, Ondo State, Nigeria",
+  city: "Ondo",
   state: "Ondo State",
   phones: ["0806 497 3564", "0803 369 4235"],
   phone: "0806 497 3564",
-  // First supplied number, in international format for wa.me links.
-  // Confirm with the school which line is on WhatsApp.
-  whatsapp: "2348064973564",
+  // confirmed by management: official WhatsApp line (international format, no +)
+  whatsapp: "2348025697501",
   email: "info@temidiregroupofschool.com.ng",
   emails: {
     info: "info@temidiregroupofschool.com.ng",
     admin: "admin@temidiregroupofschool.com.ng",
   },
   session: "2026/2027",
-  // Not supplied yet — leave empty instead of publishing an invented value.
-  hours: "",
-  socials: {
-    // Supplied by the school. Opens the School Administrator's public profile.
-    facebook: "https://www.facebook.com/dada.yetunde.9406",
-  } as Record<string, string>,
+  // confirmed by management: working hours only, no opening days yet
+  hours: "7:00 AM–5:00 PM",
+  // Management confirms the school has no official social-media accounts yet.
+  // The administrator's Facebook profile is not linked publicly until she approves it.
+  socials: {} as Record<string, string>,
   // Google Maps links supplied by the school. Checked before use: the first
   // supplied link is Independence Grammar School, not the school itself. The
   // unnamed pin is the only supplied point that is neither the grammar school
@@ -92,14 +91,59 @@ export const leadership: Array<{
   bio: string | null;
 }> = [
   {
-    // confirmed by the school: school administrator, not proprietor or principal
+    // confirmed by management
+    name: "Pastor Dayo Babatunde",
+    role: "Proprietor",
+    institution: "Temidire Group of Schools",
+    photo: null,
+    bio: null,
+  },
+  {
+    // confirmed by management
+    name: "Mr Femi Oluyemi",
+    role: "Principal",
+    institution: "Temidire Group of Schools",
+    photo: null,
+    bio: null,
+  },
+  {
+    // confirmed by management: school administrator, not proprietor or principal
     name: "Dr. (Mrs.) Yetunde Dada",
     role: "School Administrator",
     institution: "Temidire Group of Schools",
+    // Official photograph supplied by the website owner is added here once it is
+    // available as a file in public/images/. Do not use a Facebook photo.
     photo: null,
-    bio: "Provides administrative leadership and supports the school's educational mission.",
+    // Management-provided biography, used with the administrator's approval.
+    bio: "Dada Yetunde Olusola is an accomplished educationist, school administrator, and PhD holder in Curriculum Studies (Science Education) from Obafemi Awolowo University, Ile-Ife.\n\nShe is the School Administrator of Temidire Group of Schools, where she provides strategic leadership, promotes academic excellence, and supports effective teaching and learning.\n\nWith extensive experience in educational administration, curriculum development, and science education, she is passionate about improving educational standards, empowering teachers, and creating learning environments where students can thrive.\n\nShe holds a B.Ed. in Biology Education and an M.Sc. in Education (Zoology), alongside professional teaching qualifications, including TRCN and Qualified Teacher Status (QTS) in England.\n\nShe is committed to lifelong learning, educational innovation, and the development of future generations.",
   },
 ];
+
+/**
+ * Confirmed school history. Only these two facts are supplied by management.
+ * The Primary School was established in 1980; do not call 1980 the founding year
+ * of the whole group.
+ */
+export const history: Array<{ year: string; title: string; text: string }> = [
+  {
+    year: "1980",
+    title: "Primary School established",
+    text: "The Primary School was established in 1980.",
+  },
+  {
+    year: "2016",
+    title: "New ownership",
+    text: "In 2016, the school was bought by Pastor Dayo and Sike Babatunde.",
+  },
+];
+
+/**
+ * Confirmed school transport coverage. Individual routes, stops, fares and
+ * timetables are not supplied yet and stay unpublished.
+ */
+export const transport = {
+  coverage: "School buses operate throughout Ondo town, extending to Igunsin–Bagbe.",
+};
 
 /** Staff directory comes from the admin CMS (/admin/staff). No invented fallback. */
 export const staff: Array<{ name: string; role: string }> = [];
@@ -115,7 +159,7 @@ export const events: Array<{ date: string; title: string; where: string }> = [];
 
 export const testimonials: Array<{ quote: string; name: string; role: string }> = [];
 
-export const timeline: Array<{ year: string; title: string; text: string }> = [];
+export const timeline: Array<{ year: string; title: string; text: string }> = history;
 
 export const alumni: Array<{ name: string; set: string; now: string }> = [];
 

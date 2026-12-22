@@ -67,24 +67,35 @@ export default async function LeadershipPage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-16">
         <Reveal>
-          <h2 className="font-serif text-2xl">School administration</h2>
+          <h2 className="font-serif text-2xl">School leadership</h2>
         </Reveal>
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {leadership.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.07}>
               <div className="group">
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-2xl border border-ivory-100/10 bg-navy-800 p-6 text-center">
-                  <span className="grid h-24 w-24 place-items-center rounded-full border-2 border-gold-500 bg-navy-950 font-serif text-2xl text-gold-500" aria-hidden>
-                    {initials(p.name)}
-                  </span>
-                  <p className="mt-4 text-xs uppercase tracking-wider text-ivory-100/40">
-                    Official photograph to be added
-                  </p>
-                </div>
+                {p.photo ? (
+                  <img
+                    src={p.photo}
+                    alt={`${p.name}, ${p.role}`}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-2xl border border-ivory-100/10 bg-navy-800 p-6 text-center">
+                    <span className="grid h-24 w-24 place-items-center rounded-full border-2 border-gold-500 bg-navy-950 font-serif text-2xl text-gold-500" aria-hidden>
+                      {initials(p.name)}
+                    </span>
+                    {p.role === "School Administrator" && (
+                      <p className="mt-4 text-xs uppercase tracking-wider text-ivory-100/40">
+                        Official photograph to be added
+                      </p>
+                    )}
+                  </div>
+                )}
                 <h3 className="mt-4 font-serif text-xl">{p.name}</h3>
                 <p className="text-sm text-gold-500">{p.role}</p>
                 <p className="text-sm text-ivory-100/60">{p.institution}</p>
-                {p.bio && <p className="mt-2 text-sm text-ivory-100/70">{p.bio}</p>}
+                {p.bio && <p className="mt-2 whitespace-pre-line text-sm text-ivory-100/70">{p.bio}</p>}
               </div>
             </Reveal>
           ))}

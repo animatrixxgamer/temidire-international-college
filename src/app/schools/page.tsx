@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const DETAIL: Record<string, string> = {
   nursery: "Early literacy, numeracy and social skills through guided play, stories and routines.",
-  primary: "Reading, writing, mathematics and science, taught with care and continuous assessment.",
+  primary: "Established in 1980. Reading, writing, mathematics and science, taught with care and continuous assessment.",
   secondary:
     "Temidire International College offers junior and senior secondary education (JSS 1 – SSS 3), preparing pupils for BECE, WASSCE and NECO.",
 };

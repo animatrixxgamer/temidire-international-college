@@ -46,6 +46,10 @@ export default function ContactPage() {
               <p className="mt-1 font-semibold">{school.address}</p>
             </div>
             <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
+              <p className="text-xs uppercase tracking-wider text-ivory-100/50">Working hours</p>
+              <p className="mt-1 font-semibold">{school.hours}</p>
+            </div>
+            <div className="rounded-2xl border border-ivory-100/12 bg-navy-800/60 p-5">
               <p className="text-xs uppercase tracking-wider text-ivory-100/50">Phone</p>
               <div className="mt-1 flex flex-wrap gap-x-4 font-semibold">
                 {school.phones.map((p) => (
@@ -112,7 +116,7 @@ export default function ContactPage() {
               </a>
             </div>
             <p className="text-xs text-ivory-100/40">
-              The school is on Ola Oluwa Street, opposite Independence Grammar School, Oka. Use the junction with the Temidire signboard as a landmark.
+              The school is at No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo. Use the junction with the Temidire signboard as a landmark.
             </p>
           </div>
         </Reveal>

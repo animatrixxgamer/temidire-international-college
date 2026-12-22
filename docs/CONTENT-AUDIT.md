@@ -12,13 +12,20 @@ confirmed by the school, and what the school still needs to supply.
 | Motto | Let Your Light Shine | Emblem and flyer |
 | Values | Discipline · Hardwork · Excellence | School flyer |
 | Tagline | Nurturing Future Leaders with Academic & Moral Excellence | School flyer |
-| Address | Ola Oluwa Street, Opposite Independence Grammar School, Oka, Ondo City, Ondo State | School flyer |
+| Address | No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo, Ondo State, Nigeria | Management (Mr Vota), Dec 2026 |
 | Phones | 0806 497 3564 · 0803 369 4235 | School flyer |
+| WhatsApp | +234 802 569 7501 | Management, Dec 2026 |
+| Working hours | 7:00 AM–5:00 PM (days not confirmed) | Management, Dec 2026 |
+| History | Primary School established in 1980; bought by Pastor Dayo and Sike Babatunde in 2016 | Management, Dec 2026 |
+| Proprietor | Pastor Dayo Babatunde | Management, Dec 2026 |
+| Principal | Mr Femi Oluyemi | Management, Dec 2026 |
+| Transport coverage | Buses run throughout Ondo town, extending to Igunsin–Bagbe | Management, Dec 2026 |
+| Social media | No official school accounts | Management, Dec 2026 |
 | General email | info@temidiregroupofschool.com.ng | School |
 | Admin email | admin@temidiregroupofschool.com.ng | School |
 | Session | 2026/2027 (admission in progress) | School flyer |
 | Programmes | Nursery, Primary, College (JSS 1 – SSS 3) | School flyer |
-| School Administrator | Dr. (Mrs.) Yetunde Dada (School Administrator, not proprietor or principal) | School |
+| School Administrator | Dr. (Mrs.) Yetunde Dada (biography supplied by management, subject to her approval) | Management, Dec 2026 |
 | Photographs | Chemistry lab, Physics lab, Computer lab, Library, Assembly, School buses | School |
 
 ## 2. Published before but NOT genuine — removed or replaced
@@ -46,33 +53,35 @@ confirmed by the school, and what the school still needs to supply.
 
 ## 3. Information the school must still supply
 
-1. Founding year and school history.
-2. Official mission and vision statements.
-3. Full list of leadership: proprietor/proprietress, director, principal, vice principal(s), head of administration, bursar.
-4. Staff names, positions, biographies and approved photographs (editable in `/admin/staff`).
-5. Official photograph of Dr. (Mrs.) Yetunde Dada and an approved short biography.
-6. Confirmed office hours.
-7. Official social media pages (if any).
+1. Official mission and vision statements.
+2. Proprietor/principal photographs and biographies (if approved).
+3. Staff names, positions, biographies and approved photographs (editable in `/admin/staff`).
+4. Administrator's approval to publish her biography and Facebook link, and her official photograph as a file.
+5. Working days (hours are confirmed: 7:00 AM–5:00 PM).
+6. Approval and exact wording for the 2018 NNPC award and other achievements.
+7. Confirmation of the second-term start date (supplied as 4 January 2026, which has passed; possibly 4 January 2027).
 8. Current fee schedule per class and term, plus payment account details.
 9. School bus routes, stops, pickup times and fees.
 10. Term dates and school calendar.
 11. Admission requirements per level and any assessment process dates.
 12. Confirmed subjects offered per class and departments.
-13. Statistics and awards the school approves for publication.
+13. Statistics the school approves for publication.
 14. Parent, alumni and staff testimonials with written permission.
 15. Alumni profiles and register content.
-16. Google Maps pin/link for the campus.
-17. Which phone number is on WhatsApp.
-18. Confirmation of the exact roles of "Temidire Group of Schools" and "Temidire International College" (for example, whether the College is the secondary arm).
-19. News posts and announcements (editable in `/admin/news`).
-20. Any official accreditation or examination centre status.
+16. Confirmed Google Maps pin for the campus.
+17. News posts and announcements (editable in `/admin/news`).
+18. Any official accreditation or examination centre status.
 
 ## 4. Database notes
 
 The live database may still contain demo records created by the old seed: demo news posts,
-events, staff profiles for invented people, bus routes and fee structures. Delete or replace
-them in the admin dashboard, or run the updated `prisma/seed.ts` on a fresh database.
-Demo student and parent accounts are also seeded for testing and are not public.
+events, staff profiles for invented people, bus routes, fee structures, demo pupils, a demo parent,
+scores, attendance, timetable, result sheet and a Creche classroom and subject. Back up first
+(`npm run db:backup -- prod`), review each table in Admin, and delete only the confirmed demo rows.
+Do not reset the database.
+
+The current `prisma/seed.ts` creates only the super admin account (when `SUPER_ADMIN_PASSWORD` is set)
+and the confirmed session setting. `vercel-build` no longer runs the seed.
 
 ## 5. Payments and email
 
