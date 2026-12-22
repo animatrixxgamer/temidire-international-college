@@ -14,7 +14,7 @@ export default function Timeline({ items = [] }: { items?: Milestone[] }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
   return (
-    <ol ref={ref} className="relative mx-auto max-w-4xl px-6 py-16">
+    <ol ref={ref} className="relative mx-auto max-w-4xl overflow-x-clip px-6 py-16">
       <span aria-hidden className="absolute bottom-16 left-6 top-16 w-px bg-ivory-100/15 md:left-1/2" />
       <motion.span
         aria-hidden
