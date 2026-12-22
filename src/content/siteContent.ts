@@ -24,8 +24,10 @@ export const school = {
   address: "No. 6, Ola-Oluwa Street, Indico Junction, Oka, Ondo, Ondo State, Nigeria",
   city: "Ondo",
   state: "Ondo State",
-  phones: ["0806 497 3564", "0803 369 4235"],
-  phone: "0806 497 3564",
+  phones: ["0806 669 5932"],
+  phone: "0806 669 5932",
+  principal: "Mr Femi Olayemi",
+  principalPhone: "0806 669 5932",
   // confirmed by management: official WhatsApp line (international format, no +)
   whatsapp: "2348025697501",
   email: "info@temidiregroupofschool.com.ng",
@@ -40,11 +42,11 @@ export const school = {
   socials: {
     facebook: "https://www.facebook.com/profile.php?id=61583949384888",
   } as Record<string, string>,
-  // No confirmed map pin for the school entrance yet. The supplied Google Maps
-  // links are not used as the school entrance: one is another school and the
-  // unnamed pin is unconfirmed. The contact map is centred on Ondo Town until
-  // management confirms the exact entrance pin.
-  maps: {} as Record<string, string>,
+  // Confirmed school location: https://maps.app.goo.gl/61A9sxd9u2r91oRH9
+  // Coordinates: 7.0603889, 4.8408889
+  maps: {
+    google: "https://maps.app.goo.gl/61A9sxd9u2r91oRH9",
+  } as Record<string, string>,
 };
 
 /**
@@ -104,7 +106,7 @@ export const leadership: Array<{
   },
   {
     // confirmed by management
-    name: "Mr Femi Oluyemi",
+    name: "Mr Femi Olayemi",
     role: "Principal",
     institution: "Temidire Group of Schools",
     photo: null,

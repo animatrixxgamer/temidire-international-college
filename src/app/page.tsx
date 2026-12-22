@@ -203,8 +203,8 @@ export default async function HomePage() {
                   {
                     quote:
                       "Aspire to acquire what you desire, do not retire, but refire until you attain your desire and never forget the Messiah.",
-                    name: "Mr. Victor Tolulope Alabi (Mr. Vota)",
-                    role: "Physics Teacher",
+                    name: "Mr Victor Tolulope Alabi",
+                    role: "Physics Teacher (Mr Vota)",
                     category: "Teacher",
                     anonymous: false,
                   },
@@ -213,7 +213,7 @@ export default async function HomePage() {
                       "I don't chase recognition; I build excellence until recognition has no choice but to find me.",
                     name: "Adeoye Ademola Daniel",
                     role: "Temidire Alumnus",
-                    category: "Alumnus",
+                    category: "Alumni",
                     anonymous: false,
                   },
                   {

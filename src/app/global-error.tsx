@@ -36,7 +36,7 @@ export default function GlobalError({
             <h1 style={{ fontSize: 32, margin: "12px 0" }}>The site could not start.</h1>
             <p style={{ color: "#F5EFE0B3", lineHeight: 1.6 }}>
               Please try again in a moment. If it persists, contact the school office
-              on 0806 497 3564 or 0803 369 4235.
+              on 0806 669 5932 or via WhatsApp on +234 802 569 7501.
             </p>
             <button
               onClick={reset}
